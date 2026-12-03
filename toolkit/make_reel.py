@@ -17,7 +17,7 @@ HANDLE = "@dastak_e_darr"
 
 story_path = sys.argv[1]
 VOICE = sys.argv[2] if len(sys.argv) > 2 else "hm_omega"   # final narrator: male 1
-SPEED = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
+SPEED = float(sys.argv[3]) if len(sys.argv) > 3 else 1.08   # ~175 words/min
 STORY = json.load(open(story_path, encoding="utf-8"))
 LINES = STORY["lines"]
 W, H, FPS, SR = 1080, 1920, 24, 24000
@@ -50,10 +50,10 @@ INTRO = 1.6
 lead = INTRO + 0.2
 chunks, timings, t = [np.zeros(int(lead * SR))], [], lead
 for ln in LINES:
-    s, sr = k.create(phonemes(ln.get("tts") or ln["text"]), voice=VOICE, speed=SPEED, lang="hi", is_phonemes=True)
+    s, sr = k.create(phonemes(ln.get("tts") or ln["text"]), voice=VOICE, speed=SPEED * ln.get("pace", 1.0), lang="hi", is_phonemes=True)
     s = trim(s)
     timings.append((t, t + len(s) / SR))
-    g = ln.get("gap", 0.45)
+    g = ln.get("gap", 0.38)
     chunks += [s, np.zeros(int(g * SR))]
     t += len(s) / SR + g
 voice = np.concatenate(chunks)
@@ -356,6 +356,7 @@ ass = [
     "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "", "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
     "Style: Sub,Noto Sans Devanagari,64,&H0030D8FF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,5,2,2,80,80,420,1",
+    "Style: Chunk,Noto Sans Devanagari,86,&H0030D8FF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,6,3,2,70,70,470,1",
     "Style: Hook,Noto Sans Devanagari,76,&H0030D8FF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,6,2,8,60,60,220,1",
     "Style: End,Noto Sans Devanagari,84,&H0030D8FF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,6,2,5,80,80,0,1",
     "Style: Brand,Noto Sans Devanagari,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,4,2,2,60,60,560,1",
@@ -367,13 +368,32 @@ ass = [
     f"Dialogue: 0,{ts(timings[-1][0])},{ts(dur)},Handle,,0,0,0,,{{\\fad(200,0)}}👉 {HANDLE}",
     f"Dialogue: 0,{ts(INTRO)},{ts(timings[min(1, len(LINES) - 1)][1])},Hook,,0,0,0,,{{\\fad(200,200)}}{STORY['hook']}",
 ]
-for i, ln in enumerate(LINES):
+SUB_MODE = os.environ.get("SUB_MODE", "chunk")   # "chunk" = 2-3 words at a time, "line" = full sentence
+def word_times(i, ln):
     a, b = timings[i]
     sw, vw = ln["text"].split(), (ln.get("tts") or ln["text"]).split()
     weights = [max(1, len(phonemes(w))) for w in vw] if len(vw) == len(sw) else [len(w) for w in sw]
-    tot = sum(weights); span = (b - a) * 0.97
-    parts = "".join(f"{{\\k{max(1, round(span * w / tot * 100))}}}{word} " for word, w in zip(sw, weights))
-    ass.append(f"Dialogue: 0,{ts(a)},{ts(b + 0.3)},{'End' if ln['scene'] == 'D' else 'Sub'},,0,0,0,,{{\\fad(100,100)}}{parts.strip()}")
+    tot = sum(weights); span = (b - a) * 0.97; out, x = [], a
+    for w, wt in zip(sw, weights):
+        d = span * wt / tot; out.append((w, x, d)); x += d
+    return out
+for i, ln in enumerate(LINES):
+    a, b = timings[i]
+    wt = word_times(i, ln)
+    if ln["scene"] == "D" or SUB_MODE == "line":
+        parts = "".join(f"{{\\k{max(1, round(d * 100))}}}{w} " for w, _, d in wt)
+        ass.append(f"Dialogue: 0,{ts(a)},{ts(b + 0.3)},{'End' if ln['scene'] == 'D' else 'Sub'},,0,0,0,,{{\\fad(100,100)}}{parts.strip()}")
+        continue
+    chunks, cur = [], []
+    for item in wt:
+        cur.append(item)
+        if len(cur) == 3 or re.search(r"[,।?!]|\.\.\.$", item[0]) or (len(cur) == 2 and len(item[0]) > 6):
+            chunks.append(cur); cur = []
+    if cur: chunks.append(cur)
+    for c, ch in enumerate(chunks):
+        st0 = ch[0][1]; en0 = chunks[c + 1][0][1] if c + 1 < len(chunks) else b + 0.3
+        parts = "".join(f"{{\\k{max(1, round(d * 100))}}}{w} " for w, _, d in ch)
+        ass.append(f"Dialogue: 0,{ts(st0)},{ts(en0)},Chunk,,0,0,0,,{{\\fscx112\\fscy112\\t(0,120,\\fscx100\\fscy100)}}{parts.strip()}")
 SUBS = os.path.join(OUT_DIR, f".subs_{STORY['id']}.ass"); open(SUBS, "w", encoding="utf-8").write("\n".join(ass))
 
 # ================= RENDER =================
