@@ -4,8 +4,8 @@ Rotation: alternate days. Mythology (पौराणिक कथा) -> History
 Next reel type: look at the last entry below and pick the other type.
 
 ## Reels
-- Reel 01 — पौराणिक कथा — रुरु और प्रमद्वरा, भाग 1 (Mahabharata, Adi Parva, Paulomi sub-parva). Status: made 3 Dec 2026,
-  waiting for page creation and approval. Ruru, a Bhrigu-lineage rishi, is to marry Pramadvara (daughter of the apsara
+- Reel 01 — पौराणिक कथा — रुरु और प्रमद्वरा, भाग 1 (Mahabharata, Adi Parva, Paulomi sub-parva). Status: approved 3 Dec 2026,
+  scheduled in Buffer for 4 Dec 2026, 7:00 PM IST (music: santoor + drone). Ruru, a Bhrigu-lineage rishi, is to marry Pramadvara (daughter of the apsara
   Menaka, raised in rishi Sthulakesha's ashram). She is bitten by a snake days before the wedding; a devaduta tells the
   grieving Ruru he can give half his life; Dharmaraja accepts and she lives. Cliffhanger: Ruru's vow that leads him
   to a cursed rishi.
