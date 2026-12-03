@@ -1,0 +1,37 @@
+# Dastak-e-Darr daily reel — runbook
+
+Owner: Shubham (Instagram @dastak_e_darr). He only approves; everything else is done here.
+Language with him: simple English, short steps. Reels are in Hindi.
+
+## Daily run (scheduled ~12:35 PM IST, reel must reach him by 1 PM)
+1. Setup: `bash toolkit/setup.sh` (installs packages, Hindi font, voice model into .models/).
+2. Read `STORY_GUIDE.md` and `stories/series_log.md`. Decide today's reel: next part of the current series,
+   or a new series from the ideas list (or a better original idea). Never repeat a story already in the log.
+3. Write `stories/partNN.json` (NN = next number after the highest existing file). Follow the guide:
+   hook in line 1, specific details, escalation, cliffhanger or twist, follow call to action in the last line.
+   Add new scene functions to toolkit/make_reel.py if the story needs a new setting.
+4. Pronunciation: `python3 toolkit/audit.py stories/partNN.json` and fix every flagged word via the `tts` field.
+5. Render: `python3 toolkit/make_reel.py stories/partNN.json` -> reels/reel_NN.mp4
+   (defaults: voice hm_omega = final male narrator, speed 1.08, 2-3 word subtitle chunks).
+6. Check: extract 6-8 frames with ffmpeg, look at them (subtitles readable, nothing hidden behind subtitles,
+   Hindi renders correctly), and confirm duration 40-60 s.
+7. Send the video with SendUserFile (status proactive) and a short message: one-line story summary, the caption,
+   and "Reply approved to schedule it for 8:30 PM today, or tell me what to change." Also send a push notification.
+8. Wait for his reply in this session. Apply changes and re-send if he asks.
+
+## On "approved"
+1. `git add reels/reel_NN.mp4 stories/partNN.json` + any toolkit changes; commit; push
+   (`git -c push.negotiate=true push`). Commit as sp-2407 <sp-2407@users.noreply.github.com>.
+2. Confirm https://raw.githubusercontent.com/sp-2407/my-reels/main/reels/reel_NN.mp4 returns HTTP 200
+   and matches the local file size.
+3. Buffer: organization "My organization", Instagram channel dastak_e_darr (id 6b1023008541f09ecb1cad51).
+   create_post with mode customScheduled, dueAt today 20:30 +05:30 (if less than 15 min away, ask him for a time),
+   schedulingType automatic, assets video url = the raw GitHub URL, thumbnailOffset 4000,
+   metadata.instagram {type: reel, shouldShareToFeed: true, isAiGenerated: true}, text = caption.
+   Never use shareNow. Never publish without his explicit approval of that exact video.
+4. Update `stories/series_log.md` with a 2-3 line summary of the part and its schedule; commit and push.
+5. Tell him it is scheduled (time, caption) in 2-3 lines.
+
+## Weekly (Mondays)
+Use Buffer get_aggregated_post_metrics / get_post with metrics to send a short performance note:
+which reels did best and one concrete idea for the coming week.

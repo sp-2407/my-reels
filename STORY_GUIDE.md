@@ -1,0 +1,55 @@
+# Dastak-e-Darr — storytelling guide
+
+Page: @dastak_e_darr (Instagram). Audience: Indian viewers, Hindi. Niche: original Hindi horror and mystery stories.
+Goal: every reel must feel worth watching to the end, and make the viewer want the next one.
+
+## Format
+- 45–60 seconds of narration, 9–11 lines, one Hindi sentence (or two short ones) per line.
+- Simple spoken Hindi, the way people tell stories at night. Avoid heavy Sanskrit or Urdu words.
+- Series of 3 parts per story (Part 1 setup, Part 2 escalation, Part 3 twist and ending), then a new story.
+  A one-part standalone story is fine once in a while for variety.
+
+## What keeps people watching
+1. **Hook in the first line (first 3 seconds).** Start with a strange fact, a question or a moment of danger,
+   never with background. Good: "उस हाइवे पर रात 2 बजे लिफ़्ट मांगने वाली औरत असल में कौन थी?"
+   Part 2/3 open with a one-line recap that itself feels tense.
+2. **One concrete, specific detail per scene** (a wet footprint, a stopped clock at 3:17, the smell of
+   jasmine, a name written in the dust). Specific details feel real; vague "डरावनी चीज़" feels boring.
+3. **Escalate every 2–3 lines.** Each beat must raise the stakes: sound → sight → touch → it knows your name.
+4. **A twist the viewer didn't expect** in Part 3 — but one that makes sense looking back (plant a clue in Part 1).
+5. **End every part on a cliffhanger** + a follow call to action ("भाग 3 के लिए अभी फ़ॉलो करें").
+6. **Indian settings and folklore** people recognise: villages, havelis, highways, trains, hostels, old wells,
+   peepal trees, cremation grounds, temple bells, anklet sounds, Bihar/UP/Rajasthan towns, monsoon nights.
+7. **Vary the formula** across series: rotate settings (village, city, highway, train, hostel, office),
+   protagonists (student, driver, newly married couple, security guard, grandmother), and ghost types
+   (wronged bride, lost child, cursed object, time loop, someone who is already dead and doesn't know).
+8. Keep recurring brand motif: a **knock (दस्तक)** at a key moment whenever it fits naturally.
+
+## Rules
+- Always original stories. Do not retell famous creepypastas, films or web series plots.
+- No gore, no self-harm, no violence against children, nothing sexual. Fear comes from suspense, not blood.
+- Real places may be used only as settings for clearly fictional legends; never accuse real people or real communities.
+- No religious mockery. Temples, bells, prayers can be part of the atmosphere respectfully.
+
+## Pronunciation (the voice model reads Hindi imperfectly)
+- Write a halant (्) in the `tts` text where spoken Hindi drops the inner "a":
+  कह्ते, पह्ले, चेह्रा, काँप्ते, रख्ते, सम्झा. The `text` (subtitle) keeps normal spelling.
+- Before rendering, run the pronunciation audit (see CLAUDE.md) and fix every flagged word.
+- `toolkit/make_reel.py` auto-fixes: गाँव, कुआँ, इंतज़ार, and all chandrabindu words.
+
+## Story file format (stories/partNN.json)
+{"id": "NN", "series": "...", "hook": "भाग N 😨\\N<series title>",
+ "beds": [{"file": "night_forest_crickets", "scenes": "APRBK", "gain": -14}, ...],
+ "lines": [{"scene": "A", "text": "...", "tts": "optional voice spelling", "pace": 0.93, "gap": 0.8,
+            "sfx": ["knock", {"file": "payal_ghungroo", "src": 4.0, "offset": 0.5, "dur": 3.0, "gain": -16}]}],
+ "caption": "..."}
+
+Scenes available (toolkit/make_reel.py, SCENES dict): A village night, P forest road walk with lantern,
+R running figure, B well at night with person + lantern, C eyes in well water (top view), M grey dawn crowd,
+E old man by oil lamp in hut, K door with light underneath + shadows, D end card.
+New stories will need new scenes (highway, haveli, train, hostel room...): add a `scene_X()` function in the same
+silhouette style (dark sky gradient, black silhouettes, warm glow accents) and register it in SCENES.
+
+Built-in sfx: footsteps, run, whoosh (also turns the lantern off in scene B), wail, heartbeat, sting, sting_soft, knock.
+File sounds in sounds/: night_forest_crickets, water_drip_cave, payal_ghungroo, ghost_whispers, female_crying,
+jump_scare (long rising build), horror_trailer (tension bed). Keep the narration clearly louder than the background.
