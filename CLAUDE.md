@@ -55,6 +55,6 @@ stories in `bharat/stories/partNN.json`, reels in `bharat/reels/reel_NN.mp4`. Sa
 ## On "approved"
 Same as Dastak, with: git add `bharat/reels/reel_NN.mp4 bharat/stories/partNN.json`; raw URL
 https://raw.githubusercontent.com/sp-2407/my-reels/main/bharat/reels/reel_NN.mp4 ; Buffer Instagram channel for
-Rahasya Bharat Ke (find its id with list_channels; never post Bharat reels to dastak_e_darr), dueAt today 19:00 +05:30,
+Rahasya Bharat Ke = rahasya_bharat_ke (id 6b118dcd8541f09ecb3181b0; never post Bharat reels to dastak_e_darr), dueAt today 19:00 +05:30,
 same reel metadata (type reel, shouldShareToFeed true, isAiGenerated true). Update `bharat/series_log.md`.
 Buffer free plan allows 10 scheduled posts in total across both pages, so never queue far ahead.
