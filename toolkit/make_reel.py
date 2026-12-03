@@ -17,7 +17,7 @@ STORY = json.load(open(story_path, encoding="utf-8"))
 PAGES = {
     "dastak": {"logo": "dastak_e_darr_profile.png", "handle": "@dastak_e_darr", "brand": "दस्तक-ए-डर",
                "voice": "hm_omega", "out": "reels", "intro": "knock", "drone": "horror"},
-    "bharat": {"logo": "bharat_ke_rahasya_profile.png", "handle": "@rahasya_bharat_ke", "brand": "भारत के रहस्य",
+    "bharat": {"logo": "rahasya_bharat_ke_profile.png", "handle": "@rahasya_bharat_ke", "brand": "रहस्य भारत के",
                "voice": "hm_psi", "out": "bharat/reels", "intro": "bell", "drone": "tanpura"},
 }
 PAGE = PAGES[STORY.get("page", "dastak")]
@@ -311,7 +311,7 @@ def scene_K():   # inside Ramu's hut: the door, light under it, two shadows
     d.rectangle((0, 1530, W, H), fill=(12, 8, 5))
     return img
 
-# ---------- Bharat Ke Rahasya scenes (warm dusk / dawn palette, same silhouette style) ----------
+# ---------- Rahasya Bharat Ke scenes (warm dusk / dawn palette, same silhouette style) ----------
 def woman(d, x, y, s, col=(0, 0, 0), step=0.0):
     hh = 320 * s
     d.ellipse((x - 20 * s, y - hh, x + 20 * s, y - hh + 44 * s), fill=col)

@@ -1,4 +1,4 @@
-# Bharat Ke Rahasya — series log (update after every approved reel)
+# Rahasya Bharat Ke — series log (update after every approved reel)
 
 Rotation: alternate days. Mythology (पौराणिक कथा) -> History (इतिहास) -> Mythology -> ...
 Next reel type: look at the last entry below and pick the other type.

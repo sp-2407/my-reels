@@ -1,4 +1,4 @@
-"""Draws the Bharat Ke Rahasya profile picture / reel logo -> brand/bharat_ke_rahasya_profile.png
+"""Draws the Rahasya Bharat Ke profile picture / reel logo -> brand/rahasya_bharat_ke_profile.png
 Gold temple shikhara with a glowing keyhole (the "rahasya"), on a deep maroon-to-saffron glow."""
 import math, os
 import numpy as np
@@ -54,7 +54,7 @@ d = ImageDraw.Draw(img)
 
 # title
 f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoSerifDevanagari-Bold.ttf", 118, layout_engine=ImageFont.Layout.RAQM)
-txt = "भारत के रहस्य"
+txt = "रहस्य भारत के"
 bb = d.textbbox((0, 0), txt, font=f, language="hi")
 tx = (S - (bb[2] - bb[0])) // 2 - bb[0]
 d.text((tx + 4, 770 + 5), txt, font=f, fill=DEEP, language="hi")
@@ -63,6 +63,6 @@ d.text((tx, 770), txt, font=f, fill=GOLD, language="hi")
 for dx in (-330, 330):
     d.ellipse((cx + dx - 10, 845, cx + dx + 10, 865), fill=(255, 170, 60))
 
-out = os.path.join(ROOT, "brand", "bharat_ke_rahasya_profile.png")
+out = os.path.join(ROOT, "brand", "rahasya_bharat_ke_profile.png")
 img.save(out)
 print("saved", out)

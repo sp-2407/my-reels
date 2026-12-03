@@ -36,7 +36,7 @@ Language with him: simple English, short steps. Reels are in Hindi.
 Use Buffer get_aggregated_post_metrics / get_post with metrics to send a short performance note:
 which reels did best and one concrete idea for the coming week.
 
-# Second page: Bharat Ke Rahasya (mythology + Indian history)
+# Second page: Rahasya Bharat Ke (mythology + Indian history)
 
 Files: `bharat/STORY_GUIDE.md` (rules, accuracy, scenes), `bharat/series_log.md` (log + ideas),
 stories in `bharat/stories/partNN.json`, reels in `bharat/reels/reel_NN.mp4`. Same toolkit: a story with
@@ -55,6 +55,6 @@ stories in `bharat/stories/partNN.json`, reels in `bharat/reels/reel_NN.mp4`. Sa
 ## On "approved"
 Same as Dastak, with: git add `bharat/reels/reel_NN.mp4 bharat/stories/partNN.json`; raw URL
 https://raw.githubusercontent.com/sp-2407/my-reels/main/bharat/reels/reel_NN.mp4 ; Buffer Instagram channel for
-Bharat Ke Rahasya (find its id with list_channels; never post Bharat reels to dastak_e_darr), dueAt today 19:00 +05:30,
+Rahasya Bharat Ke (find its id with list_channels; never post Bharat reels to dastak_e_darr), dueAt today 19:00 +05:30,
 same reel metadata (type reel, shouldShareToFeed true, isAiGenerated true). Update `bharat/series_log.md`.
 Buffer free plan allows 10 scheduled posts in total across both pages, so never queue far ahead.
