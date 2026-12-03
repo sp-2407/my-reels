@@ -1,6 +1,6 @@
 # Bharat Ke Rahasya — storytelling guide
 
-Page: Instagram "Bharat Ke Rahasya" (handle in `toolkit/make_reel.py` PAGES["bharat"]). Audience: Indian viewers, Hindi.
+Page: Instagram "Bharat Ke Rahasya" (@rahasya_bharat_ke). Audience: Indian viewers, Hindi.
 Niche: untold stories of Bharat. Two content types, alternating day by day:
 - **पौराणिक कथा** (mythology): lesser-known stories from the Mahabharata, Ramayana, Puranas, Upanishads and regional folklore.
 - **इतिहास** (history): mysteries of India — forts, kings, lost treasures, unsolved mysteries, forgotten heroes.

@@ -17,7 +17,7 @@ STORY = json.load(open(story_path, encoding="utf-8"))
 PAGES = {
     "dastak": {"logo": "dastak_e_darr_profile.png", "handle": "@dastak_e_darr", "brand": "दस्तक-ए-डर",
                "voice": "hm_omega", "out": "reels", "intro": "knock", "drone": "horror"},
-    "bharat": {"logo": "bharat_ke_rahasya_profile.png", "handle": "@bharat_ke_rahasya", "brand": "भारत के रहस्य",
+    "bharat": {"logo": "bharat_ke_rahasya_profile.png", "handle": "@rahasya_bharat_ke", "brand": "भारत के रहस्य",
                "voice": "hm_psi", "out": "bharat/reels", "intro": "bell", "drone": "tanpura"},
 }
 PAGE = PAGES[STORY.get("page", "dastak")]
