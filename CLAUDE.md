@@ -35,3 +35,26 @@ Language with him: simple English, short steps. Reels are in Hindi.
 ## Weekly (Mondays)
 Use Buffer get_aggregated_post_metrics / get_post with metrics to send a short performance note:
 which reels did best and one concrete idea for the coming week.
+
+# Second page: Bharat Ke Rahasya (mythology + Indian history)
+
+Files: `bharat/STORY_GUIDE.md` (rules, accuracy, scenes), `bharat/series_log.md` (log + ideas),
+stories in `bharat/stories/partNN.json`, reels in `bharat/reels/reel_NN.mp4`. Same toolkit: a story with
+`"page": "bharat"` gets the Bharat logo, bell intro, tanpura drone, voice hm_psi and the on-screen tag from `"tag"`.
+
+## Daily run (separate scheduled task, reel must reach him by 1 PM, same as Dastak)
+1. `bash toolkit/setup.sh`.
+2. Read `bharat/STORY_GUIDE.md` and `bharat/series_log.md`. Alternate types: if the last reel was पौराणिक कथा,
+   make इतिहास today, and the other way round. Never repeat a story in the log.
+3. Research before writing: web-search the scripture passage or the historical facts (names, dates, places)
+   and stay faithful to them. Write `bharat/stories/partNN.json`.
+4. Audit, render (`python3 toolkit/make_reel.py bharat/stories/partNN.json`), check 6-8 frames, duration 50-60 s.
+5. Send with SendUserFile (status proactive): one-line summary, the source used, caption, and
+   "Reply approved to schedule it for 7:00 PM today, or tell me what to change." Push notification too.
+
+## On "approved"
+Same as Dastak, with: git add `bharat/reels/reel_NN.mp4 bharat/stories/partNN.json`; raw URL
+https://raw.githubusercontent.com/sp-2407/my-reels/main/bharat/reels/reel_NN.mp4 ; Buffer Instagram channel for
+Bharat Ke Rahasya (find its id with list_channels; never post Bharat reels to dastak_e_darr), dueAt today 19:00 +05:30,
+same reel metadata (type reel, shouldShareToFeed true, isAiGenerated true). Update `bharat/series_log.md`.
+Buffer free plan allows 10 scheduled posts in total across both pages, so never queue far ahead.

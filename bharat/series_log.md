@@ -1,0 +1,41 @@
+# Bharat Ke Rahasya — series log (update after every approved reel)
+
+Rotation: alternate days. Mythology (पौराणिक कथा) -> History (इतिहास) -> Mythology -> ...
+Next reel type: look at the last entry below and pick the other type.
+
+## Reels
+- Reel 01 — पौराणिक कथा — रुरु और प्रमद्वरा, भाग 1 (Mahabharata, Adi Parva, Paulomi sub-parva). Status: made 3 Dec 2026,
+  waiting for page creation and approval. Ruru, a Bhrigu-lineage rishi, is to marry Pramadvara (daughter of the apsara
+  Menaka, raised in rishi Sthulakesha's ashram). She is bitten by a snake days before the wedding; a devaduta tells the
+  grieving Ruru he can give half his life; Dharmaraja accepts and she lives. Cliffhanger: Ruru's vow that leads him
+  to a cursed rishi.
+
+## Next mythology part (भाग 2, faithful to Adi Parva)
+Ruru vows to kill every snake he meets. He raises his staff at a Dundubha (non-venomous snake), which speaks:
+it was the rishi Sahasrapat, cursed by his friend Khagama after he scared him with a snake made of grass as a joke.
+Ruru's sight frees him; Sahasrapat teaches that ahimsa is the highest dharma for a Brahmin and points him to the
+story of Janamejaya's snake sacrifice (teaser for a later series: Astika stopping the sarpa satra).
+
+## Ideas — mythology (lesser-known, check the source before writing)
+1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
+2. अष्टावक्र — the boy who corrected his father while still in the womb, and his debate in King Janaka's court.
+3. नचिकेता और यमराज — the boy who waited three days at Yama's door (Katha Upanishad).
+4. सावित्री का चौथा वरदान — how Savitri won Satyavan back with a clever boon (Mahabharata, Vana Parva).
+5. रावण का शिव तांडव स्तोत्र — why Ravana lifted Kailash and what happened next (Uttara Kanda tradition).
+6. जरासंध के दो टुकड़े — born in two halves, joined by the rakshasi Jara.
+7. उलूपी और अर्जुन — the Naga princess who brought Arjuna back to life.
+8. शिखंडी का जन्म — Amba's vow against Bhishma across two lives.
+9. हनुमान और भीम — when Bhima could not lift an old monkey's tail.
+10. ऋषि दधीचि — the rishi who gave his bones to make the vajra.
+
+## Ideas — history (verify facts by web search first)
+1. भानगढ़ का किला — what is documented vs the local legend (ASI board, timings).
+2. पद्मनाभस्वामी मंदिर का वॉल्ट B — the unopened vault and the 2011 survey.
+3. कोहिनूर का सफ़र — from the Kakatiya mines to the Tower of London.
+4. रूपकुंड झील के कंकाल — the 2019 DNA study findings.
+5. गोलकोंडा का ध्वनि संकेत — the clap at the Fateh Darwaza heard at Bala Hissar.
+6. नालंदा — the library said to have burned for months.
+7. ललितादित्य मुक्तापीड — the Kashmir emperor few people know.
+8. लोथल का डॉकयार्ड — one of the oldest known docks in the world.
+9. कैलाश मंदिर, एलोरा — carved top-down from a single rock.
+10. रानी की वाव — the stepwell buried in silt for centuries.

@@ -2,3 +2,5 @@
 __pycache__/
 reels/.audio_*
 reels/.subs_*
+bharat/reels/.audio_*
+bharat/reels/.subs_*

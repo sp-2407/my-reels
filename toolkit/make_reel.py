@@ -11,14 +11,21 @@ from kokoro_onnx import Kokoro
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TTS_DIR = os.environ.get("TTS_DIR", os.path.join(ROOT, ".models"))
-OUT_DIR = os.environ.get("OUT_DIR", os.path.join(ROOT, "reels"))
-LOGO_PATH = os.path.join(ROOT, "brand", "dastak_e_darr_profile.png")
-HANDLE = "@dastak_e_darr"
-
 story_path = sys.argv[1]
-VOICE = sys.argv[2] if len(sys.argv) > 2 else "hm_omega"   # final narrator: male 1
-SPEED = float(sys.argv[3]) if len(sys.argv) > 3 else 1.08   # ~175 words/min
 STORY = json.load(open(story_path, encoding="utf-8"))
+# Page profiles: a story file picks its page with "page" (default: Dastak-e-Darr).
+PAGES = {
+    "dastak": {"logo": "dastak_e_darr_profile.png", "handle": "@dastak_e_darr", "brand": "दस्तक-ए-डर",
+               "voice": "hm_omega", "out": "reels", "intro": "knock", "drone": "horror"},
+    "bharat": {"logo": "bharat_ke_rahasya_profile.png", "handle": "@bharat_ke_rahasya", "brand": "भारत के रहस्य",
+               "voice": "hm_psi", "out": "bharat/reels", "intro": "bell", "drone": "tanpura"},
+}
+PAGE = PAGES[STORY.get("page", "dastak")]
+LOGO_PATH = os.path.join(ROOT, "brand", PAGE["logo"])
+HANDLE = os.environ.get("HANDLE", PAGE["handle"])
+OUT_DIR = os.environ.get("OUT_DIR", os.path.join(ROOT, PAGE["out"]))
+VOICE = sys.argv[2] if len(sys.argv) > 2 else PAGE["voice"]   # dastak: hm_omega (male 1); bharat: hm_psi (male 2)
+SPEED = float(sys.argv[3]) if len(sys.argv) > 3 else 1.08   # ~175 words/min
 LINES = STORY["lines"]
 W, H, FPS, SR = 1080, 1920, 24, 24000
 random.seed(11); np.random.seed(11)
@@ -68,9 +75,33 @@ voice = rv
 # ================= SOUND DESIGN =================
 tt = np.arange(n) / SR
 def at(sec): return int(sec * SR)
-amb = 0.045 * np.sin(2 * np.pi * 55 * tt) + 0.025 * np.sin(2 * np.pi * 82.4 * tt + 0.5 * np.sin(0.3 * tt))
-wind = np.convolve(np.random.randn(n), np.ones(400) / 400, mode="same")
-amb += wind / np.abs(wind).max() * 0.10 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * tt))
+def pluck(f, sec=3.6, bright=0.996):
+    """Karplus-Strong string (tanpura-like) with a little jawari buzz."""
+    N = int(SR / f); buf = np.random.uniform(-1, 1, N); out = np.zeros(int(sec * SR))
+    for i in range(len(out)):
+        j = i % N; nxt = (j + 1) % N
+        out[i] = buf[j]; buf[j] = bright * 0.5 * (buf[j] + buf[nxt])
+    return np.tanh(out * 1.8) * np.linspace(1, 0.2, len(out))
+def tanpura(total):
+    sa = 138.6                                       # Sa = C#3
+    notes = [pluck(sa * 1.5 / 2), pluck(sa), pluck(sa), pluck(sa / 2)]   # Pa Sa Sa Sa(low)
+    out = np.zeros(total); x = 0.0; i = 0
+    while x * SR < total:
+        s0 = int(x * SR); seg = notes[i % 4][: total - s0]; out[s0:s0 + len(seg)] += seg
+        x += 0.95 if i % 4 != 3 else 1.6; i += 1
+    return out / (np.abs(out).max() + 1e-9)
+def bell_snd(f=520, sec=4.5, level=0.5):
+    L = int(sec * SR); ph = np.arange(L) / SR; out = np.zeros(L)
+    for ratio, amp, dec in [(0.5, .5, 1.0), (1, 1, 1.6), (1.183, .5, 2.2), (1.506, .4, 2.8), (2, .35, 3.2), (2.514, .25, 4), (3.011, .15, 5)]:
+        out += amp * np.sin(2 * np.pi * f * ratio * ph) * np.exp(-dec * ph)
+    out[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))
+    return out / np.abs(out).max() * level
+if PAGE["drone"] == "tanpura":
+    amb = tanpura(n) * 0.11 + 0.02 * np.sin(2 * np.pi * 69.3 * tt)
+else:
+    amb = 0.045 * np.sin(2 * np.pi * 55 * tt) + 0.025 * np.sin(2 * np.pi * 82.4 * tt + 0.5 * np.sin(0.3 * tt))
+    wind = np.convolve(np.random.randn(n), np.ones(400) / 400, mode="same")
+    amb += wind / np.abs(wind).max() * 0.10 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.11 * tt))
 def add(sig, start):
     s = at(start); e = min(n, s + len(sig))
     if 0 <= s < n: amb[s:e] += sig[: e - s]
@@ -114,7 +145,9 @@ def wail_snd(length):
     f = 520 + 90 * np.sin(2 * np.pi * 0.35 * ph) + 12 * np.sin(2 * np.pi * 5.5 * ph)
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.linspace(0, np.pi, L)) * 0.05
 
-for kt in (0.25, 0.55, 0.85): add(knock_snd(), kt)   # brand intro knocks
+if PAGE["intro"] == "bell": add(bell_snd(), 0.15)    # temple bell intro
+else:
+    for kt in (0.25, 0.55, 0.85): add(knock_snd(), kt)   # brand intro knocks
 KNOCK_TIMES, LANTERN_OFF = [], None
 for i, ln in enumerate(LINES):
     a, b = timings[i]
@@ -129,6 +162,8 @@ for i, ln in enumerate(LINES):
             x = a
             while x < b + 1.5: add(beat_snd(), x); add(beat_snd() * 0.7, x + 0.22); x += 0.85
         elif fx == "sting": add(sting_snd(), a)
+        elif fx == "bell": add(bell_snd(level=0.35), a)
+        elif fx == "bell_end": add(bell_snd(level=0.3), b + 0.1)
         elif fx == "sting_soft": add(sting_snd(0.5), b - 0.3)
         elif isinstance(fx, dict) and "file" in fx:
             # {"file": name, "offset": sec from line start (or "end"), "dur": sec or "line", "src": sec into file, "gain": dB}
@@ -275,9 +310,100 @@ def scene_K():   # inside Ramu's hut: the door, light under it, two shadows
     d.rectangle((720, 960, 760, 1000), fill=(90, 70, 40))         # latch
     d.rectangle((0, 1530, W, H), fill=(12, 8, 5))
     return img
+
+# ---------- Bharat Ke Rahasya scenes (warm dusk / dawn palette, same silhouette style) ----------
+def woman(d, x, y, s, col=(0, 0, 0), step=0.0):
+    hh = 320 * s
+    d.ellipse((x - 20 * s, y - hh, x + 20 * s, y - hh + 44 * s), fill=col)
+    d.ellipse((x + 6 * s, y - hh + 2 * s, x + 30 * s, y - hh + 26 * s), fill=col)          # hair bun
+    d.polygon([(x - 30 * s, y - hh + 48 * s), (x + 30 * s, y - hh + 48 * s), (x + 22 * s, y - hh * 0.55),
+               (x + 60 * s + step * 10 * s, y), (x - 60 * s - step * 10 * s, y), (x - 22 * s, y - hh * 0.55)], fill=col)
+    d.polygon([(x + 28 * s, y - hh + 52 * s), (x + 70 * s, y - hh * 0.35), (x + 52 * s, y - hh * 0.3), (x + 20 * s, y - hh * 0.6)], fill=col)  # pallu
+def sage(d, x, y, s, col=(0, 0, 0)):
+    person(d, x, y, s, -1, 0, col)
+    hh = 330 * s
+    d.ellipse((x - 14 * s, y - hh - 30 * s, x + 14 * s, y - hh + 4 * s), fill=col)           # jata
+    d.polygon([(x - 14 * s, y - hh + 34 * s), (x + 14 * s, y - hh + 34 * s), (x, y - hh + 95 * s)], fill=col)  # beard
+    d.line((x - 60 * s, y - hh - 20 * s, x - 60 * s, y), fill=col, width=int(10 * s) + 1)   # staff
+def kneeling(d, x, y, s, col=(0, 0, 0), bow=0.0):
+    d.ellipse((x - 70 * s, y - 70 * s, x + 90 * s, y), fill=col)                            # folded legs
+    hx, hy = x + 10 * s + bow * 60 * s, y - 210 * s + bow * 70 * s
+    d.polygon([(x - 40 * s, y - 40 * s), (x + 50 * s, y - 40 * s), (hx + 34 * s, hy + 50 * s), (hx - 34 * s, hy + 50 * s)], fill=col)
+    d.ellipse((hx - 24 * s, hy - 4 * s, hx + 24 * s, hy + 48 * s), fill=col)
+    d.ellipse((hx - 12 * s, hy - 26 * s, hx + 12 * s, hy), fill=col)                          # jata
+def hut(d, x, base, w, col=(0, 0, 0)):
+    d.rectangle((x - w // 2, base - w * 0.55, x + w // 2, base), fill=col)
+    d.polygon([(x - w * 0.7, base - w * 0.5), (x, base - w * 1.05), (x + w * 0.7, base - w * 0.5)], fill=col)
+def palm(d, x, base, h, col=(0, 0, 0)):
+    d.line([(x + 18 * math.sin(i / 10) , base - h * i / 30) for i in range(31)], fill=col, width=int(h * 0.035))
+    tx, ty = x + 18 * math.sin(3), base - h
+    for a in range(0, 360, 40):
+        r = h * 0.28; ex, ey = tx + math.cos(math.radians(a)) * r, ty + math.sin(math.radians(a)) * r * 0.45 + r * 0.25
+        d.line((tx, ty, (tx + ex) / 2, min(ty, ey) - r * 0.12, ex, ey), fill=col, width=int(h * 0.02) + 2)
+def scene_T():   # an old manuscript (pothi) by a diya - the "story" frame
+    y = np.linspace(0, 1, H)[:, None]
+    g = (np.array([46, 16, 8]) * (1 - y)[..., None] + np.array([10, 4, 3]) * y[..., None]).repeat(W, 1)
+    img = Image.fromarray(g.astype(np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1250, W, H), fill=(24, 10, 6))
+    for i, yy in enumerate((1080, 1130, 1180)):                   # stacked palm-leaf pages
+        d.rounded_rectangle((120 + i * 6, yy, 900 - i * 6, yy + 70), radius=30, fill=(150 - i * 25, 110 - i * 20, 60 - i * 10))
+        for k in range(5): d.line((200, yy + 18 + k * 10, 820, yy + 18 + k * 10), fill=(90 - i * 15, 60 - i * 10, 30), width=3)
+        d.ellipse((490, yy + 26, 510, yy + 44), fill=(40, 20, 10))   # binding hole
+    d.line((500, 1060, 500, 1250), fill=(110, 30, 20), width=6)     # thread
+    d.ellipse((800, 1210, 920, 1260), fill=(120, 70, 30)); d.polygon([(860, 1215), (845, 1170), (860, 1120), (875, 1170)], fill=(255, 190, 80))  # diya + flame
+    return img
+def scene_J():   # rishi ashram at golden dusk by a river
+    img = sky((120, 52, 24), (24, 10, 8), stars=0)
+    img = add_glow(img, 540, 900, 260, (120, 60, 15)); d = ImageDraw.Draw(img)
+    d.ellipse((440, 800, 640, 1000), fill=(250, 170, 80))           # setting sun
+    G = 1240
+    d.rectangle((0, G, W, H), fill=(6, 3, 2))
+    d.rectangle((0, G - 60, W, G), fill=(60, 26, 12))               # river
+    for k in range(6): d.line((300 + k * 30, G - 50 + k * 9, 780 - k * 30, G - 50 + k * 9), fill=(200, 120, 50), width=3)
+    S = (6, 3, 2)
+    d.polygon([(x, G + 15 * math.sin(x / 90)) for x in range(0, W + 20, 20)] + [(W, H), (0, H)], fill=S)
+    hut(d, 230, G + 10, 260, S); hut(d, 860, G + 20, 200, S)
+    palm(d, 80, G + 10, 900, S); tree(d, 1000, G, 700, S)
+    sage(d, 620, G + 60, 1.0, S)
+    d.polygon([(470, G + 90), (510, G + 40), (550, G + 90)], fill=S)   # havan kund
+    return img
+def scene_G():   # forest path near the ashram, day turning to evening: the snake on the path
+    img = sky((150, 92, 50), (60, 30, 16), stars=0); d = ImageDraw.Draw(img)
+    G = 1280; S = (10, 6, 4)
+    d.rectangle((0, G, W, H), fill=(26, 14, 8))
+    d.polygon([(380, G), (700, G), (W + 200, H), (-200, H)], fill=(64, 36, 20))
+    tree(d, 130, G + 20, 1000, S); tree(d, 960, G + 10, 900, S); palm(d, 820, G, 700, S)
+    for fx in (250, 330):                                         # friends at a distance
+        woman(d, fx, G + 40, 0.6, S)
+    return img
+def scene_F():   # Ruru alone in the dark forest, grieving
+    img = moon(sky((14, 10, 22), (3, 2, 4), stars=90), 760, 420, 60)
+    img = add_glow(img, 520, 1250, 330, (75, 62, 88)); d = ImageDraw.Draw(img)   # moonlit clearing behind Ruru
+    G = 1360
+    d.rectangle((0, G, W, H), fill=(2, 2, 3))
+    for i in range(8): tree(d, 60 + i * 140 + random.randint(-30, 30), G + random.randint(0, 40), random.randint(500, 1000))
+    kneeling(d, 520, G + 40, 1.3, bow=0.6)
+    return img
+def scene_V():   # the devaduta appears as light; Ruru kneels before it
+    img = add_glow(sky((16, 12, 26), (4, 3, 6), stars=120), 360, 1260, 300, (80, 58, 34)); d = ImageDraw.Draw(img)
+    G = 1380
+    d.rectangle((0, G, W, H), fill=(3, 2, 4))
+    for i in range(7): tree(d, 40 + i * 170, G + 20, random.randint(500, 900))
+    kneeling(d, 330, G + 40, 1.15, bow=0.3)
+    return img
+def scene_L():   # dawn: Pramadvara breathes again
+    img = sky((70, 40, 60), (210, 120, 60), stars=0); d = ImageDraw.Draw(img)
+    G = 1300; S = (12, 6, 6)
+    d.rectangle((0, G, W, H), fill=S)
+    tree(d, 120, G, 800, S); palm(d, 980, G, 750, S)
+    d.rounded_rectangle((300, G - 40, 760, G + 10), radius=18, fill=(40, 30, 10))   # bed of leaves
+    d.rounded_rectangle((330, G - 74, 690, G - 36), radius=18, fill=S); d.ellipse((680, G - 88, 730, G - 38), fill=S)  # lying figure
+    kneeling(d, 210, G + 20, 1.35, S, bow=0.2)
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
-SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D}
+SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D,
+          "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L}
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -321,6 +447,23 @@ def draw_frame(tm, f):
         lx, ly = person(ImageDraw.Draw(img), 230, 1520, 1.25, 1, 0)
         if LANTERN_OFF is None or tm < LANTERN_OFF: lamp = (lx, ly, 300)
     if key == "E": lamp = (655, 1340, 330)
+    if key == "T": lamp = (860, 1160, 300)
+    if key == "J": lamp = (510, 1290, 160)
+    if key == "G":   # Pramadvara walks along the path; the snake lifts its head near the end of the shot
+        d = ImageDraw.Draw(img := img.copy()); px = 330 + 330 * min(1, prog * 1.25)
+        woman(d, px, 1560, 0.95, (10, 6, 4), math.sin(tm * 5))
+        sx = 720; rise = max(0, (prog - 0.7) / 0.3)
+        d.line([(sx - 160 + i * 8, 1610 + 10 * math.sin(i / 2.2 + tm * 3)) for i in range(26)], fill=(8, 6, 3), width=16)
+        d.line((sx + 40, 1610, sx + 52, 1610 - 70 * rise), fill=(8, 6, 3), width=16); d.ellipse((sx + 36, 1590 - 70 * rise, sx + 72, 1616 - 70 * rise), fill=(8, 6, 3))
+    if key == "V":   # radiant figure of the devaduta
+        a2 = min(1, prog * 3); m = Image.new("L", (W, H))
+        person(ImageDraw.Draw(m), 700, 1250, 1.25, -1, 0, 255, arm_up=True)
+        m = m.filter(ImageFilter.GaussianBlur(9)); halo = m.filter(ImageFilter.GaussianBlur(45))
+        a = np.asarray(img, np.float32); mm = np.asarray(m, np.float32)[..., None] / 255 * a2; hm = np.asarray(halo, np.float32)[..., None] / 255 * a2
+        a = a * (1 - mm * 0.8) + np.array([255, 232, 185]) * mm * 0.9 + np.array([255, 190, 90]) * hm * 0.6
+        img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+        lamp = (700, 900, 420 * a2 + 1, False)
+    if key == "L": lamp = (540, 1300, 200 + 500 * prog, False)
     if key == "K":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
@@ -336,7 +479,8 @@ def draw_frame(tm, f):
     if lamp:
         fl = 0.85 + 0.15 * math.sin(tm * 23) * math.sin(tm * 7.3)
         lx = (lamp[0] - ox) * z; ly = (lamp[1] - oy) * z
-        fr = fr + glow_mask(lx, ly, lamp[2] * z) * fl * WARM * 0.55 + glow_mask(lx, ly, 14 * z) * WARM * 1.2
+        fr = fr + glow_mask(lx, ly, lamp[2] * z) * fl * WARM * 0.55
+        if len(lamp) < 4 or lamp[3]: fr = fr + glow_mask(lx, ly, 14 * z) * WARM * 1.2   # bright flame core
     if key == "K":
         fr = fr + glow_mask((540 - ox) * z, (1515 - oy) * z, 120 * z) * WARM * 0.35
     if key in "APBRM":
@@ -345,13 +489,15 @@ def draw_frame(tm, f):
         fr = fr * (1 - fl2 * 0.6) + (110 if key == "M" else 70) * fl2
     if key == "B" and LANTERN_OFF and tm >= LANTERN_OFF: fr *= 0.72
     if key == "C": fr *= 0.85 + 0.15 * math.sin(tm * 2.1)
-    flick = 1.0 if (key == "M" or random.random() > 0.04) else random.uniform(0.6, 0.85)
+    flick = 1.0 if (key == "M" or PAGE["intro"] == "bell" or random.random() > 0.04) else random.uniform(0.6, 0.85)
     fr = fr * vig * flick + grains[f % 6]
     if local < 0.3 and f > 0: fr *= local / 0.3
     return np.clip(fr, 0, 255).astype(np.uint8)
 
 # ================= SUBTITLES =================
 def ts(s): return f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
+BRAND_LINE = [] if PAGE["intro"] == "bell" else [   # the Bharat logo already carries the name
+    f"Dialogue: 0,{ts(0.15)},{ts(INTRO - 0.05)},Brand,,0,0,0,,{{\\fad(150,200)}}{PAGE['brand']}"]
 ass = [
     "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "", "[V4+ Styles]",
     "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
@@ -361,13 +507,14 @@ ass = [
     "Style: End,Noto Sans Devanagari,84,&H0030D8FF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,6,2,5,80,80,0,1",
     "Style: Brand,Noto Sans Devanagari,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,0,0,1,4,2,2,60,60,560,1",
     "Style: Mark,Noto Sans,34,&H70FFFFFF,&H70FFFFFF,&H90000000,&H00000000,1,0,0,0,100,100,1,0,1,2,0,9,40,40,60,1",
+    "Style: Tag,Noto Sans Devanagari,56,&H0040C8FF,&H00FFFFFF,&H00142040,&H00142040,1,0,0,0,100,100,0,0,3,10,0,7,48,40,58,1",
     "Style: Handle,Noto Sans,64,&H0030D8FF,&H00FFFFFF,&H00000000,&H90000000,1,0,0,0,100,100,1,0,1,5,2,2,60,60,330,1",
     "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
-    f"Dialogue: 0,{ts(0.15)},{ts(INTRO - 0.05)},Brand,,0,0,0,,{{\\fad(150,200)}}दस्तक-ए-डर",
     f"Dialogue: 0,{ts(INTRO)},{ts(dur)},Mark,,0,0,0,,{HANDLE}",
     f"Dialogue: 0,{ts(timings[-1][0])},{ts(dur)},Handle,,0,0,0,,{{\\fad(200,0)}}👉 {HANDLE}",
     f"Dialogue: 0,{ts(INTRO)},{ts(timings[min(1, len(LINES) - 1)][1])},Hook,,0,0,0,,{{\\fad(200,200)}}{STORY['hook']}",
 ]
+if STORY.get("tag"): ass.append(f"Dialogue: 0,{ts(INTRO)},{ts(dur)},Tag,,0,0,0,,{STORY['tag']}")
 SUB_MODE = os.environ.get("SUB_MODE", "chunk")   # "chunk" = 2-3 words at a time, "line" = full sentence
 def word_times(i, ln):
     a, b = timings[i]
@@ -394,6 +541,7 @@ for i, ln in enumerate(LINES):
         st0 = ch[0][1]; en0 = chunks[c + 1][0][1] if c + 1 < len(chunks) else b + 0.3
         parts = "".join(f"{{\\k{max(1, round(d * 100))}}}{w} " for w, _, d in ch)
         ass.append(f"Dialogue: 0,{ts(st0)},{ts(en0)},Chunk,,0,0,0,,{{\\fscx112\\fscy112\\t(0,120,\\fscx100\\fscy100)}}{parts.strip()}")
+ass += BRAND_LINE
 SUBS = os.path.join(OUT_DIR, f".subs_{STORY['id']}.ass"); open(SUBS, "w", encoding="utf-8").write("\n".join(ass))
 
 # ================= RENDER =================
