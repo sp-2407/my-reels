@@ -32,7 +32,7 @@ kneeling rishi, L dawn with a figure lying on leaves and a rishi beside, D end c
 History stories will need new scenes (fort on a hill, palace hall, treasure vault, temple ruins, battlefield at dusk,
 stepwell...). Add `scene_X()` functions in the same warm silhouette style with a single unused letter key
 and register them in SCENES.
-Sounds: page intro is a temple bell; background is a synthesized tanpura drone. Line sfx: "bell" (at line start),
+Sounds: page intro is a temple bell; background music is a synthesized santoor melody (raga Bhairav) over a soft harmonium drone (toolkit/bharat_music.py, default "santoor+drone"; a story can set "music" to tanpura, flute, santoor, drone or a mix like "flute+drone"). Line sfx: "bell" (at line start),
 "bell_end" (after line), "sting", "sting_soft", "heartbeat", "footsteps", "run", "whoosh". Avoid horror beds
 (ghost_whispers, female_crying) on this page.
 

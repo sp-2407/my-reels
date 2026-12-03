@@ -96,8 +96,16 @@ def bell_snd(f=520, sec=4.5, level=0.5):
         out += amp * np.sin(2 * np.pi * f * ratio * ph) * np.exp(-dec * ph)
     out[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))
     return out / np.abs(out).max() * level
+MUSIC = os.environ.get("MUSIC", STORY.get("music", "santoor+drone"))   # bharat: tanpura | flute | santoor | drone, join with +
 if PAGE["drone"] == "tanpura":
-    amb = tanpura(n) * 0.11 + 0.02 * np.sin(2 * np.pi * 69.3 * tt)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import bharat_music as bm
+    LEVEL = {"tanpura": 0.11, "flute": 0.07, "santoor": 0.10, "drone": 0.08}
+    parts = MUSIC.split("+"); amb = np.zeros(n)
+    for m in parts:
+        sig = {"tanpura": lambda: tanpura(n), "flute": lambda: bm.flute(n, SR),
+               "santoor": lambda: bm.santoor(n, SR), "drone": lambda: bm.pad(n, SR)}[m]()
+        amb += sig * LEVEL[m] * (0.65 if len(parts) > 1 and m == "drone" else 1.0)
+    amb += 0.02 * np.sin(2 * np.pi * 69.3 * tt)
 else:
     amb = 0.045 * np.sin(2 * np.pi * 55 * tt) + 0.025 * np.sin(2 * np.pi * 82.4 * tt + 0.5 * np.sin(0.3 * tt))
     wind = np.convolve(np.random.randn(n), np.ones(400) / 400, mode="same")
@@ -190,6 +198,11 @@ mix /= max(1.0, np.abs(mix).max() * 1.05)
 fd = at(0.9); mix[-fd:] *= np.linspace(1, 0, fd)
 os.makedirs(OUT_DIR, exist_ok=True)
 AUDIO = os.path.join(OUT_DIR, f".audio_{STORY['id']}.wav"); sf.write(AUDIO, mix, SR)
+if os.environ.get("AUDIO_ONLY"):   # swap the soundtrack of an already rendered reel (video frames are unchanged)
+    src = os.environ["AUDIO_ONLY"]; dst = os.environ.get("AUDIO_OUT", src)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-i", AUDIO, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", dst], check=True)
+    print("audio replaced ->", dst); sys.exit(0)
 
 # ================= DRAWING HELPERS =================
 def sky(top=(8, 12, 28), bot=(2, 3, 6), stars=160):

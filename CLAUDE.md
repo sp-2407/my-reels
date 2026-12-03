@@ -40,7 +40,7 @@ which reels did best and one concrete idea for the coming week.
 
 Files: `bharat/STORY_GUIDE.md` (rules, accuracy, scenes), `bharat/series_log.md` (log + ideas),
 stories in `bharat/stories/partNN.json`, reels in `bharat/reels/reel_NN.mp4`. Same toolkit: a story with
-`"page": "bharat"` gets the Bharat logo, bell intro, tanpura drone, voice hm_psi and the on-screen tag from `"tag"`.
+`"page": "bharat"` gets the Bharat logo, bell intro, santoor + harmonium drone music, voice hm_psi and the on-screen tag from `"tag"`.
 
 ## Daily run (separate scheduled task, reel must reach him by 1 PM, same as Dastak)
 1. `bash toolkit/setup.sh`.
