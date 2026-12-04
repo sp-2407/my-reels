@@ -25,6 +25,18 @@ Goal: every reel must feel worth watching to the end, and make the viewer want t
    (wronged bride, lost child, cursed object, time loop, someone who is already dead and doesn't know).
 8. Keep recurring brand motif: a **knock (दस्तक)** at a key moment whenever it fits naturally.
 
+## Clarity first (viewer feedback: stories must be easy to follow on one watch)
+- **No surprise characters.** Every person must be introduced with their relation to the main character the
+  first time they appear: "रामू की दादी", "रामू की बड़ी बहन सीमा", "गाँव के बूढ़े बाबा". Never just "दादी" or "दीदी".
+- **At most 3 characters per part** (main character + 2). Prefer reusing characters already introduced in the series.
+- **Tell it in order.** Events happen in time order; avoid flashbacks. If the past must be told, one character tells it
+  in plain words ("पचास साल पहले...").
+- **One idea per line.** Each line says one clear thing. Short sentences, everyday words.
+- **Part 2/3 recap** must say who the main character is and what just happened, in one simple line.
+- **The twist must be stated plainly** in one sentence so nobody misses it.
+- Before rendering, re-read the script as a first-time viewer: "Would someone who never saw Part 1 understand who is
+  who?" If not, simplify.
+
 ## Rules
 - Always original stories. Do not retell famous creepypastas, films or web series plots.
 - No gore, no self-harm, no violence against children, nothing sexual. Fear comes from suspense, not blood.

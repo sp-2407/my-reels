@@ -413,9 +413,20 @@ def scene_L():   # dawn: Pramadvara breathes again
     d.rounded_rectangle((330, G - 74, 690, G - 36), radius=18, fill=S); d.ellipse((680, G - 88, 730, G - 38), fill=S)  # lying figure
     kneeling(d, 210, G + 20, 1.35, S, bow=0.2)
     return img
+def scene_W():   # the well at night with the bride (red outfit, veil) standing beside it
+    img = scene_B(); d = ImageDraw.Draw(img)
+    bx, by = 930, 1440                                   # bride's feet
+    R1, R2 = (48, 5, 8), (70, 9, 13)
+    d.polygon([(bx - 95, by), (bx + 95, by), (bx + 40, by - 260), (bx - 40, by - 260)], fill=R1)      # lehenga
+    d.polygon([(bx - 38, by - 255), (bx + 38, by - 255), (bx + 30, by - 400), (bx - 30, by - 400)], fill=R1)  # body
+    d.ellipse((bx - 24, by - 455, bx + 24, by - 400), fill=(20, 4, 6))                                   # face (dark)
+    d.polygon([(bx, by - 480), (bx - 60, by - 410), (bx - 75, by - 230), (bx - 30, by - 250),
+               (bx + 30, by - 250), (bx + 75, by - 230), (bx + 60, by - 410)], fill=R2)                 # veil (ghoonghat)
+    d.ellipse((bx - 24, by - 455, bx + 24, by - 400), fill=(20, 4, 6))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
-SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D,
+SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L}
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -459,6 +470,8 @@ def draw_frame(tm, f):
     if key == "B":
         lx, ly = person(ImageDraw.Draw(img), 230, 1520, 1.25, 1, 0)
         if LANTERN_OFF is None or tm < LANTERN_OFF: lamp = (lx, ly, 300)
+    if key == "W":   # Ramu with his lantern on the left; the bride glows faintly red on the right
+        lx, ly = person(ImageDraw.Draw(img := img.copy()), 230, 1520, 1.25, 1, 0); lamp = (lx, ly, 300)
     if key == "E": lamp = (655, 1340, 330)
     if key == "T": lamp = (860, 1160, 300)
     if key == "J": lamp = (510, 1290, 160)
@@ -501,6 +514,8 @@ def draw_frame(tm, f):
         fl2 = fog[:, sh:sh + W][..., None] * fogmask
         fr = fr * (1 - fl2 * 0.6) + (110 if key == "M" else 70) * fl2
     if key == "B" and LANTERN_OFF and tm >= LANTERN_OFF: fr *= 0.72
+    if key == "W":
+        fr = fr + glow_mask((930 - ox) * z, (1200 - oy) * z, 230 * z) * np.array([120, 12, 18], np.float32) * (0.22 + 0.06 * math.sin(tm * 1.7))
     if key == "C": fr *= 0.85 + 0.15 * math.sin(tm * 2.1)
     flick = 1.0 if (key == "M" or PAGE["intro"] == "bell" or random.random() > 0.04) else random.uniform(0.6, 0.85)
     fr = fr * vig * flick + grains[f % 6]
