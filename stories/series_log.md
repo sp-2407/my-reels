@@ -4,15 +4,18 @@
 - Part 1 (posted 2 Dec 2026, manually): A village in Bihar has an old well near a peepal tree. People say after
   midnight a woman cries there. Ramu goes alone with a lantern on a bet. At the well the lantern dies, he hears
   crying, looks in: his reflection is missing, someone else stares back.
-- Part 2 (scheduled 3 Dec 2026, 8:30 PM via Buffer, file reels/reel_02.mp4, story stories/part02.json):
+- Part 2 (posted 3 Dec 2026, 8:30 PM via Buffer, file reels/reel_02.mp4, story stories/part02.json):
   A voice from the water whispers "रामू..." He runs. Next morning villagers find him unconscious by the well,
   clothes soaking wet as if someone pulled him out. Old Baba says 50 years ago a bride fell into that well on her
   wedding night and has waited for someone ever since. That night someone knocks on Ramu's door; the same voice:
   "रामू... दरवाज़ा खोलो।" Cliffhanger: did Ramu open the door?
-- Part 3 (NEXT): resolve with a twist. Plant: the bride "waits for someone" and she *pulled Ramu out* of the
-  water (wet clothes) — she saved him rather than harmed him. Possible twist: Ramu's grandfather was the groom who
-  ran away that night / or she was pushed and wants the truth told. End the series satisfyingly, and tease the next
-  series in the last line.
+- Part 3 (scheduled 4 Dec 2026, 8:30 PM via Buffer, reels/reel_03.mp4, stories/part03.json) — SERIES COMPLETE.
+  Nobody is outside the door, only wet footprints leading to the well. Ramu follows them; the bride stands by the
+  well, sad, not scary. She saved him that night. 50 years ago her groom was to meet her there but never came.
+  Twist: the groom, Raghunath, was Ramu's own grandfather. Ramu places his grandfather's photo at the well; the
+  crying never returns. (Rewritten for clarity after Shubham found the first draft confusing: it introduced
+  "dadi" and "didi" without saying who they were. See "Clarity first" in STORY_GUIDE.md.)
+- Next run: start a NEW series (pick from the ideas below).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 1. हाइवे की लिफ़्ट — a truck driver on NH-19 at 2 AM gives a lift to a woman in a red saree; the dhaba owner says she died 10 years ago.
