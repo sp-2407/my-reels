@@ -9,6 +9,9 @@ Next reel type: look at the last entry below and pick the other type.
   Menaka, raised in rishi Sthulakesha's ashram). She is bitten by a snake days before the wedding; a devaduta tells the
   grieving Ruru he can give half his life; Dharmaraja accepts and she lives. Cliffhanger: Ruru's vow that leads him
   to a cursed rishi.
+- Reel 02 — इतिहास — एलोरा का कैलाश मंदिर (Cave 16; 8th c., Rashtrakuta period, attributed to Krishna I; Baroda copper plate c. 812 CE;
+  queen's vow + sculptor Kokasa from the Marathi Katha-Kalpataru, told as लोककथा). Status: approved 5 Dec 2026, scheduled in Buffer
+  for 5 Dec 2026, 7:00 PM IST. Carved top-down from one rock; ends on the legend of the shikhara carved first. New scenes O, N, U.
 
 ## Next mythology part (भाग 2, faithful to Adi Parva)
 Ruru vows to kill every snake he meets. He raises his staff at a Dundubha (non-venomous snake), which speaks:
@@ -37,5 +40,5 @@ story of Janamejaya's snake sacrifice (teaser for a later series: Astika stoppin
 6. नालंदा — the library said to have burned for months.
 7. ललितादित्य मुक्तापीड — the Kashmir emperor few people know.
 8. लोथल का डॉकयार्ड — one of the oldest known docks in the world.
-9. कैलाश मंदिर, एलोरा — carved top-down from a single rock.
+9. ~~कैलाश मंदिर, एलोरा~~ — done (reel 02).
 10. रानी की वाव — the stepwell buried in silt for centuries.
