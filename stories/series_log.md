@@ -15,11 +15,18 @@
   Twist: the groom, Raghunath, was Ramu's own grandfather. Ramu places his grandfather's photo at the well; the
   crying never returns. (Rewritten for clarity after Shubham found the first draft confusing: it introduced
   "dadi" and "didi" without saying who they were. See "Clarity first" in STORY_GUIDE.md.)
-- Next run: start a NEW series (pick from the ideas below).
+
+## Series 2: हॉस्टल रूम 304 (Hostel Room 304) — 3 parts
+Characters: Aman (new student, main), Rohit (hostel senior who gave him the key), Mishra ji (hostel warden).
+- Part 1 (scheduled 5 Dec 2026, 8:30 PM via Buffer, reels/reel_04.mp4, stories/part04.json):
+  Senior Rohit gives new student Aman the key to room 304. At 2 AM typing comes from the empty, dusty bed's side;
+  fresh finger marks in the desk dust. Next night Aman's closed laptop turns on and types "अमन, मेरी कुर्सी पर मत बैठा करो।"
+  Warden Mishra ji: 304 has been locked for 10 years and he has its only key. Cliffhanger: that night a knock comes
+  from INSIDE Aman's cupboard. Planted clue for Part 3: Rohit, the friendly senior who handed over the key.
+- Next run: Part 2 (who/what is in the cupboard; escalate), then Part 3 twist built on the Rohit clue.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 1. हाइवे की लिफ़्ट — a truck driver on NH-19 at 2 AM gives a lift to a woman in a red saree; the dhaba owner says she died 10 years ago.
-2. हॉस्टल रूम 304 — a new student keeps hearing someone typing on the empty bed's side; the warden says 304 was locked for years.
 3. ट्रेन की आख़िरी बोगी — the last coach of a night train is always empty; one passenger who boards it never gets off.
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
 5. नानी की संदूक — a grandchild opens grandmother's locked trunk; an old photo has one extra person who is in every family photo since.
