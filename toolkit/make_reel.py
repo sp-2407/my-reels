@@ -136,6 +136,9 @@ def knock_snd():
     L = at(0.16); e = np.exp(-np.linspace(0, 10, L)); ph = np.arange(L) / SR
     return (0.9 * np.sin(2 * np.pi * 105 * ph) + 0.5 * np.sin(2 * np.pi * 230 * ph)
             + np.convolve(np.random.randn(L), np.ones(8) / 8, "same") * 1.2) * e * 0.55
+def click_snd():
+    L = at(0.03); e = np.exp(-np.linspace(0, 12, L))
+    return (np.diff(np.random.randn(L + 1)) * 0.5 + 0.3 * np.sin(2 * np.pi * 1800 * np.arange(L) / SR)) * e * 0.35
 def step_snd():
     L = at(0.12); e = np.exp(-np.linspace(0, 9, L))
     return (np.convolve(np.random.randn(L), np.ones(30) / 30, "same") * 3.5 + 0.4 * np.sin(2 * np.pi * 70 * np.arange(L) / SR)) * e * 0.35
@@ -169,6 +172,9 @@ for i, ln in enumerate(LINES):
         elif fx == "heartbeat":
             x = a
             while x < b + 1.5: add(beat_snd(), x); add(beat_snd() * 0.7, x + 0.22); x += 0.85
+        elif fx == "typing":   # fast keyboard clicks from a third into the line until its end
+            x = a + (b - a) * 0.35
+            while x < b + 0.3: add(click_snd() * random.uniform(0.6, 1.0), x); x += random.uniform(0.07, 0.16)
         elif fx == "sting": add(sting_snd(), a)
         elif fx == "bell": add(bell_snd(level=0.35), a)
         elif fx == "bell_end": add(bell_snd(level=0.3), b + 0.1)
@@ -424,10 +430,72 @@ def scene_W():   # the well at night with the bride (red outfit, veil) standing 
                (bx + 30, by - 250), (bx + 75, by - 230), (bx + 60, by - 410)], fill=R2)                 # veil (ghoonghat)
     d.ellipse((bx - 24, by - 455, bx + 24, by - 400), fill=(20, 4, 6))
     return img
+
+# ---------- Series 2: hostel room 304 ----------
+def scene_H():   # old hostel block at night, one window on the third floor faintly lit
+    img = moon(sky(), 860, 300, 70); d = ImageDraw.Draw(img)
+    G = 1380; S = (5, 5, 7)
+    d.rectangle((90, 560, 990, G), fill=(12, 12, 16))                       # building
+    d.rectangle((70, 540, 1010, 575), fill=S)                              # roof ledge
+    for fl, yy in enumerate((640, 800, 960, 1120)):
+        for xx in range(150, 960, 150):
+            d.rectangle((xx, yy, xx + 70, yy + 95), fill=(4, 4, 6))
+    d.rectangle((600, 640, 670, 735), fill=(70, 95, 120))                  # the lit window (3rd floor = top row)
+    d.rectangle((0, G, W, H), fill=S); d.rectangle((440, 1180, 640, G), fill=(3, 3, 4))   # entrance
+    tree(d, 40, G + 10, 800, S); tree(d, 1050, G + 10, 700, S)
+    return img
+def scene_Y():   # hostel corridor: tube light, doors on both sides, door 304 with a number plate
+    img = Image.fromarray(np.full((H, W, 3), (14, 16, 18), np.uint8)); d = ImageDraw.Draw(img)
+    vx, vy = 540, 820
+    d.polygon([(0, 1500), (W, 1500), (vx + 70, vy + 60), (vx - 70, vy + 60)], fill=(22, 22, 24))     # floor
+    d.polygon([(0, 150), (W, 150), (vx + 70, vy - 60), (vx - 70, vy - 60)], fill=(10, 11, 13))       # ceiling
+    d.rectangle((vx - 70, vy - 60, vx + 70, vy + 60), fill=(2, 2, 3))                             # far dark end
+    for k2 in range(4):                                                                         # doors
+        f = 0.25 + k2 * 0.2; top = 150 + (vy - 60 - 150) * f + 120 * (1 - f); bot = 1500 - (1500 - vy - 60) * f
+        xl = vx - 70 - (vx - 70) * (1 - f); w2 = 90 * (1 - f) + 20
+        d.rectangle((xl + 10, top, xl + 10 + w2, bot), fill=(30, 22, 16))
+        xr = vx + 70 + (W - vx - 70) * (1 - f); d.rectangle((xr - 10 - w2, top, xr - 10, bot), fill=(30, 22, 16))
+    d.rectangle((20, 360, 230, 1480), fill=(40, 28, 18))                                          # near door: 304
+    d.rectangle((70, 520, 180, 580), fill=(150, 140, 110))
+    try:
+        from PIL import ImageFont
+        fnt = ImageFont.truetype(subprocess.run(["fc-match", "-f", "%{file}", "Noto Sans:bold"], capture_output=True, text=True).stdout, 46)
+        d.text((125, 550), "304", fill=(20, 16, 12), font=fnt, anchor="mm")
+    except Exception: pass
+    d.rectangle((vx - 160, 175, vx + 160, 195), fill=(200, 215, 210))                             # tube light
+    S = (2, 2, 3)
+    person(d, 470, 1140, 0.75, -1, 0, S); person(d, 610, 1150, 0.8, 1, 0, S)                     # two people far away
+    return img
+def room(laptop_open=False):   # hostel room 304: cupboard, Aman's bed, desk with laptop, the empty dusty bed
+    y = np.linspace(0, 1, H)[:, None]
+    g = (np.array([16, 20, 30]) * (1 - y)[..., None] + np.array([6, 7, 10]) * y[..., None]).repeat(W, 1)
+    img = Image.fromarray(g.astype(np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1300, W, H), fill=(8, 8, 10))                                                 # floor
+    d.rectangle((520, 430, 800, 760), fill=(22, 30, 48)); d.ellipse((690, 470, 750, 530), fill=(150, 155, 150))  # window + moon
+    d.line((660, 430, 660, 760), fill=(6, 7, 10), width=10); d.line((520, 595, 800, 595), fill=(6, 7, 10), width=10)
+    d.rectangle((30, 520, 250, 1320), fill=(10, 10, 12)); d.line((140, 540, 140, 1300), fill=(26, 26, 30), width=4)   # almirah
+    d.rectangle((118, 880, 132, 940), fill=(60, 60, 60)); d.rectangle((148, 880, 162, 940), fill=(60, 60, 60))
+    S = (3, 3, 5)
+    d.rectangle((270, 1130, 520, 1170), fill=S); d.rectangle((270, 1170, 290, 1300), fill=S); d.rectangle((500, 1170, 520, 1300), fill=S)
+    d.rounded_rectangle((290, 1088, 500, 1132), radius=18, fill=(14, 16, 24)); d.ellipse((290, 1070, 345, 1125), fill=S)   # Aman asleep
+    d.rectangle((560, 1060, 760, 1085), fill=S); d.rectangle((575, 1085, 595, 1300), fill=S); d.rectangle((725, 1085, 745, 1300), fill=S)  # desk
+    d.rectangle((790, 1130, 1060, 1170), fill=S); d.rectangle((790, 1170, 810, 1300), fill=S); d.rectangle((1040, 1170, 1060, 1300), fill=S)
+    d.rectangle((805, 1110, 1045, 1130), fill=(46, 44, 40))                                       # dusty empty mattress
+    for _ in range(140): d.point((random.randint(805, 1045), random.randint(1110, 1129)), fill=(70, 66, 60))
+    if laptop_open:
+        d.polygon([(610, 1058), (710, 1058), (722, 945), (622, 945)], fill=(150, 185, 235))           # glowing screen
+        for k2 in range(3): d.line((636, 975 + k2 * 22, 700 - k2 * 15, 975 + k2 * 22), fill=(40, 60, 100), width=5)
+        d.rectangle((600, 1052, 720, 1060), fill=(30, 30, 36))
+    else:
+        d.rectangle((605, 1048, 715, 1060), fill=(30, 30, 36))
+    return img
+def scene_Q(): return room(False)
+def scene_Z(): return room(True)
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
-          "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L}
+          "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
+          "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z}
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -490,6 +558,9 @@ def draw_frame(tm, f):
         img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         lamp = (700, 900, 420 * a2 + 1, False)
     if key == "L": lamp = (540, 1300, 200 + 500 * prog, False)
+    if key in "QZ":
+        for kt in KNOCK_TIMES:
+            if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "K":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
@@ -499,7 +570,7 @@ def draw_frame(tm, f):
             d.rectangle((430, 1500, 500, 1512), fill=(0, 0, 0)); d.rectangle((560, 1500, 630, 1512), fill=(0, 0, 0))
     z = 1.0 + 0.10 * prog
     cw, ch = int(W / z), int(H / z)
-    ox = int((W - cw) * (0.5 + (0.08 * math.sin(tm * 0.3) if key not in "CPRK" else 0))) + shake; oy = int((H - ch) / 2)
+    ox = int((W - cw) * (0.5 + (0.08 * math.sin(tm * 0.3) if key not in "CPRKQZY" else 0))) + shake; oy = int((H - ch) / 2)
     ox = max(0, min(W - cw, ox))
     fr = np.asarray(img.crop((ox, oy, ox + cw, oy + ch)).resize((W, H), Image.BILINEAR), np.float32)
     if lamp:
@@ -516,6 +587,10 @@ def draw_frame(tm, f):
     if key == "B" and LANTERN_OFF and tm >= LANTERN_OFF: fr *= 0.72
     if key == "W":
         fr = fr + glow_mask((930 - ox) * z, (1200 - oy) * z, 230 * z) * np.array([120, 12, 18], np.float32) * (0.22 + 0.06 * math.sin(tm * 1.7))
+    if key == "Z":
+        fr = fr + glow_mask((666 - ox) * z, (1000 - oy) * z, 260 * z) * np.array([90, 130, 200], np.float32) * (0.5 + 0.08 * math.sin(tm * 9))
+    if key == "Y": fr *= 0.92 + 0.08 * math.sin(tm * 31) * math.sin(tm * 5)
+    if key == "H": fr = fr + glow_mask((635 - ox) * z, (688 - oy) * z, 60 * z) * np.array([60, 90, 120], np.float32) * 0.5
     if key == "C": fr *= 0.85 + 0.15 * math.sin(tm * 2.1)
     flick = 1.0 if (key == "M" or PAGE["intro"] == "bell" or random.random() > 0.04) else random.uniform(0.6, 0.85)
     fr = fr * vig * flick + grains[f % 6]
