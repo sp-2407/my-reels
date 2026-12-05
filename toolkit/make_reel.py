@@ -491,11 +491,62 @@ def room(laptop_open=False):   # hostel room 304: cupboard, Aman's bed, desk wit
     return img
 def scene_Q(): return room(False)
 def scene_Z(): return room(True)
+def shikhara(d, cx, base, w, h, col):   # Dravida-style stepped temple tower with a dome on top
+    tiers = 5
+    for k in range(tiers):
+        tw = w * (1 - k * 0.16); th = h * 0.75 / tiers
+        y1 = base - k * th
+        d.rectangle((cx - tw / 2, y1 - th, cx + tw / 2, y1), fill=col)
+        for j in range(-2, 3):
+            d.rectangle((cx + j * tw / 5 - tw * 0.05, y1 - th - th * 0.25, cx + j * tw / 5 + tw * 0.05, y1 - th), fill=col)
+    top = base - h * 0.75; dw = w * 0.32
+    d.ellipse((cx - dw / 2, top - dw * 0.8, cx + dw / 2, top + dw * 0.2), fill=col)
+    d.polygon([(cx - 8, top - dw * 0.78), (cx + 8, top - dw * 0.78), (cx, top - dw * 1.25)], fill=col)   # kalasha
+def scene_O():   # Kailasa temple standing inside the rock-cut pit, golden afternoon light
+    img = sky((200, 120, 60), (90, 45, 22), stars=0)
+    img = add_glow(img, 540, 700, 300, (90, 60, 20)); d = ImageDraw.Draw(img)
+    R1, R2, S = (96, 52, 30), (70, 36, 22), (22, 10, 6)
+    d.polygon([(0, 560), (230, 600), (230, H), (0, H)], fill=R1)          # left cliff wall
+    d.polygon([(W, 540), (850, 590), (850, H), (W, H)], fill=R1)          # right cliff wall
+    for yy in range(640, H, 90):
+        d.line((0, yy, 230, yy + 12), fill=R2, width=4); d.line((850, yy + 10, W, yy - 4), fill=R2, width=4)
+    for x in (30, 110, 190): d.rectangle((x, 1000, x + 40, 1200), fill=R2)   # carved cave openings in the wall
+    for x in (880, 960): d.rectangle((x, 1000, x + 40, 1200), fill=R2)
+    d.rectangle((230, 1240, 850, H), fill=(40, 20, 12))                   # courtyard floor
+    d.rectangle((330, 1000, 750, 1250), fill=S)                           # plinth
+    for x in range(350, 740, 60): d.rectangle((x, 1150, x + 30, 1250), fill=(34, 16, 10))   # elephant frieze hint
+    shikhara(d, 540, 1000, 330, 560, S)
+    d.rectangle((640, 860, 660, 1240), fill=S); d.rectangle((420, 860, 440, 1240), fill=S)  # pillars (dhvaja stambha)
+    return img
+def scene_N():   # carving from the top: a hill with the shikhara emerging from it, tiny carvers with chisels on top
+    img = sky((150, 80, 44), (60, 28, 14), stars=0); d = ImageDraw.Draw(img)
+    hill, S = (84, 46, 28), (14, 7, 4)
+    d.polygon([(0, 900), (300, 820), (780, 820), (W, 880), (W, H), (0, H)], fill=hill)
+    d.polygon([(320, 820), (760, 820), (740, 1300), (340, 1300)], fill=(40, 20, 12))      # the cut
+    shikhara(d, 540, 1100, 260, 420, (58, 30, 18))                                       # tower emerging from the rock
+    d.rectangle((340, 1100, 740, 1300), fill=hill)                                       # still-uncut rock below it
+    for k in range(8): d.line((340, 1110 + k * 24, 740, 1110 + k * 24), fill=(70, 38, 24), width=3)
+    for i, x in enumerate((150, 240, 840, 930)):                                         # carvers on the hilltop
+        y = 860 if x < 540 else 875
+        person(d, x, y, 0.42, 1 if x < 540 else -1, 0, S, arm_up=True)
+    return img
+def scene_U():   # the queen keeping her vow: a woman with a diya, temple top far away at dawn
+    img = sky((60, 34, 60), (200, 110, 60), stars=30)
+    img = add_glow(img, 660, 1240, 120, (110, 70, 20)); d = ImageDraw.Draw(img)
+    G = 1300; S = (12, 6, 6)
+    d.polygon([(0, 1000), (400, 950), (W, 990), (W, G), (0, G)], fill=(40, 22, 22))       # distant hills
+    shikhara(d, 820, 990, 120, 200, (24, 12, 12))
+    d.rectangle((0, G, W, H), fill=S)
+    tree(d, 100, G, 700, S)
+    woman(d, 520, G + 30, 1.25, S)
+    d.ellipse((620, G - 30, 700, G + 5), fill=(120, 70, 30)); d.polygon([(660, G - 28), (650, G - 60), (660, G - 95), (670, G - 60)], fill=(255, 190, 80))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
-          "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z}
+          "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
+          "O": scene_O, "N": scene_N, "U": scene_U}
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
