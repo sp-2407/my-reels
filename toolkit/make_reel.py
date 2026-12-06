@@ -491,7 +491,7 @@ def room(laptop_open=False):   # hostel room 304: cupboard, Aman's bed, desk wit
     return img
 def scene_Q(): return room(False)
 def scene_Z(): return room(True)
-def scene_X():   # close-up: the almirah in room 304 standing open, an old dusty notebook on the middle shelf
+def scene_almirah():   # close-up: the almirah in room 304 standing open, an old dusty notebook on the middle shelf
     y = np.linspace(0, 1, H)[:, None]
     g = (np.array([14, 16, 22]) * (1 - y)[..., None] + np.array([5, 5, 8]) * y[..., None]).repeat(W, 1)
     img = Image.fromarray(g.astype(np.uint8)); d = ImageDraw.Draw(img)
@@ -509,7 +509,7 @@ def scene_X():   # close-up: the almirah in room 304 standing open, an old dusty
     for _ in range(90): d.point((random.randint(440, 640), random.randint(816, 858)), fill=(130, 120, 100))   # dust
     for _ in range(60): d.point((random.randint(300, 780), random.randint(300, 1240)), fill=(50, 48, 44))
     return img
-def scene_S():   # senior Rohit's room: empty, door open to the corridor light, the same notebook on his bed
+def scene_rohit_room():   # senior Rohit's room: empty, door open to the corridor light, the same notebook on his bed
     img = Image.fromarray(np.full((H, W, 3), (9, 10, 13), np.uint8)); d = ImageDraw.Draw(img)
     d.rectangle((0, 1250, W, H), fill=(6, 6, 8))                                                  # floor
     d.rectangle((700, 380, 940, 1250), fill=(150, 160, 150))                                      # open door: corridor light
@@ -572,12 +572,53 @@ def scene_U():   # the queen keeping her vow: a woman with a diya, temple top fa
     woman(d, 520, G + 30, 1.25, S)
     d.ellipse((620, G - 30, 700, G + 5), fill=(120, 70, 30)); d.polygon([(660, G - 28), (650, G - 60), (660, G - 95), (670, G - 60)], fill=(255, 190, 80))
     return img
+def snake(d, x, y, ln, col=(0, 0, 0), t=0.0, head=0.0, w=14):   # a long snake lying on the ground, head lifted by `head`
+    pts = [(x + i * ln / 30, y + 9 * math.sin(i / 2.3 + t * 3)) for i in range(31)]
+    d.line(pts, fill=col, width=w, joint="curve")
+    hx, hy = pts[-1]
+    d.line((hx, hy, hx + 14, hy - 80 * head), fill=col, width=w)
+    d.ellipse((hx - 4, hy - 80 * head - 16, hx + 34, hy - 80 * head + 10), fill=col)
+def scene_X():   # Ruru in the forest at dusk, staff raised over a snake on the ground
+    img = sky((92, 40, 30), (20, 8, 8), stars=20)
+    img = add_glow(img, 600, 1150, 300, (70, 34, 14)); d = ImageDraw.Draw(img)
+    G = 1290; S = (8, 4, 3)
+    d.rectangle((0, G, W, H), fill=S)
+    for x in (60, 190, 900, 1030): tree(d, x + random.randint(-20, 20), G + 10, random.randint(420, 560), (34, 14, 10))
+    person(d, 330, G, 1.35, 1, 0.25, S, arm_up=True)                      # Ruru
+    hx, hy = 330 + 40 * 1.35, G - 330 * 1.35 * 0.75
+    d.line((hx - 20, hy + 60, hx + 70, hy - 230), fill=S, width=18)          # raised staff
+    d.ellipse((310, G - 330 * 1.35 - 34, 344, G - 330 * 1.35 + 2), fill=S) # jata
+    return img
+def scene_S():   # long ago: a rishi at his fire-sacrifice, a friend creeping up with a snake made of grass
+    img = sky((40, 22, 30), (10, 5, 6), stars=60); d = ImageDraw.Draw(img)
+    G = 1290; S = (6, 3, 2)
+    d.rectangle((0, G, W, H), fill=S)
+    hut(d, 900, G, 240, S); tree(d, 90, G, 850, S)
+    kneeling(d, 600, G, 1.25, S, bow=0.1)                                    # Khagama at the fire
+    d.polygon([(380, G), (420, G - 50), (500, G - 50), (540, G)], fill=(30, 14, 6))   # havan kund
+    d.polygon([(410, G - 50), (440, G - 130), (460, G - 95), (480, G - 160), (510, G - 50)], fill=(255, 150, 50))
+    d.polygon([(435, G - 50), (458, G - 105), (482, G - 50)], fill=(255, 220, 120))
+    person(d, 190, G, 1.15, 1, 0.3, S)                                       # Sahasrapat creeping in
+    for k in range(14):                                                      # the grass snake, hanging from his hand
+        d.line((237 + k * 6, G - 200 + 30 * math.sin(k / 2), 243 + k * 6, G - 215 + 30 * math.sin(k / 2)), fill=(70, 80, 30), width=3)
+    d.line([(235 + k * 6, G - 200 + 30 * math.sin(k / 2)) for k in range(16)], fill=(90, 105, 40), width=11)
+    return img
+def scene_I():   # dawn light in the forest: the snake form falls away, a radiant rishi stands before Ruru
+    img = add_glow(sky((50, 30, 40), (120, 70, 40), stars=0), 700, 1050, 320, (90, 66, 36)); d = ImageDraw.Draw(img)
+    G = 1290; S = (10, 5, 4)
+    d.rectangle((0, G, W, H), fill=S)
+    for x in (50, 170, 960, 1050): tree(d, x + random.randint(-20, 20), G + 10, random.randint(420, 560), (40, 22, 16))
+    person(d, 300, G, 1.3, -1, 0, S)                                         # Ruru, staff lowered
+    d.line((230, G - 340, 210, G), fill=S, width=16)
+    d.ellipse((283, G - 429 - 34, 317, G - 429 + 2), fill=S)
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
-          "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z, "X": scene_X, "S": scene_S,
-          "O": scene_O, "N": scene_N, "U": scene_U}
+          "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
+          "O": scene_O, "N": scene_N, "U": scene_U, "X": scene_X, "S": scene_S, "I": scene_I,
+          "a": scene_almirah, "r": scene_rohit_room}   # lowercase keys: all capitals are taken
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -640,6 +681,18 @@ def draw_frame(tm, f):
         img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         lamp = (700, 900, 420 * a2 + 1, False)
     if key == "L": lamp = (540, 1300, 200 + 500 * prog, False)
+    if key == "X":   # the dundubha lies stretched on the path, lifting its head as Ruru stands over it
+        snake(ImageDraw.Draw(img := img.copy()), 470, 1268, 380, (8, 4, 3), tm, min(1, prog * 2), w=20)
+    if key == "S": lamp = (460, 1190, 260)
+    if key == "I":   # snake form fades on the ground, a rishi of light rises
+        a2 = min(1, prog * 2.2)
+        if a2 < 1: snake(ImageDraw.Draw(img := img.copy()), 560, 1275, 300, tuple(int(c * (1 - a2) + 10 * a2) for c in (40, 24, 14)), 0, 0)
+        m = Image.new("L", (W, H)); sage(ImageDraw.Draw(m), 720, 1290, 1.3, 255)
+        m = m.filter(ImageFilter.GaussianBlur(8)); halo = m.filter(ImageFilter.GaussianBlur(45))
+        a = np.asarray(img, np.float32); mm = np.asarray(m, np.float32)[..., None] / 255 * a2; hm = np.asarray(halo, np.float32)[..., None] / 255 * a2
+        a = a * (1 - mm * 0.8) + np.array([255, 232, 185]) * mm * 0.9 + np.array([255, 190, 90]) * hm * 0.6
+        img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+        lamp = (720, 900, 400 * a2 + 1, False)
     if key in "QZ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
