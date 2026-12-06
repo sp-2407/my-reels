@@ -491,6 +491,37 @@ def room(laptop_open=False):   # hostel room 304: cupboard, Aman's bed, desk wit
     return img
 def scene_Q(): return room(False)
 def scene_Z(): return room(True)
+def scene_X():   # close-up: the almirah in room 304 standing open, an old dusty notebook on the middle shelf
+    y = np.linspace(0, 1, H)[:, None]
+    g = (np.array([14, 16, 22]) * (1 - y)[..., None] + np.array([5, 5, 8]) * y[..., None]).repeat(W, 1)
+    img = Image.fromarray(g.astype(np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((270, 260, 810, 1280), fill=(26, 24, 22))                                         # almirah body
+    d.rectangle((300, 290, 780, 1250), fill=(4, 4, 5))                                            # dark inside
+    d.polygon([(270, 260), (110, 330), (110, 1210), (270, 1280)], fill=(18, 17, 16))             # left door swung open
+    d.polygon([(810, 260), (970, 330), (970, 1210), (810, 1280)], fill=(18, 17, 16))             # right door
+    d.rectangle((140, 740, 152, 800), fill=(60, 60, 60)); d.rectangle((928, 740, 940, 800), fill=(60, 60, 60))
+    for sy in (560, 860): d.rectangle((300, sy, 780, sy + 16), fill=(30, 28, 26))                # shelves
+    glow = Image.new("L", (W, H), 0); ImageDraw.Draw(glow).ellipse((330, 650, 750, 980), fill=110)
+    glow = glow.filter(ImageFilter.GaussianBlur(70))
+    img = Image.composite(Image.new("RGB", (W, H), (120, 110, 85)), img, glow); d = ImageDraw.Draw(img)
+    d.polygon([(420, 860), (660, 860), (640, 815), (440, 815)], fill=(95, 82, 60))               # notebook lying flat
+    d.line((440, 838, 640, 838), fill=(60, 50, 38), width=3)
+    for _ in range(90): d.point((random.randint(440, 640), random.randint(816, 858)), fill=(130, 120, 100))   # dust
+    for _ in range(60): d.point((random.randint(300, 780), random.randint(300, 1240)), fill=(50, 48, 44))
+    return img
+def scene_S():   # senior Rohit's room: empty, door open to the corridor light, the same notebook on his bed
+    img = Image.fromarray(np.full((H, W, 3), (9, 10, 13), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1250, W, H), fill=(6, 6, 8))                                                  # floor
+    d.rectangle((700, 380, 940, 1250), fill=(150, 160, 150))                                      # open door: corridor light
+    d.polygon([(700, 1250), (940, 1250), (1080, 1500), (520, 1500)], fill=(40, 42, 40))           # light spill on floor
+    d.polygon([(700, 380), (620, 420), (620, 1220), (700, 1250)], fill=(24, 18, 12))              # door leaf
+    S2 = (3, 3, 5)
+    d.rectangle((90, 1000, 560, 1050), fill=S2); d.rectangle((90, 1050, 112, 1250), fill=S2); d.rectangle((538, 1050, 560, 1250), fill=S2)  # bed
+    d.rounded_rectangle((100, 975, 550, 1003), radius=8, fill=(20, 20, 26))                       # empty, made bed
+    d.rounded_rectangle((110, 945, 220, 980), radius=14, fill=(26, 26, 32))                       # pillow
+    d.polygon([(300, 975), (440, 975), (428, 950), (312, 950)], fill=(95, 82, 60))                # the same notebook
+    d.line((312, 962, 428, 962), fill=(60, 50, 38), width=3)
+    return img
 def shikhara(d, cx, base, w, h, col):   # Dravida-style stepped temple tower with a dome on top
     tiers = 5
     for k in range(tiers):
@@ -545,7 +576,7 @@ def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
-          "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
+          "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z, "X": scene_X, "S": scene_S,
           "O": scene_O, "N": scene_N, "U": scene_U}
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
