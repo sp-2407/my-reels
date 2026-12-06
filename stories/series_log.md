@@ -23,7 +23,13 @@ Characters: Aman (new student, main), Rohit (hostel senior who gave him the key)
   fresh finger marks in the desk dust. Next night Aman's closed laptop turns on and types "अमन, मेरी कुर्सी पर मत बैठा करो।"
   Warden Mishra ji: 304 has been locked for 10 years and he has its only key. Cliffhanger: that night a knock comes
   from INSIDE Aman's cupboard. Planted clue for Part 3: Rohit, the friendly senior who handed over the key.
-- Next run: Part 2 (who/what is in the cupboard; escalate), then Part 3 twist built on the Rohit clue.
+- Part 2 (scheduled 6 Dec 2026, 8:30 PM via Buffer, reels/reel_05.mp4, stories/part05.json):
+  Aman opens the knocking cupboard: only a dusty old notebook. Last page dated 6 Dec 2016 (ten years ago tonight):
+  "मैं यहीं हूँ। कोई मेरी कुर्सी पर मत बैठना।" Laptop types "अमन, तुमने मेरी कॉपी पढ़ ली", the desk chair slides back
+  as if someone sat. Aman runs to senior Rohit's room: Rohit is gone, the same notebook lies on his bed. Cliffhanger: who is Rohit?
+- Next run: Part 3 (twist, stated plainly): Rohit is the student who lived in 304 and died there ten years ago
+  (no gore); he handed Aman the key. Resolve the notebook/chair, end the series.
+- Toolkit note: hostel scenes for Part 2 use lowercase keys "a" (open almirah) and "r" (Rohit's room); all capital letters are taken.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 1. हाइवे की लिफ़्ट — a truck driver on NH-19 at 2 AM gives a lift to a woman in a red saree; the dhaba owner says she died 10 years ago.
