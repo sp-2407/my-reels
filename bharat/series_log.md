@@ -12,12 +12,14 @@ Next reel type: look at the last entry below and pick the other type.
 - Reel 02 — इतिहास — एलोरा का कैलाश मंदिर (Cave 16; 8th c., Rashtrakuta period, attributed to Krishna I; Baroda copper plate c. 812 CE;
   queen's vow + sculptor Kokasa from the Marathi Katha-Kalpataru, told as लोककथा). Status: approved 5 Dec 2026, scheduled in Buffer
   for 5 Dec 2026, 7:00 PM IST. Carved top-down from one rock; ends on the legend of the shikhara carved first. New scenes O, N, U.
+- Reel 03 — पौराणिक कथा — रुरु और प्रमद्वरा, भाग 2 (Mahabharata, Adi Parva, Pauloma sub-parva, sections 11–12). Status: approved 6 Dec 2026,
+  scheduled in Buffer for 6 Dec 2026, 8:00 PM IST (7 PM slot had passed at approval). Ruru raises his staff at a non-venomous Dundubha; it is the rishi
+  Sahasrapat, cursed by his friend Khagama after a grass-snake prank during the havan; freed on seeing Ruru, he teaches अहिंसा परमो धर्मः.
+  Ends on a teaser: who saved the snakes at Janamejaya's sarpa satra? New scenes X, S, I.
 
-## Next mythology part (भाग 2, faithful to Adi Parva)
-Ruru vows to kill every snake he meets. He raises his staff at a Dundubha (non-venomous snake), which speaks:
-it was the rishi Sahasrapat, cursed by his friend Khagama after he scared him with a snake made of grass as a joke.
-Ruru's sight frees him; Sahasrapat teaches that ahimsa is the highest dharma for a Brahmin and points him to the
-story of Janamejaya's snake sacrifice (teaser for a later series: Astika stopping the sarpa satra).
+## Next mythology part (optional follow-up: आस्तीक और सर्प यज्ञ)
+Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
+Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifice (Adi Parva, Astika sub-parva). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
