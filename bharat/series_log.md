@@ -16,6 +16,10 @@ Next reel type: look at the last entry below and pick the other type.
   scheduled in Buffer for 6 Dec 2026, 8:00 PM IST (7 PM slot had passed at approval). Ruru raises his staff at a non-venomous Dundubha; it is the rishi
   Sahasrapat, cursed by his friend Khagama after a grass-snake prank during the havan; freed on seeing Ruru, he teaches अहिंसा परमो धर्मः.
   Ends on a teaser: who saved the snakes at Janamejaya's sarpa satra? New scenes X, S, I.
+- Reel 04 — इतिहास — रूपकुंड: कंकालों वाली झील (Chamoli, Uttarakhand, ~5,000 m; 1942 find by ranger H. K. Madhwal; 300+ people's remains;
+  Harney et al., Nature Communications 2019: 38 genomes, most South Asian c. 7th–10th c., 14 eastern-Mediterranean (Greece/Crete) + 1 Southeast Asian
+  c. 1800; King Jasdhaval hailstorm told as लोककथा). Status: approved 7 Dec 2026, scheduled in Buffer for 7 Dec 2026, 7:00 PM IST.
+  Ends on the open question of how they got there. New scenes k, s, h (hail), n (DNA).
 
 ## Next mythology part (optional follow-up: आस्तीक और सर्प यज्ञ)
 Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
@@ -37,7 +41,7 @@ Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifi
 1. भानगढ़ का किला — what is documented vs the local legend (ASI board, timings).
 2. पद्मनाभस्वामी मंदिर का वॉल्ट B — the unopened vault and the 2011 survey.
 3. कोहिनूर का सफ़र — from the Kakatiya mines to the Tower of London.
-4. रूपकुंड झील के कंकाल — the 2019 DNA study findings.
+4. ~~रूपकुंड झील के कंकाल~~ — done (reel 04).
 5. गोलकोंडा का ध्वनि संकेत — the clap at the Fateh Darwaza heard at Bala Hissar.
 6. नालंदा — the library said to have burned for months.
 7. ललितादित्य मुक्तापीड — the Kashmir emperor few people know.
