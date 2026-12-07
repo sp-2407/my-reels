@@ -522,6 +522,58 @@ def scene_rohit_room():   # senior Rohit's room: empty, door open to the corrido
     d.polygon([(300, 975), (440, 975), (428, 950), (312, 950)], fill=(95, 82, 60))                # the same notebook
     d.line((312, 962, 428, 962), fill=(60, 50, 38), width=3)
     return img
+def scene_warden():   # warden Mishra ji's office at night: desk lamp, shelves of old registers, Mishra ji seated, Aman standing
+    img = Image.fromarray(np.full((H, W, 3), (12, 11, 10), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1250, W, H), fill=(6, 5, 5))                                                  # floor
+    d.rectangle((620, 300, 1040, 1000), fill=(20, 16, 12))                                        # shelf
+    for sy in range(360, 1000, 160):
+        d.rectangle((620, sy + 120, 1040, sy + 132), fill=(8, 6, 5))
+        xb = 640
+        while xb < 1010:
+            bw = random.randint(26, 46); d.rectangle((xb, sy + random.randint(10, 40), xb + bw, sy + 120), fill=random.choice([(46, 30, 20), (36, 28, 22), (52, 40, 26)])); xb += bw + 6
+    d.rectangle((90, 520, 330, 760), fill=(22, 20, 18)); d.rectangle((110, 540, 310, 740), fill=(30, 28, 25))   # old notice board
+    S2 = (3, 3, 4)
+    d.rectangle((120, 1080, 820, 1120), fill=S2); d.rectangle((140, 1120, 170, 1300), fill=S2); d.rectangle((770, 1120, 800, 1300), fill=S2)  # desk
+    person(d, 330, 1250, 1.0, 1, 0, S2)                                                          # Mishra ji seated behind desk
+    d.line((560, 1078, 600, 960), fill=S2, width=8); d.polygon([(560, 960), (640, 960), (620, 920), (580, 920)], fill=S2)   # desk lamp
+    d.polygon([(420, 1078), (560, 1078), (550, 1062), (430, 1062)], fill=(150, 135, 100))         # open register on desk
+    person(d, 930, 1330, 1.25, -1, 0, S2)                                                        # Aman standing, holding the notebook
+    return img
+def scene_register():   # close-up: 2016 hostel register, entry for room 304 with a small passport photo
+    img = Image.fromarray(np.full((H, W, 3), (10, 8, 6), np.uint8))
+    img = add_glow(img, 540, 760, 520, (70, 55, 30)); d = ImageDraw.Draw(img)
+    d.polygon([(120, 300), (960, 300), (1000, 1260), (80, 1260)], fill=(170, 150, 112))            # open register pages
+    d.line((540, 300, 540, 1260), fill=(110, 95, 70), width=6)
+    for ry in range(380, 1240, 70): d.line((110, ry, 975, ry), fill=(140, 122, 92), width=2)      # ruled lines
+    for ry in range(400, 1200, 70):
+        if 610 <= ry <= 760: continue
+        for xs in (150, 600): d.line((xs, ry, xs + random.randint(180, 330), ry), fill=(70, 62, 60), width=4)   # faded handwriting
+    d.rectangle((140, 600, 960, 780), outline=(150, 40, 30), width=6)                             # the circled 304 row
+    d.rectangle((640, 615, 770, 765), fill=(205, 200, 185)); d.rectangle((650, 625, 760, 755), fill=(150, 150, 150))   # photo
+    d.ellipse((680, 640, 730, 700), fill=(30, 30, 32)); d.polygon([(660, 755), (750, 755), (735, 705), (675, 705)], fill=(30, 30, 32))
+    try:
+        from PIL import ImageFont
+        fnt = ImageFont.truetype(subprocess.run(["fc-match", "-f", "%{file}", "Noto Sans:bold"], capture_output=True, text=True).stdout, 64)
+        d.text((180, 690), "304", fill=(40, 30, 26), font=fnt, anchor="lm")
+        d.text((180, 345), "2016", fill=(60, 45, 35), font=fnt, anchor="lm")
+    except Exception: pass
+    for _ in range(300): d.point((random.randint(90, 990), random.randint(300, 1255)), fill=(120, 105, 80))
+    return img
+def scene_morning():   # next morning in room 304: pale sunlight, Rohit's empty chair pushed in, the desk wiped clean
+    y = np.linspace(0, 1, H)[:, None]
+    g = (np.array([70, 74, 80]) * (1 - y)[..., None] + np.array([22, 22, 24]) * y[..., None]).repeat(W, 1)
+    img = Image.fromarray(g.astype(np.uint8))
+    img = add_glow(img, 660, 560, 380, (90, 80, 55)); d = ImageDraw.Draw(img)
+    d.rectangle((480, 330, 840, 780), fill=(190, 185, 160)); d.line((660, 330, 660, 780), fill=(40, 40, 42), width=12); d.line((480, 555, 840, 555), fill=(40, 40, 42), width=12)
+    d.polygon([(480, 780), (840, 780), (1000, 1300), (320, 1300)], fill=(48, 46, 42))           # light beam on the floor
+    d.rectangle((0, 1300, W, H), fill=(18, 18, 20))
+    S2 = (12, 12, 14)
+    d.rectangle((260, 1020, 860, 1050), fill=S2); d.rectangle((280, 1050, 305, 1300), fill=S2); d.rectangle((815, 1050, 840, 1300), fill=S2)  # desk
+    d.rectangle((400, 990, 560, 1018), fill=(28, 28, 30))                                         # closed laptop
+    d.polygon([(620, 1016), (760, 1016), (750, 996), (630, 996)], fill=(95, 82, 60))               # the notebook, put back
+    d.rectangle((470, 1110, 650, 1130), fill=S2); d.rectangle((480, 1130, 498, 1300), fill=S2); d.rectangle((622, 1130, 640, 1300), fill=S2)  # chair, empty
+    d.rectangle((470, 940, 490, 1110), fill=S2); d.rectangle((470, 940, 650, 960), fill=S2)
+    return img
 def shikhara(d, cx, base, w, h, col):   # Dravida-style stepped temple tower with a dome on top
     tiers = 5
     for k in range(tiers):
@@ -618,7 +670,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
           "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
           "O": scene_O, "N": scene_N, "U": scene_U, "X": scene_X, "S": scene_S, "I": scene_I,
-          "a": scene_almirah, "r": scene_rohit_room}   # lowercase keys: all capitals are taken
+          "a": scene_almirah, "r": scene_rohit_room,
+          "w": scene_warden, "g": scene_register, "m": scene_morning}   # lowercase keys: all capitals are taken
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -664,6 +717,7 @@ def draw_frame(tm, f):
     if key == "W":   # Ramu with his lantern on the left; the bride glows faintly red on the right
         lx, ly = person(ImageDraw.Draw(img := img.copy()), 230, 1520, 1.25, 1, 0); lamp = (lx, ly, 300)
     if key == "E": lamp = (655, 1340, 330)
+    if key == "w": lamp = (600, 990, 300)
     if key == "T": lamp = (860, 1160, 300)
     if key == "J": lamp = (510, 1290, 160)
     if key == "G":   # Pramadvara walks along the path; the snake lifts its head near the end of the shot
