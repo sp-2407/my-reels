@@ -49,6 +49,12 @@ Goal: every reel must feel worth watching to the end, and make the viewer want t
 - Before rendering, run the pronunciation audit (see CLAUDE.md) and fix every flagged word.
 - `toolkit/make_reel.py` auto-fixes: गाँव, कुआँ, इंतज़ार, and all chandrabindu words.
 
+## No-intro test (from 8 Dec 2026, Dastak only)
+Average watch time is only 5-12 s, and the 1.8 s logo/knock intro used part of it before any words. For the next 3 Dastak
+reels (part07, part08, part09) put `"intro": false` in the story file: narration starts at once, the hook text shows from
+frame 1, and the brand knocks play softly under the first line. Make line 1 an extra strong hook. After those 3 have
+been live 2+ days, compare their average watch time with reels 01-06 in the Monday note and recommend keep or revert.
+
 ## Story file format (stories/partNN.json)
 {"id": "NN", "series": "...", "hook": "भाग N 😨\\N<series title>",
  "beds": [{"file": "night_forest_crickets", "scenes": "APRBK", "gain": -14}, ...],

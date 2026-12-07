@@ -53,8 +53,11 @@ def trim(a, thr=0.01):
     idx = np.where(np.abs(a) > thr)[0]
     return a[max(0, idx[0] - 240): idx[-1] + 2400] if len(idx) else a
 
-INTRO = 1.6
-lead = INTRO + 0.2
+# "intro": false in a story skips the logo/knock intro: narration starts at once, the hook text shows from frame 1
+# and the brand knocks play softly under the first line (test from Dec 2026: viewers leave within 5-12 s).
+NO_INTRO = STORY.get("intro", True) is False
+INTRO = 0.0 if NO_INTRO else 1.6
+lead = 0.15 if NO_INTRO else INTRO + 0.2
 chunks, timings, t = [np.zeros(int(lead * SR))], [], lead
 for ln in LINES:
     s, sr = k.create(phonemes(ln.get("tts") or ln["text"]), voice=VOICE, speed=SPEED * ln.get("pace", 1.0), lang="hi", is_phonemes=True)
@@ -157,6 +160,8 @@ def wail_snd(length):
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.linspace(0, np.pi, L)) * 0.05
 
 if PAGE["intro"] == "bell": add(bell_snd(), 0.15)    # temple bell intro
+elif NO_INTRO:
+    for kt in (0.05, 0.35, 0.65): add(knock_snd() * 0.55, kt)   # soft brand knocks under the first line
 else:
     for kt in (0.25, 0.55, 0.85): add(knock_snd(), kt)   # brand intro knocks
 KNOCK_TIMES, LANTERN_OFF = [], None
@@ -783,12 +788,12 @@ def draw_frame(tm, f):
     if key == "C": fr *= 0.85 + 0.15 * math.sin(tm * 2.1)
     flick = 1.0 if (key == "M" or PAGE["intro"] == "bell" or random.random() > 0.04) else random.uniform(0.6, 0.85)
     fr = fr * vig * flick + grains[f % 6]
-    if local < 0.3 and f > 0: fr *= local / 0.3
+    if local < 0.3 and f > 0 and not (NO_INTRO and tm < 0.3): fr *= local / 0.3   # no fade-in on frame 1 without intro
     return np.clip(fr, 0, 255).astype(np.uint8)
 
 # ================= SUBTITLES =================
 def ts(s): return f"{int(s // 3600)}:{int(s % 3600 // 60):02d}:{s % 60:05.2f}"
-BRAND_LINE = [] if PAGE["intro"] == "bell" else [   # the Bharat logo already carries the name
+BRAND_LINE = [] if (PAGE["intro"] == "bell" or NO_INTRO) else [   # the Bharat logo already carries the name
     f"Dialogue: 0,{ts(0.15)},{ts(INTRO - 0.05)},Brand,,0,0,0,,{{\\fad(150,200)}}{PAGE['brand']}"]
 ass = [
     "[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "", "[V4+ Styles]",
@@ -804,7 +809,7 @@ ass = [
     "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text",
     f"Dialogue: 0,{ts(INTRO)},{ts(dur)},Mark,,0,0,0,,{HANDLE}",
     f"Dialogue: 0,{ts(timings[-1][0])},{ts(dur)},Handle,,0,0,0,,{{\\fad(200,0)}}👉 {HANDLE}",
-    f"Dialogue: 0,{ts(INTRO)},{ts(timings[min(1, len(LINES) - 1)][1])},Hook,,0,0,0,,{{\\fad(200,200)}}{STORY['hook']}",
+    f"Dialogue: 0,{ts(INTRO)},{ts(timings[min(1, len(LINES) - 1)][1])},Hook,,0,0,0,,{{\\fad({0 if NO_INTRO else 200},200)}}{STORY['hook']}",
 ]
 if STORY.get("tag"): ass.append(f"Dialogue: 0,{ts(INTRO)},{ts(dur)},Tag,,0,0,0,,{STORY['tag']}")
 SUB_MODE = os.environ.get("SUB_MODE", "chunk")   # "chunk" = 2-3 words at a time, "line" = full sentence

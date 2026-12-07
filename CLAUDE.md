@@ -10,6 +10,7 @@ Language with him: simple English, short steps. Reels are in Hindi.
 3. Write `stories/partNN.json` (NN = next number after the highest existing file). Follow the guide:
    hook in line 1, specific details, escalation, cliffhanger or twist, follow call to action in the last line.
    Add new scene functions to toolkit/make_reel.py if the story needs a new setting.
+   No-intro test (approved by Shubham 7 Dec 2026): parts 07-09 use `"intro": false` (see STORY_GUIDE.md).
 4. Pronunciation: `python3 toolkit/audit.py stories/partNN.json` and fix every flagged word via the `tts` field.
 5. Render: `python3 toolkit/make_reel.py stories/partNN.json` -> reels/reel_NN.mp4
    (defaults: voice hm_omega = final male narrator, speed 1.08, 2-3 word subtitle chunks).
