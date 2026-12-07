@@ -27,9 +27,15 @@ Characters: Aman (new student, main), Rohit (hostel senior who gave him the key)
   Aman opens the knocking cupboard: only a dusty old notebook. Last page dated 6 Dec 2016 (ten years ago tonight):
   "मैं यहीं हूँ। कोई मेरी कुर्सी पर मत बैठना।" Laptop types "अमन, तुमने मेरी कॉपी पढ़ ली", the desk chair slides back
   as if someone sat. Aman runs to senior Rohit's room: Rohit is gone, the same notebook lies on his bed. Cliffhanger: who is Rohit?
-- Next run: Part 3 (twist, stated plainly): Rohit is the student who lived in 304 and died there ten years ago
-  (no gore); he handed Aman the key. Resolve the notebook/chair, end the series.
-- Toolkit note: hostel scenes for Part 2 use lowercase keys "a" (open almirah) and "r" (Rohit's room); all capital letters are taken.
+- Part 3 (scheduled 7 Dec 2026, 8:30 PM via Buffer, reels/reel_06.mp4, stories/part06.json) — SERIES COMPLETE.
+  Aman asks warden Mishra ji where senior Rohit is. The 2016 register: room 304, Rohit Verma, same face in the photo.
+  Ten years ago Rohit fell asleep studying in his chair and never woke up. Twist: Rohit, who gave Aman the key, was
+  already dead and didn't know it. Laptop types "मेरी कुर्सी से दूर रहो"; Aman gently tells him he is gone; a last
+  soft knock. Morning: chair empty, dusty desk reads "शुक्रिया अमन". 56 s.
+- Toolkit note: hostel scenes use lowercase keys "a" (open almirah), "r" (Rohit's room), "w" (warden office),
+  "g" (2016 register close-up), "m" (room 304 morning); all capital letters are taken.
+
+## Next run: start Series 3 (new story from the ideas below; vary setting away from hostel/village, e.g. highway or train).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 1. हाइवे की लिफ़्ट — a truck driver on NH-19 at 2 AM gives a lift to a woman in a red saree; the dhaba owner says she died 10 years ago.
