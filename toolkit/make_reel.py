@@ -669,6 +669,67 @@ def scene_I():   # dawn light in the forest: the snake form falls away, a radian
     d.line((230, G - 340, 210, G), fill=S, width=16)
     d.ellipse((283, G - 429 - 34, 317, G - 429 + 2), fill=S)
     return img
+# ---------- Roopkund (skeleton lake) scenes ----------
+def peaks(d, base, pts, col, snow=None):   # a mountain ridge from (x, height) points, optional snow caps
+    d.polygon([(0, base)] + [(x, base - h) for x, h in pts] + [(W, base)], fill=col)
+    if snow:
+        for i in range(1, len(pts) - 1):
+            x, h = pts[i]
+            if h > pts[i - 1][1] and h > pts[i + 1][1]:
+                d.polygon([(x, base - h), (x - 70, base - h + 110), (x - 20, base - h + 80), (x + 25, base - h + 120), (x + 70, base - h + 100)], fill=snow)
+def bones(d, x, y, s, col):   # a small heap of remains: skull + a few long bones (kept small and dignified)
+    d.ellipse((x - 26 * s, y - 40 * s, x + 26 * s, y), fill=col)
+    d.rectangle((x - 16 * s, y - 6 * s, x + 16 * s, y + 6 * s), fill=col)
+    d.ellipse((x - 15 * s, y - 28 * s, x - 4 * s, y - 16 * s), fill=(20, 22, 30)); d.ellipse((x + 4 * s, y - 28 * s, x + 15 * s, y - 16 * s), fill=(20, 22, 30))
+    for dx, dy, ang in ((50, 6, 0.2), (-70, 10, -0.3), (90, 14, 0.9)):
+        cx, cy = x + dx * s, y + dy * s; L2 = 46 * s
+        d.line((cx - L2 * math.cos(ang), cy - L2 * math.sin(ang), cx + L2 * math.cos(ang), cy + L2 * math.sin(ang)), fill=col, width=int(9 * s) + 1)
+def scene_k():   # Roopkund: a small glacial lake in a bowl of snowy peaks, blue-grey dusk
+    img = sky((40, 52, 80), (120, 120, 140), stars=40); d = ImageDraw.Draw(img)
+    peaks(d, 1000, [(0, 380), (180, 560), (330, 420), (520, 690), (700, 470), (880, 600), (1080, 400)], (70, 78, 100), (200, 208, 222))
+    peaks(d, 1120, [(0, 300), (160, 220), (300, 330), (540, 180), (760, 320), (920, 240), (1080, 340)], (46, 50, 64), (170, 176, 190))
+    d.rectangle((0, 1120, W, H), fill=(38, 40, 50))
+    d.ellipse((240, 1060, 840, 1250), fill=(60, 78, 96)); d.ellipse((290, 1085, 790, 1225), fill=(78, 100, 120))   # the lake
+    for k2 in range(4): d.line((360 + k2 * 25, 1120 + k2 * 25, 720 - k2 * 25, 1120 + k2 * 25), fill=(110, 130, 150), width=2)
+    for _ in range(40):
+        rx, ry = random.randint(0, W), random.randint(1200, 1330); r = random.randint(10, 34)
+        d.ellipse((rx - r, ry - r * 0.6, rx + r, ry + r * 0.6), fill=(26, 28, 34))
+    for _ in range(260): d.point((random.randint(0, W), random.randint(1120, 1330)), fill=(190, 194, 205))   # snow patches
+    return img
+def scene_s():   # the lake shore close up: rocks and scattered remains in old snow
+    img = sky((50, 60, 86), (130, 128, 140), stars=0); d = ImageDraw.Draw(img)
+    peaks(d, 820, [(0, 300), (260, 470), (520, 340), (780, 520), (1080, 330)], (64, 70, 90), (196, 202, 216))
+    d.rectangle((0, 820, W, 960), fill=(72, 92, 112))                                    # lake water behind
+    d.rectangle((0, 960, W, H), fill=(52, 54, 62))
+    for _ in range(70):
+        rx, ry = random.randint(-20, W + 20), random.randint(960, 1330); r = random.randint(16, 60)
+        d.ellipse((rx - r, ry - r * 0.55, rx + r, ry + r * 0.55), fill=random.choice([(30, 32, 38), (40, 42, 50), (24, 25, 30)]))
+    for _ in range(500): d.point((random.randint(0, W), random.randint(960, 1330)), fill=(200, 204, 214))
+    BC = (176, 168, 150)
+    for x, y, s in ((300, 1150, 1.3), (690, 1220, 1.1), (860, 1080, 0.8), (150, 1290, 0.9), (520, 1030, 0.7)): bones(d, x, y, s, BC)
+    return img
+def scene_hail():   # the legend: a line of pilgrims on a high ridge under a hail storm
+    img = sky((26, 28, 40), (70, 66, 74), stars=0); d = ImageDraw.Draw(img)
+    for _ in range(12):                                                                  # storm clouds
+        cx, cy, r = random.randint(-100, W + 100), random.randint(120, 620), random.randint(140, 280)
+        d.ellipse((cx - r * 1.6, cy - r * 0.6, cx + r * 1.6, cy + r * 0.6), fill=(36 + random.randint(0, 14), 38 + random.randint(0, 14), 50 + random.randint(0, 14)))
+    peaks(d, 1000, [(0, 260), (300, 420), (620, 300), (900, 460), (1080, 320)], (50, 54, 66), (150, 154, 166))
+    S = (10, 10, 14); G = 1290
+    d.polygon([(0, G - 120), (W, G - 10), (W, H), (0, H)], fill=S)                       # the ridge path
+    for i, x in enumerate(range(140, 1000, 130)):
+        y = G - 120 + 110 * x / W
+        if i == 3: d.rectangle((x - 70, y - 380, x + 70, y - 330), fill=S)               # a palanquin canopy (the royal party)
+        person(d, x, y, 0.85, 1, 0.3 * math.sin(i), S)
+    return img
+def scene_dna():   # the 2019 lab study: a glowing double helix in the dark
+    img = Image.fromarray(np.full((H, W, 3), (6, 12, 24), np.uint8))
+    img = add_glow(img, 540, 760, 360, (10, 40, 70)); d = ImageDraw.Draw(img)
+    for yy in range(260, 1270, 6):
+        ph = (yy - 260) / 70.0; x1 = 540 + 210 * math.sin(ph); x2 = 540 - 210 * math.sin(ph)
+        if yy % 48 == 0: d.line((x1, yy, x2, yy), fill=(60, 150, 200), width=6)
+        d.ellipse((x1 - 9, yy - 9, x1 + 9, yy + 9), fill=(120, 210, 255) if math.cos(ph) > 0 else (50, 100, 140))
+        d.ellipse((x2 - 9, yy - 9, x2 + 9, yy + 9), fill=(255, 190, 90) if math.cos(ph) < 0 else (130, 90, 40))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -676,7 +737,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
           "O": scene_O, "N": scene_N, "U": scene_U, "X": scene_X, "S": scene_S, "I": scene_I,
           "a": scene_almirah, "r": scene_rohit_room,
-          "w": scene_warden, "g": scene_register, "m": scene_morning}   # lowercase keys: all capitals are taken
+          "w": scene_warden, "g": scene_register, "m": scene_morning,   # lowercase keys: all capitals are taken
+          "k": scene_k, "s": scene_s, "h": scene_hail, "n": scene_dna}   # Roopkund (Bharat reel 04)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -752,6 +814,11 @@ def draw_frame(tm, f):
         a = a * (1 - mm * 0.8) + np.array([255, 232, 185]) * mm * 0.9 + np.array([255, 190, 90]) * hm * 0.6
         img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
         lamp = (720, 900, 400 * a2 + 1, False)
+    if key == "h":   # falling hail (Roopkund legend)
+        d = ImageDraw.Draw(img := img.copy()); rng = random.Random(int(tm * 30))
+        for _ in range(140):
+            hx, hy = rng.randint(0, W), rng.randint(0, 1300)
+            d.line((hx, hy, hx - 8, hy + 34), fill=(205, 210, 225), width=3)
     if key in "QZ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
