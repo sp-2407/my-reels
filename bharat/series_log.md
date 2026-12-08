@@ -20,8 +20,12 @@ Next reel type: look at the last entry below and pick the other type.
   Harney et al., Nature Communications 2019: 38 genomes, most South Asian c. 7th–10th c., 14 eastern-Mediterranean (Greece/Crete) + 1 Southeast Asian
   c. 1800; King Jasdhaval hailstorm told as लोककथा). Status: approved 7 Dec 2026, scheduled in Buffer for 7 Dec 2026, 7:00 PM IST.
   Ends on the open question of how they got there. New scenes k, s, h (hail), n (DNA).
+- Reel 05 — पौराणिक कथा — आस्तीक और सर्प यज्ञ (Mahabharata, Adi Parva, Astika sub-parva, sections 56–58). Status: approved 8 Dec 2026,
+  scheduled in Buffer for 8 Dec 2026, 7:00 PM IST. Parikshit dies of Takshaka's bite; Janamejaya's sarpa satra; Indra lets Takshaka go;
+  the boy Astika (son of Vasuki's sister) says "ठहरो" three times, Takshaka halts mid-air, Astika's only boon is the end of the yagna;
+  nagas promise safety to whoever remembers Astika. Closes the Ruru thread. New scenes y (yagna), f (halt); new sfx fire, hiss; sting only on the bite line.
 
-## Next mythology part (optional follow-up: आस्तीक और सर्प यज्ञ)
+## Next mythology part: ~~आस्तीक और सर्प यज्ञ~~ done (reel 05). Next mythology day: pick a new story from the ideas below.
 Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
 Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifice (Adi Parva, Astika sub-parva). Check the source first.
 
