@@ -33,8 +33,11 @@ History stories will need new scenes (fort on a hill, palace hall, treasure vaul
 stepwell...). Add `scene_X()` functions in the same warm silhouette style with a single unused letter key
 and register them in SCENES.
 Sounds: page intro is a temple bell; background music is a synthesized santoor melody (raga Bhairav) over a soft harmonium drone (toolkit/bharat_music.py, default "santoor+drone"; a story can set "music" to tanpura, flute, santoor, drone or a mix like "flute+drone"). Line sfx: "bell" (at line start),
-"bell_end" (after line), "sting", "sting_soft", "heartbeat", "footsteps", "run", "whoosh". Avoid horror beds
-(ghost_whispers, female_crying) on this page.
+"bell_end" (after line), "sting", "sting_soft", "heartbeat", "footsteps", "run", "whoosh", "fire" (yagna/fire crackle
+under the whole line), "hiss" (snake hiss mid-line). Avoid horror beds (ghost_whispers, female_crying) on this page.
+Sound rules (Shubham, 8 Dec 2026): use "sting"/"sting_soft" ONLY on a line that mentions a snake bite (डसना); no stings
+anywhere else. Use "fire" where a yagna, fire or burning is on screen, and "hiss" where a snake appears or acts.
+Real recorded sounds he attaches go in sounds/ and are used with {"file": name} sfx.
 
 ## Story file format (bharat/stories/partNN.json)
 {"id": "NN", "page": "bharat", "tag": "पौराणिक कथा" | "इतिहास", "series": "...", "hook": "<title>\\N<subtitle>",

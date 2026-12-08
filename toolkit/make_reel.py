@@ -151,6 +151,17 @@ def beat_snd():
 def sting_snd(level=1.0):
     L = at(2.8); e = np.exp(-np.linspace(0, 4.5, L))
     return (0.4 * np.sin(2 * np.pi * 38 * np.arange(L) / SR) + 0.18 * np.random.randn(L)) * e * level
+def hiss_snd(sec=1.6, level=0.22):   # snake hiss: bright filtered noise with a quick swell
+    L = at(sec); nz = np.random.randn(L); hp = nz - np.convolve(nz, np.ones(6) / 6, "same")
+    env = np.minimum(1, np.linspace(0, 6, L)) * np.exp(-np.linspace(0, 2.2, L))
+    return hp * env * level
+def fire_snd(sec, level=0.18):   # yagna fire: low roar plus random crackles
+    L = at(sec); roar = np.convolve(np.random.randn(L), np.ones(240) / 240, "same") * 9
+    cr = np.zeros(L)
+    for _ in range(int(sec * 9)):
+        p = random.randrange(L - 400); c = np.random.randn(300) * np.exp(-np.linspace(0, 9, 300)); cr[p:p + 300] += c * random.uniform(0.3, 1)
+    f = min(at(0.4), L // 2); env = np.ones(L); env[:f] = np.linspace(0, 1, f); env[-f:] = np.linspace(1, 0, f)
+    return (roar + cr * 0.5) * env * level
 def whoosh_snd():
     L = at(0.9); env = np.sin(np.linspace(0, np.pi, L)) ** 2
     return np.convolve(np.random.randn(L), np.ones(60) / 60, "same") * 4 * env * 0.45
@@ -181,6 +192,8 @@ for i, ln in enumerate(LINES):
             x = a + (b - a) * 0.35
             while x < b + 0.3: add(click_snd() * random.uniform(0.6, 1.0), x); x += random.uniform(0.07, 0.16)
         elif fx == "sting": add(sting_snd(), a)
+        elif fx == "hiss": add(hiss_snd(), a + (b - a) * 0.5)
+        elif fx == "fire": add(fire_snd(b - a + ln.get("gap", 0.38) + 0.3), a - 0.1)
         elif fx == "bell": add(bell_snd(level=0.35), a)
         elif fx == "bell_end": add(bell_snd(level=0.3), b + 0.1)
         elif fx == "sting_soft": add(sting_snd(0.5), b - 0.3)
@@ -794,6 +807,38 @@ def cabin(with_woman=True):   # truck cabin at night: wheel, dashboard clock 2:1
     return img
 def scene_cabin(): return cabin(True)
 def scene_cabin_empty(): return cabin(False)
+# ---------- Astika and the sarpa satra (Bharat reel 05) ----------
+def serpent(d, x, y, ln, ang, col, w=14, wav=0.5):   # a falling naga: a wavy body with a hooded head at (x, y)
+    pts = [(x - math.cos(ang) * i * ln / 20 + math.sin(i * wav) * 18 * math.sin(ang), y - math.sin(ang) * i * ln / 20 + math.sin(i * wav) * 18 * math.cos(ang)) for i in range(21)]
+    d.line(pts, fill=col, width=w, joint="curve")
+    d.ellipse((x - w * 1.3, y - w * 1.1, x + w * 1.3, y + w * 1.1), fill=col)
+def yagna_fire(img, d, cx, G, s=1.0):
+    img = add_glow(img, cx, G - 160 * s, 380 * s, (110, 50, 12)); d = ImageDraw.Draw(img)
+    d.polygon([(cx - 190 * s, G), (cx - 150 * s, G - 70 * s), (cx + 150 * s, G - 70 * s), (cx + 190 * s, G)], fill=(40, 18, 8))   # havan kund
+    for k, (fx, fh) in enumerate(((-110, 200), (-50, 330), (10, 400), (70, 300), (120, 210))):
+        d.polygon([(cx + (fx - 50) * s, G - 70 * s), (cx + fx * s, G - (70 + fh) * s), (cx + (fx + 50) * s, G - 70 * s)], fill=(255, 140, 40))
+        d.polygon([(cx + (fx - 25) * s, G - 70 * s), (cx + fx * s, G - (70 + fh * 0.6) * s), (cx + (fx + 25) * s, G - 70 * s)], fill=(255, 214, 120))
+    return img, d
+def scene_yagna():   # Janamejaya's snake sacrifice: a great fire, priests around it, nagas falling from the sky
+    img = sky((60, 22, 14), (14, 5, 4), stars=30); d = ImageDraw.Draw(img)
+    G = 1290; S = (8, 3, 2)
+    img, d = yagna_fire(img, d, 540, G, 1.15)
+    d.rectangle((0, G, W, H), fill=S)
+    for x, b in ((170, 0.15), (300, 0.1), (790, 0.1), (920, 0.15)): kneeling(d, x, G, 1.05, S, bow=b)   # ritviks chanting
+    for x, y, a in ((400, 640, 1.2), (680, 560, 1.9), (250, 820, 1.0), (820, 800, 2.1), (540, 720, 1.57)):
+        serpent(d, x, y, 300, a, (24, 10, 6), 14)
+    return img
+def scene_halt():   # Takshaka stopped in mid-air above the fire; the boy Astika below with a raised hand
+    img = sky((70, 40, 30), (16, 7, 5), stars=40); d = ImageDraw.Draw(img)
+    img = add_glow(img, 560, 640, 320, (80, 66, 44)); d = ImageDraw.Draw(img)                        # soft light around the halted naga
+    G = 1290; S = (8, 3, 2)
+    img, d = yagna_fire(img, d, 700, G, 0.9)
+    d.rectangle((0, G, W, H), fill=S)
+    serpent(d, 760, 640, 500, 0.12, (28, 12, 8), 22, 0.6)                                              # Takshaka, held in the sky
+    person(d, 300, G, 0.95, 1, 0, S, arm_up=True)                                                     # the boy Astika
+    d.ellipse((288, G - 313 - 28, 312, G - 313 - 4), fill=S)                                          # shikha
+    kneeling(d, 960, G, 1.0, S, bow=0.05)
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -803,7 +848,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "a": scene_almirah, "r": scene_rohit_room,
           "w": scene_warden, "g": scene_register, "m": scene_morning,   # lowercase keys: all capitals are taken
           "k": scene_k, "s": scene_s, "h": scene_hail, "n": scene_dna,   # Roopkund (Bharat reel 04)
-          "t": scene_t, "l": scene_l, "c": scene_cabin, "e": scene_cabin_empty}   # highway lift (Series 3)
+          "t": scene_t, "l": scene_l, "c": scene_cabin, "e": scene_cabin_empty,   # highway lift (Series 3)
+          "y": scene_yagna, "f": scene_halt}   # Astika (Bharat reel 05)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
