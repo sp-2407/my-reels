@@ -35,10 +35,23 @@ Characters: Aman (new student, main), Rohit (hostel senior who gave him the key)
 - Toolkit note: hostel scenes use lowercase keys "a" (open almirah), "r" (Rohit's room), "w" (warden office),
   "g" (2016 register close-up), "m" (room 304 morning); all capital letters are taken.
 
-## Next run: start Series 3 (new story from the ideas below; vary setting away from hostel/village, e.g. highway or train).
+## Series 3: हाइवे की लिफ़्ट (Highway Lift) — 3 parts
+Characters: Balwant (truck driver, Dhanbad to Banaras on NH-19, main), the woman in the red saree. Part 2 may add one
+more person (e.g. the dhaba owner), introduced with his relation.
+- Part 1 (scheduled 8 Dec 2026, 8:30 PM via Buffer, reels/reel_07.mp4, stories/part07.json; no-intro test 1/3):
+  2 AM, Balwant stops for a woman in a red saree with a steel tiffin in his headlights; she asks to go to the river
+  bridge, "my husband is waiting for his food". In the cabin it turns cold; the rear-view mirror shows the seat empty;
+  she knows his name and that the clock says 2:17. A knock on the moving truck's window from outside; the seat is empty,
+  only a wet tiffin left. Cliffhanger: who was the tiffin for? Planted clues for Parts 2-3: the 2:17 time, the wet
+  tiffin, her husband waiting at the river bridge.
+- Sound note: Shubham found the synthetic sting overused and not realistic. From reel 07 the sting is replaced by
+  recorded sounds he chose (sounds/: truck_engine_inside, air_brake, truck_horn, glass_knock, woman_breath, metal_drop).
+  Use story sounds + silence; at most one big hit per reel. He may add more sounds (door_creak, footsteps_wood,
+  heavy_breath, whisper_name, phone_vibrate, clock_tick, train_horn, temple_bell, rain_thunder, dog_howl, big_hit).
+
+## Next run: Series 3 Part 2 (stories/part08.json, "intro": false).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
-1. हाइवे की लिफ़्ट — a truck driver on NH-19 at 2 AM gives a lift to a woman in a red saree; the dhaba owner says she died 10 years ago.
 3. ट्रेन की आख़िरी बोगी — the last coach of a night train is always empty; one passenger who boards it never gets off.
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
 5. नानी की संदूक — a grandchild opens grandmother's locked trunk; an old photo has one extra person who is in every family photo since.
