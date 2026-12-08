@@ -185,10 +185,13 @@ for i, ln in enumerate(LINES):
         elif fx == "bell_end": add(bell_snd(level=0.3), b + 0.1)
         elif fx == "sting_soft": add(sting_snd(0.5), b - 0.3)
         elif isinstance(fx, dict) and "file" in fx:
-            # {"file": name, "offset": sec from line start (or "end"), "dur": sec or "line", "src": sec into file, "gain": dB}
+            # {"file": name, "offset": sec from line start (or "end"), "dur": sec or "line", "src": sec into file, "gain": dB,
+            #  "fade": fade in/out sec (default 0.35; use ~0.01 for sharp hits), "shake": [sec after start, ...] camera shakes}
             base = b if fx.get("anchor") == "end" else a
             length = (b - a + ln.get("gap", 0.45)) if fx.get("dur", "line") == "line" else fx["dur"]
-            add(file_clip(fx["file"], fx.get("src", 0), length, fx.get("gain", -12)), base + fx.get("offset", 0))
+            st = base + fx.get("offset", 0)
+            add(file_clip(fx["file"], fx.get("src", 0), length, fx.get("gain", -12), fade=fx.get("fade", 0.35)), st)
+            KNOCK_TIMES.extend(st + s for s in fx.get("shake", []))
         elif fx == "knock":
             for kt in (0.0, 0.35, 0.7):
                 KNOCK_TIMES.append(b + 0.15 + kt); add(knock_snd() * 1.3, b + 0.15 + kt)
@@ -730,6 +733,67 @@ def scene_dna():   # the 2019 lab study: a glowing double helix in the dark
         d.ellipse((x1 - 9, yy - 9, x1 + 9, yy + 9), fill=(120, 210, 255) if math.cos(ph) > 0 else (50, 100, 140))
         d.ellipse((x2 - 9, yy - 9, x2 + 9, yy + 9), fill=(255, 190, 90) if math.cos(ph) < 0 else (130, 90, 40))
     return img
+# ---------- Series 3: highway lift (NH-19, truck driver Balwant) ----------
+def _font(size, name="Noto Sans:bold"):
+    from PIL import ImageFont
+    return ImageFont.truetype(subprocess.run(["fc-match", "-f", "%{file}", name], capture_output=True, text=True).stdout, size)
+def road(d, hz=1040, col=(16, 16, 18)):   # straight highway going to the horizon, dashed centre line
+    d.polygon([(-200, 1500), (W + 200, 1500), (575, hz), (505, hz)], fill=col)
+    for k2 in range(9):
+        f0, f1 = (k2 / 9) ** 1.8, ((k2 + 0.45) / 9) ** 1.8
+        y0, y1 = hz + (1500 - hz) * f0, hz + (1500 - hz) * f1
+        d.polygon([(540 - 2 - 10 * f0, y0), (540 + 2 + 10 * f0, y0), (540 + 2 + 10 * f1, y1), (540 - 2 - 10 * f1, y1)], fill=(120, 110, 80))
+def scene_t():   # empty highway at night, a truck from behind with red tail lights, its headlights lighting the road ahead
+    img = moon(sky((6, 10, 24), (2, 3, 6)), 820, 380, 70); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1040, W, H), fill=(3, 3, 4)); road(d)
+    for x0 in (60, 230, 880, 1010): tree(d, x0, 1050, random.randint(420, 620), (2, 2, 3))
+    img = add_glow(img, 540, 1020, 230, (90, 75, 40)); d = ImageDraw.Draw(img)                    # headlight wash ahead
+    d.rectangle((370, 760, 710, 1190), fill=(6, 6, 8)); d.rectangle((360, 1190, 720, 1215), fill=(4, 4, 5))   # cargo box + bumper
+    for x0 in (400, 650): d.ellipse((x0 - 20, 1215, x0 + 20, 1290), fill=(2, 2, 2))             # wheels
+    img = add_glow(img, 395, 1170, 45, (160, 20, 20)); img = add_glow(img, 685, 1170, 45, (160, 20, 20)); d = ImageDraw.Draw(img)
+    d.rectangle((385, 1160, 405, 1180), fill=(255, 60, 50)); d.rectangle((675, 1160, 695, 1180), fill=(255, 60, 50))
+    try: d.text((540, 1010), "NH 19", fill=(30, 30, 34), font=_font(70), anchor="mm")
+    except Exception: pass
+    return img
+def scene_l():   # through the windshield: headlight beams on the road, a woman in a red saree with a steel tiffin
+    img = sky((4, 6, 14), (2, 2, 4), 60); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1000, W, H), fill=(3, 3, 4)); road(d, 1000)
+    beam = Image.new("L", (W, H)); bd = ImageDraw.Draw(beam)
+    bd.polygon([(-100, 1500), (W + 100, 1500), (700, 1020), (380, 1020)], fill=120)
+    beam = np.asarray(beam.filter(ImageFilter.GaussianBlur(60)), np.float32)[..., None] / 255
+    img = Image.fromarray(np.clip(np.asarray(img, np.float32) + beam * np.array([150, 130, 80]), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(img)
+    woman(d, 540, 1330, 1.05, (80, 8, 12))                                                    # red saree
+    d.ellipse((540 - 21, 1330 - 336, 540 + 21, 1330 - 290), fill=(18, 6, 6))                 # face in shadow
+    d.rectangle((600, 1180, 640, 1250), fill=(175, 180, 185)); d.line((600, 1200, 640, 1200), fill=(110, 112, 118), width=3)
+    d.line((600, 1225, 640, 1225), fill=(110, 112, 118), width=3); d.arc((604, 1160, 636, 1195), 180, 360, fill=(175, 180, 185), width=5)  # tiffin
+    d.rectangle((0, 0, W, 170), fill=(0, 0, 0)); d.polygon([(0, 170), (90, 170), (0, 700)], fill=(0, 0, 0))   # windshield frame
+    d.polygon([(W, 170), (W - 90, 170), (W, 700)], fill=(0, 0, 0))
+    return img
+def cabin(with_woman=True):   # truck cabin at night: wheel, dashboard clock 2:17, rear-view mirror, passenger seat
+    img = Image.fromarray(np.full((H, W, 3), (4, 4, 6), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((40, 230, 1040, 880), fill=(8, 10, 20))                                       # windshield: dark road outside
+    d.polygon([(250, 880), (830, 880), (560, 640), (520, 640)], fill=(26, 24, 20))
+    img = add_glow(img, 540, 760, 170, (60, 52, 30)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 860, W, 1500), fill=(5, 5, 6))                                            # dashboard
+    d.rounded_rectangle((420, 285, 660, 350), radius=14, fill=(34, 36, 40)); d.line((540, 230, 540, 285), fill=(0, 0, 0), width=10)  # mirror (empty)
+    d.ellipse((110, 860, 500, 1250), outline=(16, 16, 18), width=30); d.line((305, 1055, 305, 1240), fill=(16, 16, 18), width=26)   # wheel
+    d.rounded_rectangle((540, 950, 760, 1040), radius=8, fill=(2, 6, 3))
+    try: d.text((650, 995), "2:17", fill=(70, 230, 110), font=_font(64), anchor="mm")
+    except Exception: pass
+    d.rounded_rectangle((760, 640, 1050, 1150), radius=40, fill=(14, 13, 12))                 # passenger seat back
+    d.rectangle((740, 1110, 1060, 1180), fill=(12, 11, 10))
+    if with_woman:
+        R = (70, 8, 12)
+        d.ellipse((880, 690, 940, 760), fill=(16, 4, 6)); d.ellipse((925, 690, 960, 725), fill=R)       # head + bun
+        d.polygon([(850, 770), (970, 770), (1000, 1120), (820, 1120)], fill=R)
+        d.polygon([(860, 690), (880, 680), (870, 900), (835, 880)], fill=(96, 12, 18))               # pallu over head
+    else:
+        d.rectangle((860, 990, 940, 1105), fill=(150, 155, 160)); d.arc((866, 965, 934, 1010), 180, 360, fill=(150, 155, 160), width=6)
+        for yy in (1025, 1065): d.line((860, yy, 940, yy), fill=(90, 92, 98), width=4)
+        for xx, yy in ((880, 1120), (915, 1135), (900, 1160)): d.ellipse((xx - 6, yy - 6, xx + 6, yy + 6), fill=(80, 100, 130))   # water drips
+    return img
+def scene_cabin(): return cabin(True)
+def scene_cabin_empty(): return cabin(False)
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -738,7 +802,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "O": scene_O, "N": scene_N, "U": scene_U, "X": scene_X, "S": scene_S, "I": scene_I,
           "a": scene_almirah, "r": scene_rohit_room,
           "w": scene_warden, "g": scene_register, "m": scene_morning,   # lowercase keys: all capitals are taken
-          "k": scene_k, "s": scene_s, "h": scene_hail, "n": scene_dna}   # Roopkund (Bharat reel 04)
+          "k": scene_k, "s": scene_s, "h": scene_hail, "n": scene_dna,   # Roopkund (Bharat reel 04)
+          "t": scene_t, "l": scene_l, "c": scene_cabin, "e": scene_cabin_empty}   # highway lift (Series 3)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -819,7 +884,7 @@ def draw_frame(tm, f):
         for _ in range(140):
             hx, hy = rng.randint(0, W), rng.randint(0, 1300)
             d.line((hx, hy, hx - 8, hy + 34), fill=(205, 210, 225), width=3)
-    if key in "QZ":
+    if key in "QZce":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "K":
