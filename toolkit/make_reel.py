@@ -875,6 +875,61 @@ def scene_halt():   # Takshaka stopped in mid-air above the fire; the boy Astika
     d.ellipse((288, G - 313 - 28, 312, G - 313 - 4), fill=S)                                          # shikha
     kneeling(d, 960, G, 1.0, S, bow=0.05)
     return img
+# ---------- Bharat reel 06: Rani ki Vav, Patan ----------
+def vav_tiers(d, top, col, pil, n=7):   # the stepwell seen from its top end: tiers of pillared pavilions going down
+    for k in range(n):
+        x0 = 40 + k * 62; y0 = top + k * 118; x1 = W - x0
+        d.rectangle((x0, y0, x1, y0 + 118), fill=tuple(max(0, c - k * 9) for c in col))
+        d.rectangle((x0, y0, x1, y0 + 16), fill=pil)                                       # floor slab / lintel
+        for x in range(int(x0) + 16, int(x1) - 10, 46): d.rectangle((x, y0 + 16, x + 13, y0 + 100), fill=pil)   # pillars
+        d.rectangle((x0, y0 + 100, x1, y0 + 118), fill=pil)
+    bx = 40 + n * 62; by = top + n * 118
+    d.rectangle((bx, by, W - bx, by + 90), fill=(10, 6, 4))                                 # dark water at the bottom
+def scene_vav():   # Rani ki Vav from the top: seven tiers of carved pavilions descending, golden light
+    img = sky((210, 140, 70), (120, 66, 30), stars=0)
+    img = add_glow(img, 540, 300, 260, (90, 60, 20)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 430, W, H), fill=(70, 40, 22))
+    vav_tiers(d, 440, (150, 92, 50), (60, 32, 18))
+    for x in range(120, 980, 6): d.point((x, 430), fill=(220, 170, 100))
+    return img
+def scene_silt():   # the flood: brown river water and silt over everything, only the well rim and a few pillar tops show
+    img = sky((60, 48, 44), (110, 90, 70), stars=0); d = ImageDraw.Draw(img)
+    for _ in range(10):
+        cx, cy, r = random.randint(-100, W + 100), random.randint(150, 560), random.randint(140, 260)
+        d.ellipse((cx - r * 1.6, cy - r * 0.5, cx + r * 1.6, cy + r * 0.5), fill=(70 + random.randint(0, 12), 58 + random.randint(0, 10), 52))
+    d.rectangle((0, 820, W, H), fill=(92, 70, 46))
+    for yy in range(840, 1330, 28):                                                          # silt layers / muddy water lines
+        d.line([(x, yy + 8 * math.sin(x / 70 + yy)) for x in range(0, W + 20, 20)], fill=(110, 86, 58), width=3)
+    d.ellipse((700, 1010, 920, 1080), fill=(40, 28, 18)); d.ellipse((730, 1022, 890, 1068), fill=(14, 10, 6))   # well shaft rim
+    for x, h2 in ((200, 90), (300, 60), (420, 110)): d.rectangle((x, 1080 - h2, x + 26, 1080), fill=(40, 28, 18))  # pillar tops
+    return img
+def scene_niche():   # a carved wall: niches with silhouette figures, a reclining figure on a coiled serpent in the centre
+    img = Image.fromarray(np.full((H, W, 3), (120, 74, 40), np.uint8))
+    img = add_glow(img, 540, 760, 420, (70, 44, 18)); d = ImageDraw.Draw(img)
+    S = (40, 22, 12)
+    for row, yy in enumerate((300, 1000)):
+        d.rectangle((0, yy - 30, W, yy - 10), fill=(80, 46, 24))
+        for i, x in enumerate((90, 300, 780, 990)):
+            d.rectangle((x - 80, yy, x + 80, yy + 360), fill=(70, 40, 22))
+            d.polygon([(x - 80, yy), (x, yy - 60), (x + 80, yy)], fill=(70, 40, 22))
+            woman(d, x, yy + 345, 0.95, S, step=0.3 * (i % 2))
+    d.rectangle((400, 640, 680, 980), fill=(64, 36, 20))                                     # centre niche
+    for k in range(4): d.ellipse((420 + k * 8, 900 - k * 22, 660 - k * 8, 960 - k * 22), fill=S)   # serpent coils
+    d.ellipse((430, 790, 490, 850), fill=S); d.polygon([(470, 840), (650, 860), (650, 880), (470, 880)], fill=S)   # reclining figure
+    for k in range(5): d.ellipse((400 + k * 22, 690 + abs(k - 2) * 10, 440 + k * 22, 760), fill=S)   # serpent hoods above
+    return img
+def scene_note():   # a hundred-rupee-style lavender note with a line drawing of the stepwell (stylised, not a copy)
+    img = Image.fromarray(np.full((H, W, 3), (30, 22, 40), np.uint8))
+    img = add_glow(img, 540, 800, 420, (60, 40, 80)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((90, 560, 990, 1060), radius=24, fill=(178, 160, 200))
+    d.rounded_rectangle((110, 580, 970, 1040), radius=18, outline=(120, 100, 150), width=4)
+    L = (100, 80, 130)
+    for k in range(5):
+        x0 = 360 + k * 45; x1 = 900 - k * 45; y0 = 700 + k * 56
+        d.rectangle((x0, y0, x1, y0 + 56), outline=L, width=4)
+        for x in range(x0 + 20, x1 - 10, 34): d.line((x, y0 + 6, x, y0 + 50), fill=L, width=3)
+    d.text((150, 610), "100", fill=L, font=_font(110))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -886,7 +941,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "k": scene_k, "s": scene_s, "h": scene_hail, "n": scene_dna,   # Roopkund (Bharat reel 04)
           "t": scene_t, "l": scene_l, "c": scene_cabin, "e": scene_cabin_empty,   # highway lift (Series 3)
           "b": scene_bridge, "d": scene_dhaba,   # highway lift Part 2
-          "y": scene_yagna, "f": scene_halt}   # Astika (Bharat reel 05)
+          "y": scene_yagna, "f": scene_halt,   # Astika (Bharat reel 05)
+          "v": scene_vav, "o": scene_silt, "z": scene_niche, "q": scene_note}   # Rani ki Vav (Bharat reel 06)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
