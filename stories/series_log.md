@@ -49,7 +49,15 @@ more person (e.g. the dhaba owner), introduced with his relation.
   Use story sounds + silence; at most one big hit per reel. He may add more sounds (door_creak, footsteps_wood,
   heavy_breath, whisper_name, phone_vibrate, clock_tick, train_horn, temple_bell, rain_thunder, dog_howl, big_hit).
 
-## Next run: Series 3 Part 2 (stories/part08.json, "intro": false).
+- Part 2 (scheduled 9 Dec 2026, 8:30 PM via Buffer, reels/reel_08.mp4, stories/part08.json; no-intro test 2/3; 59.6 s):
+  Balwant takes the wet, still-warm tiffin to the river bridge: railing broken, red bangles tied there. Dhaba owner
+  Harnam Singh drops his glass: the tiffin is Sunita's (the red saree woman). 20 years ago at 2:17 her husband's truck
+  fell off this bridge; looking for him she was swept away too, and every night since she asks for a lift. Her husband's
+  name was also Balwant. Balwant's parked truck starts by itself; Sunita knocks on the glass from inside: "चलिए जी,
+  खाना ठंडा हो रहा है।" Cliffhanger: where will she take him? New scenes: "b" bridge, "d" dhaba.
+  Open threads for Part 3: why she chose this Balwant, the tiffin she still carries, 2:17, a satisfying twist + ending.
+
+## Next run: Series 3 Part 3 (stories/part09.json, "intro": false; last no-intro test reel). Series 3 ends there.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 3. ट्रेन की आख़िरी बोगी — the last coach of a night train is always empty; one passenger who boards it never gets off.
