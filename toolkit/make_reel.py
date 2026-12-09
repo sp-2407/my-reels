@@ -807,6 +807,42 @@ def cabin(with_woman=True):   # truck cabin at night: wheel, dashboard clock 2:1
     return img
 def scene_cabin(): return cabin(True)
 def scene_cabin_empty(): return cabin(False)
+def scene_bridge():   # the river bridge at night in fog: a broken gap in the railing with red bangles tied to it
+    img = moon(sky((6, 9, 20), (3, 4, 8), 90), 230, 400, 60); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1080, W, H), fill=(5, 7, 10))                                                  # dark river
+    for k2 in range(14):                                                                            # moonlight ripples
+        yy = 1110 + k2 * 22; xx = 180 + (k2 * 53) % 160
+        d.line((xx, yy, xx + 90 - k2 * 3, yy), fill=(40, 46, 58), width=3)
+    d.rectangle((0, 900, W, 960), fill=(1, 1, 2))                                                  # bridge deck
+    for x0 in (120, 470, 820): d.polygon([(x0, 960), (x0 + 110, 960), (x0 + 90, 1300), (x0 + 20, 1300)], fill=(1, 1, 2))   # pillars
+    d.line((0, 820, 560, 820), fill=(1, 1, 2), width=12); d.line((760, 820, W, 820), fill=(1, 1, 2), width=12)   # top rail, gap
+    for x0 in range(0, W, 60):
+        if not 560 < x0 < 760: d.line((x0, 820, x0, 900), fill=(1, 1, 2), width=10)
+    d.line((560, 820, 600, 870), fill=(1, 1, 2), width=12); d.line((760, 820, 730, 880), fill=(1, 1, 2), width=12)   # bent ends
+    img = add_glow(img, 560, 835, 40, (90, 10, 14)); d = ImageDraw.Draw(img)
+    for k2 in range(5): d.ellipse((538 + k2 * 4, 818 + k2 * 9, 566 + k2 * 4, 846 + k2 * 9), outline=(200, 30, 40), width=4)   # red bangles
+    fog = Image.new("L", (W, H)); fd = ImageDraw.Draw(fog)
+    for _ in range(9):
+        fx, fy = random.randint(-200, W), random.randint(760, 1150); fd.ellipse((fx, fy, fx + 520, fy + 120), fill=70)
+    fog = np.asarray(fog.filter(ImageFilter.GaussianBlur(50)), np.float32)[..., None] / 255
+    return Image.fromarray(np.clip(np.asarray(img, np.float32) * (1 - fog * 0.5) + fog * 60, 0, 255).astype(np.uint8))
+def scene_dhaba():   # roadside dhaba at night: one bulb, old Harnam Singh (turban, beard) behind the counter, the wet tiffin on it
+    img = Image.fromarray(np.full((H, W, 3), (5, 4, 4), np.uint8)); d = ImageDraw.Draw(img)
+    img = add_glow(img, 540, 560, 420, (95, 70, 30)); d = ImageDraw.Draw(img)
+    d.line((540, 0, 540, 520), fill=(10, 10, 10), width=4); d.ellipse((515, 515, 565, 575), fill=(255, 220, 140))   # bulb
+    d.polygon([(0, 380), (W, 380), (W, 430), (0, 430)], fill=(10, 8, 6))                            # tin roof edge
+    img = add_glow(img, 900, 1080, 150, (120, 45, 10)); d = ImageDraw.Draw(img)                    # tandoor glow on the right
+    d.ellipse((800, 1010, 1000, 1290), fill=(14, 8, 5)); d.ellipse((850, 1000, 950, 1040), fill=(220, 90, 30))
+    S = (3, 3, 3)
+    person(d, 430, 1300, 1.0, 1, 0, S)                                                                # Harnam Singh
+    d.ellipse((392, 935, 468, 990), fill=S); d.ellipse((440, 930, 470, 960), fill=S)                 # turban
+    d.polygon([(410, 1010), (450, 1010), (430, 1075)], fill=S)                                        # beard
+    d.rectangle((150, 1180, 760, 1300), fill=(18, 12, 8)); d.rectangle((150, 1170, 760, 1185), fill=(30, 20, 12))   # counter
+    for x0 in (210, 260): d.rectangle((x0, 1125, x0 + 34, 1172), fill=(150, 152, 158))               # steel glasses
+    d.rectangle((560, 1080, 620, 1170), fill=(175, 180, 185)); d.arc((566, 1055, 614, 1100), 180, 360, fill=(175, 180, 185), width=5)   # tiffin
+    for yy in (1110, 1140): d.line((560, yy, 620, yy), fill=(110, 112, 118), width=3)
+    for xx, yy in ((575, 1178), (600, 1190)): d.ellipse((xx - 5, yy - 5, xx + 5, yy + 5), fill=(80, 100, 130))   # drips
+    return img
 # ---------- Astika and the sarpa satra (Bharat reel 05) ----------
 def serpent(d, x, y, ln, ang, col, w=14, wav=0.5):   # a falling naga: a wavy body with a hooded head at (x, y)
     pts = [(x - math.cos(ang) * i * ln / 20 + math.sin(i * wav) * 18 * math.sin(ang), y - math.sin(ang) * i * ln / 20 + math.sin(i * wav) * 18 * math.cos(ang)) for i in range(21)]
@@ -849,6 +885,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "w": scene_warden, "g": scene_register, "m": scene_morning,   # lowercase keys: all capitals are taken
           "k": scene_k, "s": scene_s, "h": scene_hail, "n": scene_dna,   # Roopkund (Bharat reel 04)
           "t": scene_t, "l": scene_l, "c": scene_cabin, "e": scene_cabin_empty,   # highway lift (Series 3)
+          "b": scene_bridge, "d": scene_dhaba,   # highway lift Part 2
           "y": scene_yagna, "f": scene_halt}   # Astika (Bharat reel 05)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
