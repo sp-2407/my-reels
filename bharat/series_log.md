@@ -24,6 +24,10 @@ Next reel type: look at the last entry below and pick the other type.
   scheduled in Buffer for 8 Dec 2026, 7:00 PM IST. Parikshit dies of Takshaka's bite; Janamejaya's sarpa satra; Indra lets Takshaka go;
   the boy Astika (son of Vasuki's sister) says "ठहरो" three times, Takshaka halts mid-air, Astika's only boon is the end of the yagna;
   nagas promise safety to whoever remembers Astika. Closes the Ruru thread. New scenes y (yagna), f (halt); new sfx fire, hiss; sting only on the bite line.
+- Reel 06 — इतिहास — रानी की वाव, पाटण (Queen Udayamati, wife of Chaulukya/Solanki king Bhima I, per Merutunga's Prabandha-Chintamani, 1304;
+  7 levels, ~28 m deep, 500+ main sculptures, mostly Vishnu; silted by Saraswati floods; Cousens/Burgess saw only the shaft and a few pillars in the 1890s;
+  ASI restoration 1980s; UNESCO 2014; on the ₹100 note since 2018. Tunnel-to-Sidhpur story left out, unverified). Status: approved 9 Dec 2026,
+  scheduled in Buffer for 9 Dec 2026, 7:00 PM IST. New scenes v (stepwell), o (silt), z (carved niches), q (stylised ₹100 note).
 
 ## Next mythology part: ~~आस्तीक और सर्प यज्ञ~~ done (reel 05). Next mythology day: pick a new story from the ideas below.
 Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
@@ -51,4 +55,4 @@ Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifi
 7. ललितादित्य मुक्तापीड — the Kashmir emperor few people know.
 8. लोथल का डॉकयार्ड — one of the oldest known docks in the world.
 9. ~~कैलाश मंदिर, एलोरा~~ — done (reel 02).
-10. रानी की वाव — the stepwell buried in silt for centuries.
+10. ~~रानी की वाव~~ — done (reel 06).
