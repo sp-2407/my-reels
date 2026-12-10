@@ -1102,8 +1102,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "t": scene_t, "l": scene_l, "c": scene_cabin, "e": scene_cabin_empty,   # highway lift (Series 3)
           "b": scene_bridge, "d": scene_dhaba, "x": scene_x, "i": scene_tiffin, "p": scene_window, "j": scene_edge, "u": scene_mirror,   # highway lift Part 2
           "y": scene_yagna, "f": scene_halt,   # Astika (Bharat reel 05)
-          "v": scene_vav, "o": scene_silt, "z": scene_niche, "q": scene_note,
-          "j": scene_duel, "p": scene_ashva, "i": scene_ulupi, "u": scene_mani, "x": scene_vasu}   # Rani ki Vav (Bharat reel 06)
+          "v": scene_vav, "o": scene_silt, "z": scene_niche, "q": scene_note,   # Rani ki Vav (Bharat reel 06)
+          "1": scene_ashva, "2": scene_ulupi, "3": scene_duel, "4": scene_mani, "5": scene_vasu}   # Ulupi (Bharat reel 07); letters are all taken, use digits
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -1170,7 +1170,7 @@ def draw_frame(tm, f):
     if key == "L": lamp = (540, 1300, 200 + 500 * prog, False)
     if key == "X":   # the dundubha lies stretched on the path, lifting its head as Ruru stands over it
         snake(ImageDraw.Draw(img := img.copy()), 470, 1268, 380, (8, 4, 3), tm, min(1, prog * 2), w=20)
-    if key == "u" and tm >= MANI_T: lamp = (510, 1185, 60 + 240 * min(1, (tm - MANI_T) / 4))   # the naga gem
+    if key == "4" and tm >= MANI_T: lamp = (510, 1185, 60 + 240 * min(1, (tm - MANI_T) / 4))   # the naga gem
     if key == "S": lamp = (460, 1190, 260)
     if key == "I":   # snake form fades on the ground, a rishi of light rises
         a2 = min(1, prog * 2.2)
