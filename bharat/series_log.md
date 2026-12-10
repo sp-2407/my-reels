@@ -28,6 +28,9 @@ Next reel type: look at the last entry below and pick the other type.
   7 levels, ~28 m deep, 500+ main sculptures, mostly Vishnu; silted by Saraswati floods; Cousens/Burgess saw only the shaft and a few pillars in the 1890s;
   ASI restoration 1980s; UNESCO 2014; on the ₹100 note since 2018. Tunnel-to-Sidhpur story left out, unverified). Status: approved 9 Dec 2026,
   scheduled in Buffer for 9 Dec 2026, 7:00 PM IST. New scenes v (stepwell), o (silt), z (carved niches), q (stylised ₹100 note).
+- Reel 07 — पौराणिक कथा — उलूपी और अर्जुन (Mahabharata, Ashvamedhika Parva, sections 79–81). Status: approved 10 Dec 2026,
+  scheduled in Buffer for 10 Dec 2026, 7:00 PM IST. Arjuna scolds his son Babhruvahana for not fighting; Ulupi urges the duel; Arjuna falls to
+  his son's arrow and is revived by Ulupi's naga gem; the duel freed him from the Vasus' curse over Bhishma. New scenes p, i, j, u, x.
 
 ## Next mythology part: ~~आस्तीक और सर्प यज्ञ~~ done (reel 05). Next mythology day: pick a new story from the ideas below.
 Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
@@ -40,7 +43,7 @@ Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifi
 4. सावित्री का चौथा वरदान — how Savitri won Satyavan back with a clever boon (Mahabharata, Vana Parva).
 5. रावण का शिव तांडव स्तोत्र — why Ravana lifted Kailash and what happened next (Uttara Kanda tradition).
 6. जरासंध के दो टुकड़े — born in two halves, joined by the rakshasi Jara.
-7. उलूपी और अर्जुन — the Naga princess who brought Arjuna back to life.
+7. ~~उलूपी और अर्जुन~~ — done (reel 07).
 8. शिखंडी का जन्म — Amba's vow against Bhishma across two lives.
 9. हनुमान और भीम — when Bhima could not lift an old monkey's tail.
 10. ऋषि दधीचि — the rishi who gave his bones to make the vajra.
