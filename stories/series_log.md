@@ -57,7 +57,16 @@ more person (e.g. the dhaba owner), introduced with his relation.
   खाना ठंडा हो रहा है।" Cliffhanger: where will she take him? New scenes: "b" bridge, "d" dhaba.
   Open threads for Part 3: why she chose this Balwant, the tiffin she still carries, 2:17, a satisfying twist + ending.
 
-## Next run: Series 3 Part 3 (stories/part09.json, "intro": false; last no-intro test reel). Series 3 ends there.
+- Part 3 (scheduled 10 Dec 2026, 8:30 PM via Buffer, reels/reel_09.mp4, stories/part09.json; no-intro test 3/3; 59.9 s)
+  — SERIES COMPLETE. Balwant's truck races at the broken bridge, brakes failed, Sunita beside him; her tiffin holds black
+  river water. The knock comes again; he opens the window: her drenched husband. Twist: the knock in Part 1 was him,
+  searching every truck for her for 20 years, but nobody opened the window. The truck stops at the edge, the clock moves
+  to 2:18, and the mirror that never showed Sunita now shows the couple together. New scenes: "x" racing at the bridge,
+  "i" tiffin, "p" window, "j" bridge edge, "u" mirror. Rendered at speed 1.1 to stay under 60 s.
+- Buffer note: create_post now takes a video asset id. Call upload_asset with the raw GitHub URL first, then attach the id.
+
+## Next run: start Series 4 (stories/part10.json) from the ideas below or a better original idea. The three no-intro
+test reels (07-09) are done; compare them with reels 01-06 in the Monday 14 Dec note.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 3. ट्रेन की आख़िरी बोगी — the last coach of a night train is always empty; one passenger who boards it never gets off.
