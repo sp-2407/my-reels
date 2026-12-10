@@ -843,6 +843,90 @@ def scene_dhaba():   # roadside dhaba at night: one bulb, old Harnam Singh (turb
     for yy in (1110, 1140): d.line((560, yy, 620, yy), fill=(110, 112, 118), width=3)
     for xx, yy in ((575, 1178), (600, 1190)): d.ellipse((xx - 5, yy - 5, xx + 5, yy + 5), fill=(80, 100, 130))   # drips
     return img
+# ---------- highway lift Part 3 (reel 09) ----------
+def scene_x():   # through the windshield, racing at the broken bridge: lit deck, railings, the snapped end and the dark gap
+    img = moon(sky((10, 15, 36), (3, 4, 9), 90), 250, 420, 55); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1000, W, H), fill=(6, 9, 15))                                                   # river far below
+    deck = Image.new("L", (W, H)); ImageDraw.Draw(deck).polygon([(-60, 1420), (W + 60, 1420), (690, 900), (640, 915), (600, 885), (545, 912), (500, 890), (450, 918), (390, 900)], fill=255)
+    m = np.asarray(deck, np.float32)[..., None] / 255
+    lit = np.clip((np.linspace(0, H, H)[:, None, None] - 850) / 500, 0, 1)
+    img = Image.fromarray(np.clip(np.asarray(img, np.float32) * (1 - m) + m * (np.array([105, 92, 62]) - 45 * lit), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(img)
+    for sgn in (-1, 1):                                                                              # railings to the snapped end
+        for q in range(8):
+            f0 = (q / 8) ** 1.7; xx = 540 + sgn * (160 + 520 * f0); yy = 905 + 500 * f0
+            d.line((xx, yy, xx, yy - 60 - 130 * f0), fill=(60, 54, 42), width=int(6 + 10 * f0))
+        d.line((540 + sgn * 160, 845, 540 + sgn * 680, 1215), fill=(60, 54, 42), width=10)
+        d.line((540 + sgn * 160, 845, 540 + sgn * 120, 930), fill=(60, 54, 42), width=9)
+    img = add_glow(img, 540, 1010, 230, (75, 65, 36)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, W, 200), fill=(2, 2, 3)); d.polygon([(0, 200), (100, 200), (0, 900)], fill=(2, 2, 3)); d.polygon([(W, 200), (W - 100, 200), (W, 900)], fill=(2, 2, 3))
+    d.rounded_rectangle((-60, 1160, W + 60, H + 60), radius=60, fill=(7, 7, 9))                     # dashboard
+    d.arc((190, 1070, 650, 1530), 180, 360, fill=(24, 24, 28), width=34)
+    d.rounded_rectangle((690, 1185, 920, 1285), radius=10, fill=(2, 8, 4)); d.text((805, 1235), "2:17", fill=(70, 230, 110), font=_font(72), anchor="mm")
+    return img
+def scene_tiffin():   # close-up: red saree, two pale hands around the open steel tiffin, black river water running out of it
+    img = Image.fromarray(np.full((H, W, 3), (6, 5, 8), np.uint8)); img = add_glow(img, 540, 800, 430, (40, 44, 60)); d = ImageDraw.Draw(img)
+    d.polygon([(170, 1340), (230, 560), (400, 430), (680, 430), (850, 560), (910, 1340)], fill=(92, 10, 16))   # saree
+    for q in range(6): d.line((400 + q * 56, 430, 260 + q * 112, 1340), fill=(70, 7, 12), width=8)
+    d.line((400, 430, 260, 1340), fill=(170, 130, 50), width=9)                                       # gold border
+    img = add_glow(img, 540, 900, 190, (40, 42, 48)); d = ImageDraw.Draw(img)
+    d.rectangle((390, 850, 690, 1180), fill=(150, 155, 162))
+    for xx, c in ((390, 95), (430, 190), (640, 105)): d.rectangle((xx, 850, xx + 30, 1180), fill=(c, c, c + 6))
+    d.line((390, 1010, 690, 1010), fill=(85, 88, 94), width=8)
+    d.ellipse((390, 800, 690, 900), fill=(185, 190, 196)); d.ellipse((408, 812, 672, 888), fill=(3, 6, 8))   # black water
+    d.arc((450, 828, 630, 874), 190, 330, fill=(50, 66, 82), width=4); d.arc((500, 840, 585, 866), 190, 330, fill=(60, 78, 95), width=3)
+    for xx, yy in ((440, 1090), (520, 1240), (600, 1130), (655, 1220)):
+        d.rounded_rectangle((xx - 9, 868, xx + 9, yy), radius=9, fill=(8, 14, 18)); d.ellipse((xx - 13, yy - 16, xx + 13, yy + 12), fill=(8, 14, 18))
+    for sgn in (-1, 1):                                                                              # pale hands + red bangles
+        cx = 540 + sgn * 165
+        d.line((540 + sgn * 330, 1300, cx, 1060), fill=(120, 122, 128), width=64)
+        d.ellipse((cx - 50, 985, cx + 50, 1110), fill=(120, 122, 128))
+        for q in range(4): d.line((cx, 1010 + q * 28, cx - sgn * 80, 1004 + q * 28), fill=(132, 134, 140), width=22)
+        for q in range(3): d.line((540 + sgn * (235 + q * 20) - 30, 1130 + q * 30 + sgn * 20, 540 + sgn * (235 + q * 20) + 30, 1130 + q * 30 - sgn * 20), fill=(205, 28, 38), width=9)
+    return img
+def scene_window():   # the truck's side window from inside: wet glass, fog outside (the drenched man is drawn per frame)
+    img = Image.fromarray(np.full((H, W, 3), (3, 3, 4), np.uint8)); g = sky((28, 38, 58), (14, 18, 28), 0)
+    m = Image.new("L", (W, H)); ImageDraw.Draw(m).rounded_rectangle((120, 270, 960, 1330), radius=90, fill=255)
+    img.paste(g, (0, 0), m); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((120, 270, 960, 1330), radius=90, outline=(22, 22, 26), width=26)
+    d.rectangle((0, 1345, W, 1385), fill=(16, 16, 19))
+    return img
+def wet_man(a):   # overlay for scene_window: a drenched man at the glass, opacity a, pale eyes, one palm on the pane
+    m = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(m); c = (5, 8, 13, int(255 * a))
+    d.ellipse((425, 520, 655, 830), fill=c); d.rectangle((490, 780, 590, 900), fill=c)
+    d.polygon([(200, 1320), (265, 960), (480, 860), (600, 860), (815, 960), (880, 1320)], fill=c)
+    for q in range(9): d.line((440 + q * 25, 560, 432 + q * 27, 640 + (q * 37) % 60), fill=c, width=14)
+    e = (170, 190, 205, int(230 * a))
+    d.ellipse((480, 665, 508, 681), fill=e); d.ellipse((572, 665, 600, 681), fill=e)
+    h = (112, 124, 138, int(225 * a))
+    d.ellipse((690, 900, 830, 1070), fill=h)                                                          # palm
+    for x1, y1, x2, y2 in ((715, 940, 685, 800), (745, 920, 737, 770), (780, 920, 792, 778), (808, 940, 845, 815), (705, 1010, 640, 960)): d.line((x1, y1, x2, y2), fill=h, width=32); d.ellipse((x2 - 16, y2 - 16, x2 + 16, y2 + 16), fill=h)
+    return m
+def scene_edge():   # side view: the truck stopped with its nose at the snapped end of the bridge, headlights over empty air
+    img = moon(sky((14, 20, 44), (5, 7, 14), 120), 800, 400, 75); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1180, W, H), fill=(6, 9, 15))
+    for q in range(14): d.line((700 + (q * 53) % 170, 1200 + q * 20, 800 + (q * 53) % 170, 1200 + q * 20), fill=(52, 60, 76), width=3)
+    d.polygon([(0, 1000), (640, 1000), (665, 1015), (625, 1030), (650, 1050), (600, 1062), (0, 1062)], fill=(2, 2, 3))   # deck, snapped
+    for xx in (90, 400): d.polygon([(xx, 1060), (xx + 100, 1060), (xx + 85, 1400), (xx + 15, 1400)], fill=(2, 2, 3))
+    beam = Image.new("L", (W, H)); ImageDraw.Draw(beam).polygon([(640, 925), (W + 50, 840), (W + 50, 1130), (640, 950)], fill=130)
+    b = np.asarray(beam.filter(ImageFilter.GaussianBlur(22)), np.float32)[..., None] / 255
+    img = Image.fromarray(np.clip(np.asarray(img, np.float32) + b * np.array([170, 150, 95]), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((60, 690, 455, 960), fill=(3, 3, 4)); d.polygon([(465, 735), (590, 735), (640, 850), (640, 960), (465, 960)], fill=(3, 3, 4))
+    d.polygon([(500, 760), (580, 760), (612, 842), (500, 842)], fill=(74, 66, 40))                     # lit cab window
+    for xx in (140, 260, 580): d.ellipse((xx - 48, 910, xx + 48, 1006), fill=(2, 2, 2)); d.ellipse((xx - 16, 942, xx + 16, 974), fill=(26, 26, 30))
+    d.ellipse((626, 925, 650, 950), fill=(255, 235, 170)); img = add_glow(img, 60, 930, 40, (170, 20, 20))
+    return img
+def scene_mirror():   # close-up of the rear-view mirror: two pale figures side by side, red pallu; below it the clock reads 2:18
+    img = Image.fromarray(np.full((H, W, 3), (5, 6, 10), np.uint8)); img = add_glow(img, 540, 700, 480, (22, 28, 48)); d = ImageDraw.Draw(img)
+    d.rectangle((525, 0, 555, 520), fill=(14, 14, 17)); d.rounded_rectangle((70, 500, 1010, 960), radius=80, fill=(20, 20, 24))
+    m = Image.new("L", (W, H)); ImageDraw.Draw(m).rounded_rectangle((98, 526, 982, 934), radius=64, fill=255)
+    inn = Image.fromarray(np.full((H, W, 3), (30, 38, 56), np.uint8)); inn = add_glow(inn, 540, 720, 300, (26, 32, 44)); e = ImageDraw.Draw(inn)
+    e.ellipse((310, 600, 440, 770), fill=(120, 122, 128)); e.polygon([(285, 940), (290, 640), (340, 565), (420, 565), (455, 640), (425, 640), (385, 600), (335, 640), (330, 780), (470, 830), (520, 940)], fill=(125, 14, 22))   # Sunita
+    e.polygon([(230, 940), (300, 800), (450, 800), (525, 940)], fill=(110, 12, 18)); e.ellipse((368, 628, 382, 642), fill=(190, 20, 30))
+    e.ellipse((640, 590, 770, 770), fill=(98, 104, 114)); e.pieslice((632, 575, 778, 740), 180, 360, fill=(8, 10, 14)); e.polygon([(545, 940), (610, 810), (800, 810), (870, 940)], fill=(18, 24, 36))   # her husband
+    for xx in (345, 405, 675, 735): e.ellipse((xx - 10, 672, xx + 10, 682), fill=(8, 10, 14))
+    inn = inn.filter(ImageFilter.GaussianBlur(3)); img.paste(inn, (0, 0), m); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((400, 1130, 680, 1260), radius=14, fill=(2, 8, 4)); d.text((540, 1195), "2:18", fill=(70, 230, 110), font=_font(92), anchor="mm")
+    return img
 # ---------- Astika and the sarpa satra (Bharat reel 05) ----------
 def serpent(d, x, y, ln, ang, col, w=14, wav=0.5):   # a falling naga: a wavy body with a hooded head at (x, y)
     pts = [(x - math.cos(ang) * i * ln / 20 + math.sin(i * wav) * 18 * math.sin(ang), y - math.sin(ang) * i * ln / 20 + math.sin(i * wav) * 18 * math.cos(ang)) for i in range(21)]
@@ -940,7 +1024,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "w": scene_warden, "g": scene_register, "m": scene_morning,   # lowercase keys: all capitals are taken
           "k": scene_k, "s": scene_s, "h": scene_hail, "n": scene_dna,   # Roopkund (Bharat reel 04)
           "t": scene_t, "l": scene_l, "c": scene_cabin, "e": scene_cabin_empty,   # highway lift (Series 3)
-          "b": scene_bridge, "d": scene_dhaba,   # highway lift Part 2
+          "b": scene_bridge, "d": scene_dhaba, "x": scene_x, "i": scene_tiffin, "p": scene_window, "j": scene_edge, "u": scene_mirror,   # highway lift Part 2
           "y": scene_yagna, "f": scene_halt,   # Astika (Bharat reel 05)
           "v": scene_vav, "o": scene_silt, "z": scene_niche, "q": scene_note}   # Rani ki Vav (Bharat reel 06)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
@@ -1023,7 +1107,20 @@ def draw_frame(tm, f):
         for _ in range(140):
             hx, hy = rng.randint(0, W), rng.randint(0, 1300)
             d.line((hx, hy, hx - 8, hy + 34), fill=(205, 210, 225), width=3)
-    if key in "QZce":
+    if key == "x":   # racing: engine jitter, dashed centre line rushing towards the windscreen
+        d = ImageDraw.Draw(img); shake = random.randint(-4, 4)
+        for q in range(6):
+            f0 = ((q + tm * 3.2) % 6 / 6) ** 1.8; y0 = 915 + 320 * f0
+            if y0 < 1115: d.polygon([(540 - 3 - 12 * f0, y0), (540 + 3 + 12 * f0, y0), (540 + 6 + 14 * f0, y0 + 10 + 36 * f0), (540 - 6 - 14 * f0, y0 + 10 + 36 * f0)], fill=(205, 190, 130))
+    if key == "p":   # the drenched man shows up after the knock, rain runs down the pane
+        first = next(i for i, l in enumerate(LINES) if l["scene"] == "p")
+        a2 = min(1, max(0, (tm - timings[first][1]) / 1.2))
+        if a2 > 0: w2 = wet_man(a2); img.paste(w2, (0, 0), w2)
+        d = ImageDraw.Draw(img)
+        for q in range(26):
+            rx = 160 + (q * 137) % 770; ry = 300 + (q * 211 + tm * (60 + q * 7 % 50)) % 980
+            d.line((rx, ry, rx + 2, ry + 34), fill=(96, 112, 132), width=4)
+    if key in "QZcexp":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "K":
