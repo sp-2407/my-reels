@@ -1014,6 +1014,82 @@ def scene_note():   # a hundred-rupee-style lavender note with a line drawing of
         for x in range(x0 + 20, x1 - 10, 34): d.line((x, y0 + 6, x, y0 + 50), fill=L, width=3)
     d.text((150, 610), "100", fill=L, font=_font(110))
     return img
+# ---------- Bharat reel 07: Ulupi and Arjuna ----------
+def archer(d, x, y, s, side, col):   # a standing warrior drawing a bow towards `side`
+    person(d, x, y, s, side, 0, col)
+    hh = 330 * s; ay = y - hh * 0.72; bx = x + side * 85 * s
+    d.polygon([(x - 18 * s, y - hh + 4 * s), (x, y - hh - 34 * s), (x + 18 * s, y - hh + 4 * s)], fill=col)      # mukut
+    d.line((x - side * 30 * s, ay, bx, ay), fill=col, width=int(16 * s) + 1)
+    box = (bx - 60 * s, ay - 150 * s, bx + 60 * s, ay + 150 * s)
+    d.arc(box, -75 if side > 0 else 105, 75 if side > 0 else 255, fill=col, width=int(10 * s) + 1)
+    sx = bx + side * 15 * s
+    d.line([(sx, ay - 145 * s), (x - side * 20 * s, ay), (sx, ay + 145 * s)], fill=col, width=3)
+    d.line((x - side * 20 * s, ay, bx + side * 95 * s, ay), fill=col, width=5)
+def horse(d, x, y, s, side, col):
+    P = lambda a, b: (x + side * a * s, y - b * s)
+    d.ellipse((x - 110 * s, y - 190 * s, x + 110 * s, y - 95 * s), fill=col)
+    d.polygon([P(60, 150), P(105, 130), P(165, 250), P(125, 265)], fill=col)                                    # neck
+    d.polygon([P(120, 268), P(138, 295), P(160, 268), P(222, 205), P(205, 186), P(140, 222)], fill=col)          # head
+    for a in (-85, -60, 62, 88): d.line([P(a, 120), P(a + 8, 60), P(a, 0)], fill=col, width=int(18 * s) + 1)
+    d.line([P(-100, 160), P(-140, 130), P(-150, 60)], fill=col, width=int(18 * s) + 1, joint="curve")             # tail
+def scene_duel():   # Arjuna on foot against his son on a chariot with a tall banner, dusk
+    img = sky((150, 62, 28), (54, 20, 12), stars=0); img = add_glow(img, 540, 900, 320, (120, 70, 25)); d = ImageDraw.Draw(img)
+    d.ellipse((430, 760, 650, 980), fill=(250, 180, 90)); G = 1250; S = (10, 4, 3)
+    d.polygon([(x, 1130 + 40 * math.sin(x / 130)) for x in range(0, W + 20, 20)] + [(W, G), (0, G)], fill=(70, 28, 16))
+    d.rectangle((0, G, W, H), fill=S)
+    archer(d, 230, G + 8, 1.05, 1, S)
+    d.rectangle((760, G - 130, 1000, G - 80), fill=S)                                                           # chariot
+    d.line((770, G - 130, 770, G - 190), fill=S, width=14)
+    for wx in (820, 950):
+        d.ellipse((wx - 68, G - 128, wx + 68, G + 8), outline=S, width=14)
+        for k in range(6): d.line((wx, G - 60, wx + 62 * math.cos(k * 1.047), G - 60 + 62 * math.sin(k * 1.047)), fill=S, width=6)
+    d.line((1000, G - 100, 1000, G - 640), fill=S, width=10); d.polygon([(1000, G - 640), (860, G - 600), (1000, G - 540)], fill=(120, 40, 20))
+    archer(d, 880, G - 125, 0.85, -1, S)
+    return img
+def scene_ashva():   # the ashvamedha horse arriving at Manipura: horse and Arjuna, city in the distance
+    img = sky((170, 96, 48), (90, 40, 20), stars=0); img = add_glow(img, 300, 820, 280, (110, 70, 30)); d = ImageDraw.Draw(img)
+    G = 1250; S = (10, 5, 3); M = (84, 38, 22)
+    for cx, b, h in ((760, 220, 380), (940, 180, 300), (620, 150, 240)): shikhara(d, cx, 1180, b, h, M)
+    d.polygon([(x, 1170 + 18 * math.sin(x / 90)) for x in range(0, W + 20, 20)] + [(W, G), (0, G)], fill=M)
+    d.rectangle((0, G, W, H), fill=S)
+    horse(d, 560, G + 6, 1.25, 1, S); person(d, 220, G + 8, 1.1, 1, 0, S)
+    d.polygon([(200, G - 350), (220, G - 396), (240, G - 350)], fill=S); d.arc((150, G - 330, 210, G - 60), 90, 270, fill=S, width=9)   # mukut, bow on the back
+    return img
+def scene_ulupi():   # the Naga princess Ulupi rises out of the earth in green light before the young king
+    img = add_glow(sky((14, 40, 38), (4, 10, 10), stars=100), 700, 980, 420, (30, 110, 84)); d = ImageDraw.Draw(img)
+    G = 1250; S = (3, 8, 7)
+    d.rectangle((0, G, W, H), fill=S)
+    for k in range(5): d.ellipse((700 - 110 - k * 45, G - 14 - k * 6, 700 + 110 + k * 45, G + 14 + k * 6), outline=(40, 120 - k * 18, 92 - k * 14), width=4)
+    for k in range(5):   # a fan of naga hoods as a halo behind her
+        a = math.pi * (0.26 + 0.12 * k); ux, uy = math.cos(a), -math.sin(a)
+        pt = lambda r, w: (700 + ux * r - uy * w, 1000 + uy * r + ux * w)
+        d.polygon([pt(0, -16), pt(90, -20), pt(150, -44), pt(195, -40), pt(235, -14), pt(246, 0), pt(235, 14), pt(195, 40), pt(150, 44), pt(90, 20), pt(0, 16)], fill=(8, 36, 30))
+        for e in (-9, 9): ex, ey = pt(212, e); d.ellipse((ex - 4, ey - 4, ex + 4, ey + 4), fill=(120, 220, 170))
+    woman(d, 700, G + 4, 1.15, S)
+    person(d, 260, G + 6, 1.05, 1, 0, S); d.polygon([(242, 910), (260, 868), (278, 910)], fill=S)
+    return img
+def scene_mani():   # Arjuna lies fallen, his son kneels, Ulupi and Chitrangada beside (the gem glows per frame)
+    img = add_glow(sky((44, 24, 40), (14, 7, 12), stars=80), 500, 1080, 420, (60, 40, 46)); d = ImageDraw.Draw(img)
+    G = 1250; S = (5, 3, 5)
+    d.rectangle((0, G, W, H), fill=S)
+    d.rounded_rectangle((330, G - 52, 700, G + 4), radius=26, fill=S); d.ellipse((694, G - 64, 750, G - 8), fill=S)   # Arjuna lying
+    kneeling(d, 230, G + 4, 1.2, S, bow=0.6); woman(d, 900, G + 4, 1.05, S); woman(d, 90, G + 4, 0.95, S)
+    d.line((470, G + 2, 620, G + 10), fill=(60, 40, 50), width=5)
+    return img
+def scene_vasu():   # the eight Vasus as lights on the Ganga bank; Ganga as a radiant figure
+    img = sky((14, 24, 54), (6, 10, 24), stars=220); img = moon(img, 830, 400, 60); d = ImageDraw.Draw(img)
+    G = 1090
+    d.polygon([(0, 960), (220, 860), (430, 970), (680, 840), (900, 960), (W, 880), (W, G), (0, G)], fill=(10, 16, 34))
+    d.rectangle((0, G, W, 1290), fill=(26, 48, 84))
+    for k in range(26):
+        x, y = random.randint(0, W), random.randint(G + 8, 1280); d.line((x, y, x + random.randint(50, 160), y), fill=(64, 100, 150), width=3)
+    d.rectangle((0, 1290, W, H), fill=(4, 6, 12))
+    m = Image.new("L", (W, H)); md = ImageDraw.Draw(m); woman(md, 540, 1150, 1.1, 255)
+    for x in (80, 190, 300, 405, 675, 780, 890, 1000): person(md, x, 1292, 0.62, 1, 0, 255)
+    core = m.filter(ImageFilter.GaussianBlur(5)); halo = m.filter(ImageFilter.GaussianBlur(40))
+    a = np.asarray(img, np.float32); mm = np.asarray(core, np.float32)[..., None] / 255; hm = np.asarray(halo, np.float32)[..., None] / 255
+    a = a * (1 - mm * 0.8) + np.array([225, 236, 255]) * mm * 0.8 + np.array([110, 150, 230]) * hm * 0.6
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1026,7 +1102,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "t": scene_t, "l": scene_l, "c": scene_cabin, "e": scene_cabin_empty,   # highway lift (Series 3)
           "b": scene_bridge, "d": scene_dhaba, "x": scene_x, "i": scene_tiffin, "p": scene_window, "j": scene_edge, "u": scene_mirror,   # highway lift Part 2
           "y": scene_yagna, "f": scene_halt,   # Astika (Bharat reel 05)
-          "v": scene_vav, "o": scene_silt, "z": scene_niche, "q": scene_note}   # Rani ki Vav (Bharat reel 06)
+          "v": scene_vav, "o": scene_silt, "z": scene_niche, "q": scene_note,
+          "j": scene_duel, "p": scene_ashva, "i": scene_ulupi, "u": scene_mani, "x": scene_vasu}   # Rani ki Vav (Bharat reel 06)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -1052,6 +1129,7 @@ grains = [np.random.randn(H, W, 1).astype(np.float32) * 2.5 for _ in range(6)]
 def glow_mask(cx, cy, r): return np.exp(-(((xv - cx) ** 2 + (yv - cy) ** 2) / (2 * r * r)))[..., None].astype(np.float32)
 WARM = np.array([255, 170, 70], np.float32)
 
+MANI_T = next((timings[i][0] for i, l in enumerate(LINES) if l.get("mani")), 1e9)   # line where the gem appears (scene u)
 def draw_frame(tm, f):
     if tm < INTRO:
         fr = np.asarray(INTRO_BG, np.float32) * min(1, tm / 0.2, (INTRO - tm) / 0.25)
@@ -1092,6 +1170,7 @@ def draw_frame(tm, f):
     if key == "L": lamp = (540, 1300, 200 + 500 * prog, False)
     if key == "X":   # the dundubha lies stretched on the path, lifting its head as Ruru stands over it
         snake(ImageDraw.Draw(img := img.copy()), 470, 1268, 380, (8, 4, 3), tm, min(1, prog * 2), w=20)
+    if key == "u" and tm >= MANI_T: lamp = (510, 1185, 60 + 240 * min(1, (tm - MANI_T) / 4))   # the naga gem
     if key == "S": lamp = (460, 1190, 260)
     if key == "I":   # snake form fades on the ground, a rishi of light rises
         a2 = min(1, prog * 2.2)
