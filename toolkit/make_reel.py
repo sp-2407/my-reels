@@ -1160,6 +1160,81 @@ def scene_microfossil():   # the lab: a microscope view of sediment with tiny se
         d.polygon([(px, py - s2), (px + s2, py), (px, py + s2), (px - s2, py)], fill=(245, 245, 240))
     d.ellipse((cx - 470, cy - 470, cx + 470, cy + 470), outline=(30, 30, 34), width=24)
     return img
+# ---- Series 4: पुराना आईना (the old mirror) ----
+def mirror_frame(d, cx, cy, rx, ry, glass, col=(96, 70, 34), bindi=True, crack=True):   # carved oval mirror
+    d.ellipse((cx - rx - 46, cy - ry - 46, cx + rx + 46, cy + ry + 46), fill=col)
+    for k in range(28):                                                                       # carved knobs on the frame
+        a = k / 28 * 2 * math.pi; bx, by = cx + (rx + 23) * math.cos(a), cy + (ry + 23) * math.sin(a)
+        d.ellipse((bx - 13, by - 13, bx + 13, by + 13), fill=tuple(int(c * 0.62) for c in col))
+    d.polygon([(cx - 70, cy - ry - 40), (cx, cy - ry - 120), (cx + 70, cy - ry - 40)], fill=col)   # crest on top
+    d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=glass)
+    if crack:   # crack in the lower-left of the glass
+        p = [(cx - rx * 0.62, cy + ry * 0.62)]
+        for dx, dy in ((40, -30), (30, -55), (50, -20), (25, -60)): p.append((p[-1][0] + dx, p[-1][1] + dy))
+        d.line(p, fill=(150, 150, 150), width=3); d.line((p[1], (p[1][0] - 35, p[1][1] - 50)), fill=(130, 130, 130), width=2)
+    if bindi:   # an old red bindi stuck near the top-right of the glass
+        d.ellipse((cx + rx * 0.45 - 11, cy - ry * 0.62 - 11, cx + rx * 0.45 + 11, cy - ry * 0.62 + 11), fill=(170, 18, 22))
+def scene_kabadi():   # old-city kabadi shop at dusk: junk piles, hanging bulb, the carved mirror leaning, Neha and the kabadiwala
+    img = sky((60, 36, 52), (150, 80, 40), stars=0); d = ImageDraw.Draw(img)
+    S2 = (8, 6, 6)
+    for x0, h0 in ((0, 520), (160, 640), (330, 480), (760, 600), (930, 700)):                 # old city skyline
+        d.rectangle((x0, 1000 - h0, x0 + 170, 1000), fill=(22, 14, 16)); d.rectangle((x0 + 40, 1000 - h0 - 40, x0 + 70, 1000 - h0), fill=(22, 14, 16))
+    d.rectangle((0, 760, W, H), fill=(14, 10, 10))                                             # shop front
+    d.rectangle((40, 800, W - 40, 1300), fill=(74, 50, 34))                                    # warm lit shop interior behind the people
+    d.polygon([(0, 700), (W, 700), (W - 30, 790), (30, 790)], fill=(40, 22, 16))               # awning
+    d.line((540, 790, 540, 880), fill=S2, width=4)                                             # bulb wire
+    for cx0, cy0, r0 in ((150, 1080, 70), (230, 1150, 55), (900, 1060, 80), (980, 1160, 50)):  # old cycle wheels
+        d.ellipse((cx0 - r0, cy0 - r0, cx0 + r0, cy0 + r0), outline=(30, 24, 22), width=7)
+    for bx0, by0, bw0, bh0 in ((60, 1180, 200, 120), (820, 1170, 220, 130), (300, 1200, 120, 100), (700, 1220, 110, 80)):
+        d.rectangle((bx0, by0, bx0 + bw0, by0 + bh0), fill=(24, 18, 16))                       # boxes, radios, junk
+    d.rectangle((0, 1300, W, H), fill=(6, 5, 5))
+    mirror_frame(d, 560, 1010, 120, 200, (120, 96, 92))                                        # the mirror, catching dusk light
+    d.polygon([(470, 880), (520, 880), (640, 1170), (590, 1170)], fill=(150, 125, 115))        # a streak of reflected light
+    woman(d, 270, 1330, 0.95, S2)                                                              # Neha
+    person(d, 850, 1330, 0.95, -1, 0, S2)                                                      # the kabadiwala
+    return img
+def bedroom_bg(lit=True):
+    y = np.linspace(0, 1, H)[:, None]
+    top, bot = ((52, 38, 28), (16, 12, 10)) if lit else ((9, 9, 13), (3, 3, 5))
+    g = (np.array(top) * (1 - y)[..., None] + np.array(bot) * y[..., None]).repeat(W, 1)
+    img = Image.fromarray(g.astype(np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1290, W, H), fill=(10, 8, 7) if lit else (2, 2, 3))
+    return img, d
+def lit_room_in_glass(d, cx, cy, rx, ry):   # inside the glass: the same room with its bulb on, a bed, a door; nobody there
+    d.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(132, 104, 66))
+    d.rectangle((cx + rx * 0.2, cy - ry * 0.35, cx + rx * 0.7, cy + ry * 0.6), fill=(82, 60, 38))     # door
+    d.rectangle((cx - rx * 0.85, cy + ry * 0.35, cx - rx * 0.05, cy + ry * 0.55), fill=(58, 42, 28))  # bed
+    d.rectangle((cx - rx * 0.85, cy + ry * 0.25, cx - rx * 0.6, cy + ry * 0.38), fill=(150, 130, 100))  # pillow
+    d.line((cx - rx * 0.2, cy - ry, cx - rx * 0.2, cy - ry * 0.62), fill=(40, 30, 20), width=4)
+    d.ellipse((cx - rx * 0.2 - 18, cy - ry * 0.62, cx - rx * 0.2 + 18, cy - ry * 0.62 + 36), fill=(255, 225, 160))   # bulb
+def scene_mirror_room():   # lit bedroom: Neha (from behind) combing her hair before the carved mirror; her reflection drawn per frame
+    img, d = bedroom_bg(True)
+    mirror_frame(d, 600, 760, 250, 400, (62, 50, 42))
+    d.rectangle((560, 1210, 640, 1300), fill=(6, 5, 4))                                        # mirror stand
+    return img
+def scene_dark_mirror():   # 2 AM, dark room: the mirror shows the room lit, but no reflection of Neha standing in front of it
+    img, d = bedroom_bg(False)
+    mirror_frame(d, 600, 760, 250, 400, (0, 0, 0), col=(40, 30, 18))
+    lit_room_in_glass(d, 600, 760, 250, 400)
+    d.rectangle((560, 1210, 640, 1300), fill=(2, 2, 2))
+    woman(d, 400, 1330, 1.15, (2, 2, 3))                                                       # Neha, dark against the glowing glass
+    return img
+def scene_glass_woman():   # close-up: a pale woman inside the glass with a red bindi, one palm on the pane; the glass bindi is gone
+    img, d = bedroom_bg(False)
+    cx, cy, rx, ry = 540, 760, 380, 520
+    mirror_frame(d, cx, cy, rx, ry, (58, 64, 78), col=(48, 36, 20), bindi=False)
+    d.ellipse((cx - 150, cy - 330, cx + 150, cy + 60), fill=(14, 12, 14))                      # long open hair
+    d.polygon([(cx - 150, cy - 60), (cx + 150, cy - 60), (cx + 300, cy + ry - 20), (cx - 300, cy + ry - 20)], fill=(14, 12, 14))  # shoulders
+    d.polygon([(cx - 60, cy + 40), (cx + 60, cy + 40), (cx + 290, cy + ry - 20), (cx + 120, cy + ry - 20)], fill=(110, 14, 20))  # red pallu
+    d.ellipse((cx - 95, cy - 280, cx + 95, cy - 20), fill=(150, 148, 150))                     # pale face
+    for ex in (-42, 42): d.ellipse((cx + ex - 18, cy - 175, cx + ex + 18, cy - 155), fill=(10, 10, 12))   # dark eyes
+    d.ellipse((cx - 11, cy - 228, cx + 11, cy - 206), fill=(180, 16, 22))                      # the red bindi, now on her forehead
+    d.line((cx - 30, cy - 85, cx + 30, cy - 88), fill=(60, 40, 44), width=5)                   # thin mouth
+    hx, hy = cx + 220, cy + 120                                                                # palm pressed on the glass
+    d.rounded_rectangle((hx - 55, hy - 40, hx + 55, hy + 80), radius=20, fill=(185, 182, 184))
+    for k, ln in enumerate((95, 120, 125, 110)): d.rounded_rectangle((hx - 52 + k * 28, hy - 40 - ln, hx - 30 + k * 28, hy - 20), radius=10, fill=(185, 182, 184))
+    return img
+
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1174,7 +1249,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "y": scene_yagna, "f": scene_halt,   # Astika (Bharat reel 05)
           "v": scene_vav, "o": scene_silt, "z": scene_niche, "q": scene_note,   # Rani ki Vav (Bharat reel 06)
           "1": scene_ashva, "2": scene_ulupi, "3": scene_duel, "4": scene_mani, "5": scene_vasu,   # Ulupi (Bharat reel 07); letters are all taken, use digits
-          "6": scene_lothal_mound, "7": scene_dockbasin, "8": scene_riverboats, "9": scene_beads, "0": scene_microfossil}   # Lothal (Bharat reel 08)
+          "6": scene_lothal_mound, "7": scene_dockbasin, "8": scene_riverboats, "9": scene_beads, "0": scene_microfossil,   # Lothal (Bharat reel 08)
+          "α": scene_kabadi, "β": scene_mirror_room, "γ": scene_dark_mirror, "δ": scene_glass_woman}   # old mirror (Dastak Series 4); digits taken, use Greek letters
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -1200,6 +1276,7 @@ grains = [np.random.randn(H, W, 1).astype(np.float32) * 2.5 for _ in range(6)]
 def glow_mask(cx, cy, r): return np.exp(-(((xv - cx) ** 2 + (yv - cy) ** 2) / (2 * r * r)))[..., None].astype(np.float32)
 WARM = np.array([255, 170, 70], np.float32)
 
+FREEZE_T = next((timings[i][0] + 0.8 for i, l in enumerate(LINES) if l.get("freeze")), 1e9)   # Neha stops combing (scene β)
 MANI_T = next((timings[i][0] for i, l in enumerate(LINES) if l.get("mani")), 1e9)   # line where the gem appears (scene u)
 def draw_frame(tm, f):
     if tm < INTRO:
@@ -1270,6 +1347,21 @@ def draw_frame(tm, f):
         for q in range(26):
             rx = 160 + (q * 137) % 770; ry = 300 + (q * 211 + tm * (60 + q * 7 % 50)) % 980
             d.line((rx, ry, rx + 2, ry + 34), fill=(96, 112, 132), width=4)
+    if key == "α": lamp = (540, 900, 220)
+    if key == "β":   # Neha combs her hair; the reflection does the same one second late, and keeps going after she stops
+        d = ImageDraw.Draw(img := img.copy())
+        def comb(x, y, s, ph, col):
+            hh = 320 * s; hx, hy = x + 46 * s, y - hh + (40 + 26 * math.sin(ph)) * s
+            d.line((x + 26 * s, y - hh + 60 * s, x + 60 * s, y - hh + 120 * s, hx, hy), fill=col, width=int(15 * s) + 1)
+            d.rectangle((hx - 6 * s, hy - 26 * s, hx + 6 * s, hy + 4 * s), fill=col)
+        own = min(tm, FREEZE_T)
+        woman(d, 600, 1100, 0.95, (30, 23, 19)); comb(600, 1100, 0.95, (tm - 1.0) * 4.2, (30, 23, 19))   # reflection, 1 s late
+        woman(d, 330, 1360, 1.35, (2, 2, 2)); comb(330, 1360, 1.35, own * 4.2, (2, 2, 2))               # Neha, from behind
+        lamp = (120, 330, 260)
+    if key == "γ": lamp = (600, 760, 430, False)
+    if key == "δ":
+        for kt in KNOCK_TIMES:
+            if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key in "QZcexp":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
@@ -1301,6 +1393,7 @@ def draw_frame(tm, f):
         fr = fr + glow_mask((930 - ox) * z, (1200 - oy) * z, 230 * z) * np.array([120, 12, 18], np.float32) * (0.22 + 0.06 * math.sin(tm * 1.7))
     if key == "Z":
         fr = fr + glow_mask((666 - ox) * z, (1000 - oy) * z, 260 * z) * np.array([90, 130, 200], np.float32) * (0.5 + 0.08 * math.sin(tm * 9))
+    if key == "δ": fr = fr + glow_mask((540 - ox) * z, (700 - oy) * z, 420 * z) * np.array([40, 60, 95], np.float32) * (0.45 + 0.08 * math.sin(tm * 1.3))
     if key == "Y": fr *= 0.92 + 0.08 * math.sin(tm * 31) * math.sin(tm * 5)
     if key == "H": fr = fr + glow_mask((635 - ox) * z, (688 - oy) * z, 60 * z) * np.array([60, 90, 120], np.float32) * 0.5
     if key == "C": fr *= 0.85 + 0.15 * math.sin(tm * 2.1)
