@@ -1090,6 +1090,76 @@ def scene_vasu():   # the eight Vasus as lights on the Ganga bank; Ganga as a ra
     a = np.asarray(img, np.float32); mm = np.asarray(core, np.float32)[..., None] / 255; hm = np.asarray(halo, np.float32)[..., None] / 255
     a = a * (1 - mm * 0.8) + np.array([225, 236, 255]) * mm * 0.8 + np.array([110, 150, 230]) * hm * 0.6
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+def bricks(d, x0, y0, x1, y1, col, mortar, bw=56, bh=22):   # a brick-wall pattern inside a rectangle
+    d.rectangle((x0, y0, x1, y1), fill=mortar)
+    for r, yy in enumerate(range(int(y0), int(y1), bh)):
+        off = (bw // 2) * (r % 2)
+        for xx in range(int(x0) - off, int(x1), bw):
+            d.rectangle((max(x0, xx + 2), yy + 2, min(x1, xx + bw - 2), min(y1, yy + bh - 2)), fill=col)
+def boat(d, x, y, s, col):   # small Harappan-style boat with a mast and a square sail
+    d.polygon([(x - 120 * s, y - 30 * s), (x + 120 * s, y - 30 * s), (x + 80 * s, y + 10 * s), (x - 80 * s, y + 10 * s)], fill=col)
+    d.line((x, y - 30 * s, x, y - 230 * s), fill=col, width=max(3, int(7 * s)))
+    d.polygon([(x + 6 * s, y - 220 * s), (x + 95 * s, y - 200 * s), (x + 95 * s, y - 70 * s), (x + 6 * s, y - 60 * s)], fill=col)
+def scene_lothal_mound():   # Lothal today: a low mound of brick ruins on flat dry land at dusk, no sea in sight
+    img = sky((196, 120, 64), (110, 54, 26), stars=0); img = add_glow(img, 820, 760, 240, (120, 70, 26)); d = ImageDraw.Draw(img)
+    G = 1120
+    d.rectangle((0, G, W, H), fill=(70, 40, 22))
+    d.polygon([(80, G), (260, G - 120), (820, G - 140), (1000, G)], fill=(96, 56, 30))
+    for x in range(220, 860, 90):
+        h2 = random.randint(30, 80); bricks(d, x, G - 130 - h2, x + 60, G - 120, (120, 66, 34), (80, 44, 24), 20, 10)
+    for x in (120, 960): tree(d, x, G + 4, 260, (30, 16, 8))
+    for x in range(0, W, 7): d.point((x, G), fill=(210, 150, 90))
+    return img
+def scene_dockbasin():   # the brick-lined dock basin seen from above at an angle, water at the bottom, warm light
+    img = sky((214, 150, 84), (150, 90, 44), stars=0); d = ImageDraw.Draw(img)
+    d.rectangle((0, 520, W, H), fill=(120, 76, 40))
+    top, bot = 560, 1260
+    d.polygon([(330, top), (750, top), (1040, bot), (40, bot)], fill=(80, 46, 24))
+    for k in range(18):   # brick courses on the sloping walls
+        yy = top + (bot - top) * k / 18; t = k / 18
+        xl, xr = 330 - 290 * t, 750 + 290 * t
+        d.line((xl, yy, xr, yy), fill=(140, 82, 42), width=3)
+        for xx in range(int(xl), int(xr), 46): d.line((xx + (k % 2) * 23, yy, xx + (k % 2) * 23, yy + 30), fill=(140, 82, 42), width=2)
+    d.polygon([(390, 760), (690, 760), (860, 1200), (220, 1200)], fill=(46, 70, 78))   # water
+    for yy in range(790, 1200, 40): d.line((300, yy, 780, yy), fill=(70, 100, 108), width=2)
+    d.rectangle((520, top - 6, 560, top + 30), fill=(60, 34, 18))   # inlet gap
+    return img
+def scene_riverboats():   # long ago: boats on a wide river coming up to the brick dock of a town, dusk
+    img = sky((200, 110, 60), (90, 44, 24), stars=0); img = add_glow(img, 300, 700, 260, (120, 70, 30)); d = ImageDraw.Draw(img)
+    S = (24, 12, 6); G = 980
+    d.rectangle((0, G, W, H), fill=(70, 70, 76))
+    for yy in range(G + 20, 1300, 30): d.line([(x, yy + 6 * math.sin(x / 60 + yy)) for x in range(0, W + 20, 20)], fill=(96, 92, 96), width=2)
+    bricks(d, 620, G - 120, W, G + 30, (96, 52, 26), (60, 32, 16), 40, 16)   # dock wall and town
+    for x, h2 in ((660, 90), (760, 140), (880, 110), (990, 160)): d.rectangle((x, G - 120 - h2, x + 80, G - 120), fill=S)
+    boat(d, 260, 1140, 1.1, S); boat(d, 520, 1060, 0.7, S); person(d, 250, 1110, 0.45, 1, 0, S)
+    return img
+def scene_beads():   # close-up: carnelian beads on a cloth and a round button seal with a carved motif
+    img = Image.fromarray(np.full((H, W, 3), (60, 34, 20), np.uint8)); img = add_glow(img, 540, 820, 460, (110, 66, 30)); d = ImageDraw.Draw(img)
+    for i in range(26):   # a strand of beads in an arc
+        a = math.pi * (0.1 + 0.8 * i / 25); x, y = 540 + 380 * math.cos(a), 520 + 260 * math.sin(a)
+        d.ellipse((x - 26, y - 18, x + 26, y + 18), fill=(178 + (i % 3) * 14, 70, 30), outline=(90, 30, 12), width=3)
+    d.ellipse((330, 860, 750, 1280), fill=(150, 120, 90), outline=(90, 70, 50), width=10)   # round seal
+    d.ellipse((370, 900, 710, 1240), outline=(110, 86, 62), width=4)
+    for k in range(4): d.arc((430 + k * 20, 960 + k * 20, 650 - k * 20, 1180 - k * 20), 200, 340, fill=(90, 68, 46), width=6)
+    d.line((540, 960, 540, 1180), fill=(90, 68, 46), width=6); d.line((440, 1070, 640, 1070), fill=(90, 68, 46), width=6)
+    return img
+def scene_microfossil():   # the lab: a microscope view of sediment with tiny sea shells and white salt crystals
+    y, x = np.mgrid[0:H, 0:W]; cx, cy = W / 2, 820
+    r = np.sqrt((x - cx) ** 2 + (y - cy) ** 2); base = np.zeros((H, W, 3), np.float32)
+    inside = r < 470
+    base[inside] = (150, 120, 84); base[~inside] = (8, 8, 10)
+    img = Image.fromarray(base.astype(np.uint8)); d = ImageDraw.Draw(img)
+    for _ in range(140):
+        px, py = cx + random.uniform(-440, 440), cy + random.uniform(-440, 440)
+        if (px - cx) ** 2 + (py - cy) ** 2 < 430 ** 2: d.ellipse((px - 6, py - 6, px + 6, py + 6), fill=(120, 94, 64))
+    for k in range(9):   # spiral foraminifera-like shells
+        px, py = cx + random.uniform(-330, 330), cy + random.uniform(-330, 330)
+        for j in range(5): rr = 50 - j * 9; d.ellipse((px - rr, py - rr * 0.8, px + rr, py + rr * 0.8), outline=(235, 220, 190), width=4)
+    for k in range(12):   # salt crystals
+        px, py, s2 = cx + random.uniform(-360, 360), cy + random.uniform(-360, 360), random.randint(14, 30)
+        d.polygon([(px, py - s2), (px + s2, py), (px, py + s2), (px - s2, py)], fill=(245, 245, 240))
+    d.ellipse((cx - 470, cy - 470, cx + 470, cy + 470), outline=(30, 30, 34), width=24)
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1103,7 +1173,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "b": scene_bridge, "d": scene_dhaba, "x": scene_x, "i": scene_tiffin, "p": scene_window, "j": scene_edge, "u": scene_mirror,   # highway lift Part 2
           "y": scene_yagna, "f": scene_halt,   # Astika (Bharat reel 05)
           "v": scene_vav, "o": scene_silt, "z": scene_niche, "q": scene_note,   # Rani ki Vav (Bharat reel 06)
-          "1": scene_ashva, "2": scene_ulupi, "3": scene_duel, "4": scene_mani, "5": scene_vasu}   # Ulupi (Bharat reel 07); letters are all taken, use digits
+          "1": scene_ashva, "2": scene_ulupi, "3": scene_duel, "4": scene_mani, "5": scene_vasu,   # Ulupi (Bharat reel 07); letters are all taken, use digits
+          "6": scene_lothal_mound, "7": scene_dockbasin, "8": scene_riverboats, "9": scene_beads, "0": scene_microfossil}   # Lothal (Bharat reel 08)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
