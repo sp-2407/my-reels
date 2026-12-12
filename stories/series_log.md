@@ -65,8 +65,21 @@ more person (e.g. the dhaba owner), introduced with his relation.
   "i" tiffin, "p" window, "j" bridge edge, "u" mirror. Rendered at speed 1.1 to stay under 60 s.
 - Buffer note: create_post now takes a video asset id. Call upload_asset with the raw GitHub URL first, then attach the id.
 
-## Next run: start Series 4 (stories/part10.json) from the ideas below or a better original idea. The three no-intro
-test reels (07-09) are done; compare them with reels 01-06 in the Monday 14 Dec note.
+## Series 4: पुराना आईना (The Old Mirror) — 3 parts
+Characters: Neha (newly married, Lucknow, main), the kabadiwala who sold the mirror, the woman inside the mirror
+(looks exactly like Neha, old red bindi on her forehead).
+- Part 1 (scheduled 12 Dec 2026, 8:30 PM via Buffer, reels/reel_10.mp4, stories/part10.json; intro back on; 60.0 s,
+  speed 1.1): Neha buys a carved mirror from a Lucknow kabadi bazaar; an old red bindi is stuck on the glass corner.
+  Kabadiwala: never stand before it with the light off. Her reflection combs one second late, and keeps combing after she
+  stops. 2 AM in the dark: inside the mirror the room is lit, but Neha has no reflection. A woman identical to Neha walks
+  in, the bindi now on her forehead, knocks on the glass from inside: "अब बाहर आने की बारी मेरी है।"
+  Planted clues for Parts 2-3: the bindi (whose was it?), the kabadiwala's rule, the crack in the lower-left of the glass.
+- Word note: Shubham did not know "अक्स"; use "परछाईं" (tts "परछाई") for reflection. Avoid Urdu words like this.
+- Toolkit note: mirror scenes use Greek keys "α" kabadi shop, "β" lit mirror room (reflection lags; "freeze": true on a
+  line stops Neha's hand), "γ" dark room with lit mirror, "δ" woman in the glass. Digits 6-9/0 are Bharat reel 08 (Lothal).
+
+## Next run: Series 4 Part 2 (stories/part11.json). Compare the no-intro reels (07-09) with reels 01-06 in the
+Monday 14 Dec note.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 3. ट्रेन की आख़िरी बोगी — the last coach of a night train is always empty; one passenger who boards it never gets off.
@@ -76,4 +89,3 @@ test reels (07-09) are done; compare them with reels 01-06 in the Monday 14 Dec 
 7. श्मशान वाली चाय की दुकान — a tea stall near a cremation ground gets one silent customer every night who pays with old coins.
 8. बारिश वाली रात का कॉल — a call from a number that belonged to a friend who drowned last monsoon.
 9. मंदिर की घंटी — a temple bell rings by itself at midnight in a village with no priest; the reason is a promise from 100 years ago.
-10. पुराना आईना — a mirror bought from a kabadiwala shows the room one second late.
