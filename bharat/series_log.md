@@ -31,6 +31,10 @@ Next reel type: look at the last entry below and pick the other type.
 - Reel 07 — पौराणिक कथा — उलूपी और अर्जुन (Mahabharata, Ashvamedhika Parva, sections 79–81). Status: approved 10 Dec 2026,
   scheduled in Buffer for 10 Dec 2026, 7:00 PM IST. Arjuna scolds his son Babhruvahana for not fighting; Ulupi urges the duel; Arjuna falls to
   his son's arrow and is revived by Ulupi's naga gem; the duel freed him from the Vasus' curse over Bhishma. New scenes 1-5 (digit keys).
+- Reel 08 — इतिहास — लोथल: समुद्र से 30 km दूर बंदरगाह (Ahmedabad district, Gujarat; "mound of the dead"; S. R. Rao/ASI excavations 1955–60;
+  brick basin ~215 m long; dock vs irrigation-tank debate (Leshnik 1968); NIO marine microfossils + salt crystals; IIT Gandhinagar 2024 study on the old
+  Sabarmati course; big flood c. 1900 BCE; ~30 km from the Gulf of Khambhat today). Status: approved 12 Dec 2026, scheduled in Buffer for 12 Dec 2026, 7:00 PM IST.
+  New scenes 6 (mound), 7 (dock basin), 8 (river boats), 9 (beads + seal, unused after the cut), 0 (microfossils).
 
 ## Next mythology part: ~~आस्तीक और सर्प यज्ञ~~ done (reel 05). Next mythology day: pick a new story from the ideas below.
 Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
@@ -56,6 +60,6 @@ Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifi
 5. गोलकोंडा का ध्वनि संकेत — the clap at the Fateh Darwaza heard at Bala Hissar.
 6. नालंदा — the library said to have burned for months.
 7. ललितादित्य मुक्तापीड — the Kashmir emperor few people know.
-8. लोथल का डॉकयार्ड — one of the oldest known docks in the world.
+8. ~~लोथल का डॉकयार्ड~~ — done (reel 08).
 9. ~~कैलाश मंदिर, एलोरा~~ — done (reel 02).
 10. ~~रानी की वाव~~ — done (reel 06).
