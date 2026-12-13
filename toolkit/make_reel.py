@@ -1293,6 +1293,63 @@ def scene_empty_glass():   # the sheet lies on the floor; the glass is empty, co
     woman(d, 420, 1360, 1.3, (1, 1, 2))                                                        # Neha, dark against the empty glass
     return img
 
+# ---------- Nachiketa (Bharat reel 09) ----------
+def animal(d, x, base, s, col, kind="cow", face=1):   # simple side-view silhouette: cow (thin, old), horse or elephant
+    if kind == "elephant":
+        d.ellipse((x - 120 * s, base - 230 * s, x + 120 * s, base - 70 * s), fill=col)
+        for lx in (-90, -40, 40, 90): d.rectangle((x + lx * s - 18 * s, base - 110 * s, x + lx * s + 18 * s, base), fill=col)
+        hx = x + face * 125 * s
+        d.ellipse((hx - 55 * s, base - 250 * s, hx + 55 * s, base - 140 * s), fill=col)
+        d.line((hx + face * 40 * s, base - 170 * s, hx + face * 60 * s, base - 30 * s), fill=col, width=int(26 * s) + 1)
+        return
+    body_h = 70 if kind == "cow" else 80
+    d.ellipse((x - 90 * s, base - 170 * s, x + 90 * s, base - (170 - body_h) * s), fill=col)
+    for lx in (-65, -45, 50, 70): d.line((x + lx * s, base - 120 * s, x + lx * s, base), fill=col, width=int(12 * s) + 1)
+    nx, ny = x + face * 85 * s, base - 150 * s
+    if kind == "horse":
+        d.polygon([(nx - face * 20 * s, ny + 20 * s), (nx + face * 30 * s, ny - 90 * s), (nx + face * 75 * s, ny - 70 * s), (nx + face * 25 * s, ny + 25 * s)], fill=col)
+        d.line((x - face * 90 * s, base - 150 * s, x - face * 120 * s, base - 60 * s), fill=col, width=int(14 * s) + 1)   # tail
+    else:
+        d.polygon([(nx - face * 10 * s, ny), (nx + face * 55 * s, ny + 40 * s), (nx + face * 40 * s, ny + 60 * s), (nx - face * 10 * s, ny + 30 * s)], fill=col)   # lowered head
+        d.line((nx + face * 30 * s, ny + 10 * s, nx + face * 45 * s, ny - 15 * s), fill=col, width=int(6 * s) + 1)   # horn
+        d.line((x - face * 90 * s, base - 150 * s, x - face * 100 * s, base - 70 * s), fill=col, width=int(5 * s) + 1)
+def scene_vaja():   # the sacrifice: rishi at the fire, thin old cows led away, the small boy watching
+    img = sky((120, 52, 24), (24, 10, 8), stars=0)
+    img = add_glow(img, 470, 1150, 240, (130, 60, 15)); d = ImageDraw.Draw(img)
+    G = 1290; S = (8, 4, 3)
+    d.rectangle((0, G, W, H), fill=S)
+    tree(d, 80, G, 820, S); hut(d, 960, G + 10, 220, S)
+    d.polygon([(400, G), (430, G - 45), (510, G - 45), (540, G)], fill=(30, 14, 6))   # havan kund + fire
+    d.polygon([(425, G - 45), (450, G - 125), (470, G - 90), (490, G - 150), (515, G - 45)], fill=(255, 150, 50))
+    d.polygon([(445, G - 45), (468, G - 100), (492, G - 45)], fill=(255, 220, 120))
+    kneeling(d, 640, G, 1.2, S, bow=0.1)                                       # Vajashravas
+    for i, cx in enumerate((790, 930)): animal(d, cx, G, 0.8 - i * 0.08, S, "cow", 1)
+    person(d, 250, G, 0.7, 1, 0, S)                                             # Nachiketa, small
+    return img
+def scene_yamadvar():   # Yama's door: a huge dark gate with red light inside, the boy sitting alone outside under the stars
+    img = sky((14, 8, 18), (3, 2, 4), stars=140)
+    img = add_glow(img, 540, 900, 260, (90, 20, 14)); d = ImageDraw.Draw(img)
+    G = 1320; S = (3, 2, 3)
+    d.rectangle((0, G, W, H), fill=S)
+    d.rectangle((250, 520, 830, G), fill=(16, 8, 10))                           # gate wall
+    d.polygon([(220, 520), (540, 330), (860, 520)], fill=(16, 8, 10))
+    d.rounded_rectangle((400, 760, 680, G), radius=140, fill=(70, 14, 10))       # closed red doorway
+    d.line((540, 790, 540, G), fill=(30, 6, 6), width=8)
+    for k in range(3): d.ellipse((150 + k * 70, 300, 186 + k * 70, 336), fill=(200, 190, 170) if k == 2 else (60, 56, 60))   # three nights
+    kneeling(d, 540, G + 30, 0.75, S, bow=0.0)
+    return img
+def scene_yamaoffer():   # Yama as a tall dark radiance; offered riches around - horses, an elephant, gold - and the boy standing firm
+    img = sky((22, 10, 20), (5, 3, 5), stars=60)
+    img = add_glow(img, 720, 900, 300, (110, 40, 22)); d = ImageDraw.Draw(img)
+    G = 1300; S = (5, 3, 4)
+    d.rectangle((0, G, W, H), fill=S)
+    d.ellipse((560, 520, 880, 1300), fill=(40, 12, 12))                          # Yama: a dark figure of light, no face
+    d.ellipse((660, 430, 780, 550), fill=(40, 12, 12))
+    for gx in (520, 600, 880): d.polygon([(gx - 40, G), (gx, G - 50), (gx + 40, G)], fill=(200, 150, 40))   # heaps of gold
+    animal(d, 220, G - 330, 0.55, (30, 14, 14), "elephant", 1)
+    animal(d, 960, G - 300, 0.55, (30, 14, 14), "horse", -1)
+    person(d, 300, G, 0.75, 1, 0, S)                                              # Nachiketa
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1309,7 +1366,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "1": scene_ashva, "2": scene_ulupi, "3": scene_duel, "4": scene_mani, "5": scene_vasu,   # Ulupi (Bharat reel 07); letters are all taken, use digits
           "6": scene_lothal_mound, "7": scene_dockbasin, "8": scene_riverboats, "9": scene_beads, "0": scene_microfossil,   # Lothal (Bharat reel 08)
           "α": scene_kabadi, "β": scene_mirror_room, "γ": scene_dark_mirror, "δ": scene_glass_woman,   # old mirror (Dastak Series 4); digits taken, use Greek letters
-          "ε": scene_bindi_morning, "ι": lambda: scene_kabadi(False), "ζ": scene_haveli, "η": scene_covered, "θ": scene_empty_glass}   # old mirror Part 2
+          "ε": scene_bindi_morning, "ι": lambda: scene_kabadi(False), "ζ": scene_haveli, "η": scene_covered, "θ": scene_empty_glass,   # old mirror Part 2
+          "κ": scene_vaja, "λ": scene_yamadvar, "μ": scene_yamaoffer}   # Nachiketa (Bharat reel 09)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
