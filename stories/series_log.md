@@ -78,8 +78,17 @@ Characters: Neha (newly married, Lucknow, main), the kabadiwala who sold the mir
 - Toolkit note: mirror scenes use Greek keys "α" kabadi shop, "β" lit mirror room (reflection lags; "freeze": true on a
   line stops Neha's hand), "γ" dark room with lit mirror, "δ" woman in the glass. Digits 6-9/0 are Bharat reel 08 (Lothal).
 
-## Next run: Series 4 Part 2 (stories/part11.json). Compare the no-intro reels (07-09) with reels 01-06 in the
-Monday 14 Dec note.
+- Part 2 (scheduled 13 Dec 2026, 8:30 PM via Buffer, reels/reel_11.mp4, stories/part11.json; 59.7 s, speed 1.1):
+  Morning: the old bindi is on Neha's own forehead and won't rub off; the crack in the glass has grown. The kabadiwala
+  says 40 years ago the mirror belonged to a bride, Sarla, who looked into it in the dark and never blinked again after;
+  whoever gets the bindi is inside the mirror at 2 AM next night. Neha covers it with a sheet; at 2 AM a knock from under
+  it, the sheet falls, the glass is empty, a cold hand on her shoulder, her own voice: "मैं बाहर आ गई।"
+  Open threads for Part 3: Sarla who never blinks, the growing crack, the double who sounds like Neha; twist + ending.
+- Toolkit note: Part 2 scenes "ε" bindi morning, "ζ" Sarla's haveli, "η" covered mirror + 1:59 clock, "θ" empty glass
+  ("hand": true on a line shows the pale hand), "ι" kabadi shop without the mirror.
+
+## Next run: Series 4 Part 3 (stories/part12.json), series finale. Compare the no-intro reels (07-09) with reels 01-06
+in the Monday 14 Dec note.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 3. ट्रेन की आख़िरी बोगी — the last coach of a night train is always empty; one passenger who boards it never gets off.
