@@ -35,15 +35,19 @@ Next reel type: look at the last entry below and pick the other type.
   brick basin ~215 m long; dock vs irrigation-tank debate (Leshnik 1968); NIO marine microfossils + salt crystals; IIT Gandhinagar 2024 study on the old
   Sabarmati course; big flood c. 1900 BCE; ~30 km from the Gulf of Khambhat today). Status: approved 12 Dec 2026, scheduled in Buffer for 12 Dec 2026, 7:00 PM IST.
   New scenes 6 (mound), 7 (dock basin), 8 (river boats), 9 (beads + seal, unused after the cut), 0 (microfossils).
+- Reel 09 — पौराणिक कथा — नचिकेता और यमराज, भाग 1 (Katha Upanishad 1.1.1–29; checked against Max Müller, SBE vol. 15). Status: approved 13 Dec 2026,
+  scheduled in Buffer for 13 Dec 2026, 8:00 PM IST (7 PM slot had passed at approval). Vajashravas gives away old cows; Nachiketa asks "to whom will you give me?",
+  father says "to Death"; three nights at Yama's door; boons: father's anger calmed, the heaven-fire knowledge, and what happens after death; he refuses
+  sons, elephants, horses, gold and kingship. Ends on: what did Yama teach him? New scenes κ (sacrifice), λ (Yama's door), μ (Yama's offer).
 
-## Next mythology part: ~~आस्तीक और सर्प यज्ञ~~ done (reel 05). Next mythology day: pick a new story from the ideas below.
+## Next mythology part: नचिकेता, भाग 2 — Yama's teaching (Katha Upanishad 1.2–1.3: shreya vs preya, the chariot image, "उत्तिष्ठत जाग्रत" 1.3.14). Check the source first.
 Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
 Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifice (Adi Parva, Astika sub-parva). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
 2. अष्टावक्र — the boy who corrected his father while still in the womb, and his debate in King Janaka's court.
-3. नचिकेता और यमराज — the boy who waited three days at Yama's door (Katha Upanishad).
+3. ~~नचिकेता और यमराज~~ — part 1 done (reel 09), part 2 next.
 4. सावित्री का चौथा वरदान — how Savitri won Satyavan back with a clever boon (Mahabharata, Vana Parva).
 5. रावण का शिव तांडव स्तोत्र — why Ravana lifted Kailash and what happened next (Uttara Kanda tradition).
 6. जरासंध के दो टुकड़े — born in two halves, joined by the rakshasi Jara.
