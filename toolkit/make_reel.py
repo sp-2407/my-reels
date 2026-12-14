@@ -1395,6 +1395,61 @@ def scene_yamaoffer():   # Yama as a tall dark radiance; offered riches around -
     animal(d, 960, G - 300, 0.55, (30, 14, 14), "horse", -1)
     person(d, 300, G, 0.75, 1, 0, S)                                              # Nachiketa
     return img
+def golconda_hill(d, S, G, peak=520):   # granite hill with stepped walls climbing to a pavilion on top
+    d.polygon([(-40, G), (120, G - 260), (300, G - 420), (460, peak + 120), (560, peak), (660, peak + 110), (820, G - 380), (1000, G - 220), (W + 40, G)], fill=S)
+    for k, (x0, x1, y) in enumerate(((60, 1020, G - 150), (200, 900, G - 330), (360, 760, peak + 230))):   # three rings of walls
+        d.rectangle((x0, y - 30, x1, y), fill=S)
+        for xx in range(x0, x1, 34): d.rectangle((xx, y - 48, xx + 18, y - 30), fill=S)   # battlements
+    d.rectangle((500, peak - 110, 620, peak), fill=S)   # Bala Hissar pavilion on the summit
+    d.polygon([(486, peak - 110), (560, peak - 170), (634, peak - 110)], fill=S)
+    for xx in (518, 560, 602): d.rounded_rectangle((xx - 12, peak - 90, xx + 12, peak - 20), radius=12, fill=(150, 80, 30))   # lit arches
+def scene_golconda():   # Golconda fort on its granite hill at dusk
+    img = sky((190, 104, 52), (60, 26, 14), stars=0); img = add_glow(img, 820, 640, 260, (140, 80, 30)); d = ImageDraw.Draw(img)
+    S = (20, 10, 6); G = 1330
+    golconda_hill(d, S, G); d.rectangle((0, G, W, H), fill=S)
+    for x in (70, 1010): tree(d, x, G + 4, 300, S)
+    return img
+def gate_arch(d, S, light):   # Fateh Darwaza: a tall gateway with a domed portico, iron spikes on the doors
+    d.rectangle((180, 430, 900, 1330), fill=S)
+    for xx in range(180, 900, 48): d.rectangle((xx, 400, xx + 26, 430), fill=S)
+    d.pieslice((330, 520, 750, 900), 180, 360, fill=(40, 22, 12))   # dome seen from below the portico
+    for k in range(1, 5): d.arc((330 + k * 40, 520 + k * 40, 750 - k * 40, 900 - k * 40), 180, 360, fill=(70, 40, 20), width=4)
+    d.rounded_rectangle((350, 760, 730, 1330), radius=190, fill=light)   # open archway with light beyond
+    for xx in range(395, 700, 60):
+        for yy in (900, 1020, 1140): d.polygon([(xx, yy), (xx + 14, yy - 30), (xx + 28, yy)], fill=S)   # door spikes
+def scene_fatehgate():   # under the Fateh Darwaza: the domed portico, a visitor clapping (rings drawn per frame)
+    img = sky((150, 80, 40), (40, 18, 10), stars=0); d = ImageDraw.Draw(img)
+    S = (18, 9, 5); G = 1330
+    gate_arch(d, S, (180, 110, 54)); d.rectangle((0, G, W, H), fill=S)
+    person(d, 540, G, 0.95, 1, 0, S, arm_up=True)
+    return img
+def scene_balahissar():   # the summit pavilion at Bala Hissar, a guard listening, the fort far below
+    img = sky((70, 40, 60), (20, 10, 14), stars=60); img = add_glow(img, 820, 380, 160, (90, 60, 40)); d = ImageDraw.Draw(img)
+    S = (10, 6, 6); G = 1200
+    d.polygon([(0, G), (0, 1050), (300, 1000), (W, 1080), (W, G)], fill=S)   # summit rock
+    d.rectangle((0, G, W, H), fill=S)
+    d.rectangle((180, 620, 900, 1010), fill=S); d.polygon([(150, 620), (540, 470), (930, 620)], fill=S)
+    for xx in (300, 540, 780): d.rounded_rectangle((xx - 70, 700, xx + 70, 1010), radius=70, fill=(120, 64, 30))
+    person(d, 540, 1010, 0.75, -1, 0, S, arm_up=True)   # guard with a hand at his ear
+    return img
+def scene_diamonds():   # close-up: rough and cut diamonds on dark cloth, a lamp glow
+    img = Image.fromarray(np.full((H, W, 3), (20, 14, 24), np.uint8)); img = add_glow(img, 540, 820, 480, (70, 50, 80)); d = ImageDraw.Draw(img)
+    for i in range(7):
+        x, y, s = 200 + (i % 4) * 230 + (i // 4) * 110, 640 + (i // 4) * 300, random.randint(60, 100)
+        pts = [(x, y - s), (x + s * 0.8, y - s * 0.35), (x + s * 0.55, y + s * 0.7), (x - s * 0.55, y + s * 0.7), (x - s * 0.8, y - s * 0.35)]
+        d.polygon(pts, fill=(205, 215, 235), outline=(255, 255, 255))
+        for p in pts: d.line((x, y, p[0], p[1]), fill=(150, 165, 200), width=3)
+        d.polygon([(x - s * 0.25, y - s * 0.55), (x + s * 0.2, y - s * 0.6), (x, y - s * 0.2)], fill=(255, 255, 255))
+    return img
+def scene_siege():   # night: Mughal tents and torches around the dark fort, a gate faintly open
+    img = sky((16, 14, 30), (4, 3, 8), stars=150); img = moon(img, 860, 300, 60); d = ImageDraw.Draw(img)
+    S = (4, 3, 5); G = 1330
+    golconda_hill(d, S, G - 100, peak=640); d.rectangle((0, G - 100, W, H), fill=S)
+    d.rounded_rectangle((500, G - 250, 580, G - 130), radius=40, fill=(150, 90, 40))   # one gate glowing, open
+    for x in range(40, W, 150):   # tents with torches along the bottom
+        d.polygon([(x, G + 60), (x + 60, G - 30), (x + 120, G + 60)], fill=(12, 8, 8))
+        d.ellipse((x + 52, G - 70, x + 68, G - 50), fill=(255, 150, 50))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1413,7 +1468,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "α": scene_kabadi, "β": scene_mirror_room, "γ": scene_dark_mirror, "δ": scene_glass_woman,   # old mirror (Dastak Series 4); digits taken, use Greek letters
           "ε": scene_bindi_morning, "ι": lambda: scene_kabadi(False), "ζ": scene_haveli, "η": scene_covered, "θ": scene_empty_glass,   # old mirror Part 2
           "ν": scene_shatter, "ξ": scene_amit_morning, "π": scene_shard,   # old mirror Part 3
-          "κ": scene_vaja, "λ": scene_yamadvar, "μ": scene_yamaoffer}   # Nachiketa (Bharat reel 09)
+          "κ": scene_vaja, "λ": scene_yamadvar, "μ": scene_yamaoffer,   # Nachiketa (Bharat reel 09)
+          "τ": scene_golconda, "υ": scene_fatehgate, "φ": scene_balahissar, "ρ": scene_diamonds, "σ": scene_siege}   # Golconda (Bharat reel 10)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
@@ -1482,6 +1538,11 @@ def draw_frame(tm, f):
     if key == "L": lamp = (540, 1300, 200 + 500 * prog, False)
     if key == "X":   # the dundubha lies stretched on the path, lifting its head as Ruru stands over it
         snake(ImageDraw.Draw(img := img.copy()), 470, 1268, 380, (8, 4, 3), tm, min(1, prog * 2), w=20)
+    if key in ("υ", "φ"):   # sound rings: spreading out from the clap at the gate, arriving at the summit
+        d = ImageDraw.Draw(img := img.copy()); cx, cy = (540, 700) if key == "υ" else (540, 560)
+        for k in range(3):
+            r = ((local * 260 + k * 160) % 480) + 40; c = int(200 * (1 - r / 520))
+            d.ellipse((cx - r, cy - r * 0.6, cx + r, cy + r * 0.6), outline=(c, int(c * 0.75), int(c * 0.4)), width=6)
     if key == "4" and tm >= MANI_T: lamp = (510, 1185, 60 + 240 * min(1, (tm - MANI_T) / 4))   # the naga gem
     if key == "S": lamp = (460, 1190, 260)
     if key == "I":   # snake form fades on the ground, a rishi of light rises
