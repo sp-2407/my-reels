@@ -39,6 +39,11 @@ Next reel type: look at the last entry below and pick the other type.
   scheduled in Buffer for 13 Dec 2026, 8:00 PM IST (7 PM slot had passed at approval). Vajashravas gives away old cows; Nachiketa asks "to whom will you give me?",
   father says "to Death"; three nights at Yama's door; boons: father's anger calmed, the heaven-fire knowledge, and what happens after death; he refuses
   sons, elephants, horses, gold and kingship. Ends on: what did Yama teach him? New scenes κ (sacrifice), λ (Yama's door), μ (Yama's offer).
+- Reel 10 — इतिहास — गोलकोंडा: एक ताली, एक किलोमीटर दूर (Hyderabad; granite hill ~120 m, 8 gates; clap under the Fateh Darwaza dome heard ~1 km away
+  at Bala Hissar, warning-system use told as "कहा जाता है"; Kohinoor from the region's mines told as "माना जाता है"; Aurangzeb's siege 28 Jan–Sept 1687, ~8 months,
+  ended by a noble's betrayal (not named, sources differ); the gate the Mughals entered was named Fateh Darwaza). Sources: Wikipedia "Siege of Golconda",
+  Outlook Traveller, The Better India. Status: approved 14 Dec 2026, scheduled in Buffer for 14 Dec 2026, 8:00 PM IST (7 PM slot had passed at approval).
+  New scenes τ (fort on hill), υ (Fateh Darwaza + sound rings), φ (Bala Hissar + rings), ρ (diamonds), σ (siege at night).
 
 ## Next mythology part: नचिकेता, भाग 2 — Yama's teaching (Katha Upanishad 1.2–1.3: shreya vs preya, the chariot image, "उत्तिष्ठत जाग्रत" 1.3.14). Check the source first.
 Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
@@ -61,7 +66,7 @@ Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifi
 2. पद्मनाभस्वामी मंदिर का वॉल्ट B — the unopened vault and the 2011 survey.
 3. कोहिनूर का सफ़र — from the Kakatiya mines to the Tower of London.
 4. ~~रूपकुंड झील के कंकाल~~ — done (reel 04).
-5. गोलकोंडा का ध्वनि संकेत — the clap at the Fateh Darwaza heard at Bala Hissar.
+5. ~~गोलकोंडा का ध्वनि संकेत~~ — done (reel 10).
 6. नालंदा — the library said to have burned for months.
 7. ललितादित्य मुक्तापीड — the Kashmir emperor few people know.
 8. ~~लोथल का डॉकयार्ड~~ — done (reel 08).
