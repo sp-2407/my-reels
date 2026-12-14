@@ -1292,6 +1292,51 @@ def scene_empty_glass():   # the sheet lies on the floor; the glass is empty, co
     d.rectangle((560, 1150, 640, 1215), fill=(2, 2, 2))
     woman(d, 420, 1360, 1.3, (1, 1, 2))                                                        # Neha, dark against the empty glass
     return img
+# ---- Series 4 Part 3 ----
+def scene_shatter():   # 2 AM: the mirror bursts outward from the old crack, shards flying, a cold flash; the double stands dark in front
+    img, d = bedroom_bg(False)
+    cx, cy, rx, ry = 600, 760, 250, 400
+    mirror_frame(d, cx, cy, rx, ry, (30, 34, 46), col=(40, 30, 18), bindi=False, crack=False)
+    ox, oy = cx - rx * 0.62 + 40, cy + ry * 0.62 - 30                                         # break point = the old crack, lower left
+    rng = random.Random(7)
+    for k2 in range(22):                                                                       # crack lines spreading over the glass
+        a = rng.uniform(0, 2 * math.pi); L = rng.uniform(150, 520)
+        d.line((ox, oy, ox + L * math.cos(a) * 0.8, oy + L * math.sin(a)), fill=(170, 180, 200), width=rng.choice((2, 3, 4)))
+    for k2 in range(30):                                                                       # shards flying out of the frame
+        sx, sy = rng.uniform(150, 1000), rng.uniform(300, 1250); s = rng.uniform(14, 46); a = rng.uniform(0, 6.3)
+        d.polygon([(sx, sy), (sx + s * math.cos(a), sy + s * math.sin(a)), (sx + s * 0.6 * math.cos(a + 2), sy + s * 0.9 * math.sin(a + 2))], fill=(150, 165, 190))
+    d.rectangle((560, 1210, 640, 1300), fill=(2, 2, 2))
+    woman(d, 300, 1380, 1.2, (1, 1, 2))                                                        # the double, standing outside
+    return img
+def scene_amit_morning():   # pale morning: the empty broken frame on the wall, husband Amit hugging Neha, shards on the floor
+    y = np.linspace(0, 1, H)[:, None]
+    g = (np.array((108, 112, 122)) * (1 - y)[..., None] + np.array((30, 30, 34)) * y[..., None]).repeat(W, 1)
+    img = Image.fromarray(g.astype(np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((760, 220, 1000, 620), fill=(170, 176, 160))                                   # window with morning light
+    d.line((880, 220, 880, 620), fill=(60, 56, 50), width=8); d.line((760, 420, 1000, 420), fill=(60, 56, 50), width=8)
+    mirror_frame(d, 330, 700, 170, 270, (22, 20, 22), col=(70, 54, 36), bindi=False, crack=False)   # the frame, glass gone
+    d.rectangle((0, 1290, W, H), fill=(26, 24, 26))
+    rng = random.Random(3)
+    for k2 in range(24):
+        sx, sy = rng.uniform(120, 560), rng.uniform(1520, 1640); s = rng.uniform(10, 30)
+        d.polygon([(sx, sy), (sx + s, sy + 4), (sx + s * 0.4, sy - s * 0.5)], fill=(175, 182, 196))
+    person(d, 640, 1330, 1.0, -1, 0, (12, 10, 10))                                             # Amit
+    woman(d, 760, 1330, 0.95, (18, 12, 12))                                                    # Neha, standing close to him
+    return img
+def scene_shard():   # close-up: one big shard on the floor; tiny Neha inside it with her palm on the glass
+    img = Image.fromarray(np.full((H, W, 3), (8, 8, 10), np.uint8)); d = ImageDraw.Draw(img)
+    pts = [(240, 560), (860, 470), (930, 1240), (180, 1340)]
+    d.polygon(pts, fill=(52, 58, 72)); d.line(pts + [pts[0]], fill=(150, 160, 180), width=5)
+    cx, cy = 560, 880
+    d.ellipse((cx - 110, cy - 230, cx + 110, cy + 10), fill=(20, 16, 18))                      # hair
+    d.polygon([(cx - 110, cy - 30), (cx + 110, cy - 30), (cx + 220, cy + 330), (cx - 220, cy + 330)], fill=(20, 16, 18))
+    d.ellipse((cx - 70, cy - 190, cx + 70, cy - 10), fill=(176, 134, 108))                     # the real Neha's face
+    for ex in (-30, 30): d.ellipse((cx + ex - 16, cy - 125, cx + ex + 16, cy - 103), fill=(235, 232, 225)); d.ellipse((cx + ex - 7, cy - 121, cx + ex + 7, cy - 107), fill=(20, 14, 12))
+    d.ellipse((cx - 16, cy - 62, cx + 16, cy - 40), fill=(80, 40, 40))                         # mouth open, calling out
+    hx, hy = cx + 170, cy + 40                                                                 # her palm against the shard
+    d.rounded_rectangle((hx - 45, hy - 30, hx + 45, hy + 60), radius=16, fill=(176, 134, 108))
+    for k2, ln in enumerate((75, 95, 100, 85)): d.rounded_rectangle((hx - 42 + k2 * 23, hy - 30 - ln, hx - 24 + k2 * 23, hy - 14), radius=8, fill=(176, 134, 108))
+    return img
 
 # ---------- Nachiketa (Bharat reel 09) ----------
 def animal(d, x, base, s, col, kind="cow", face=1):   # simple side-view silhouette: cow (thin, old), horse or elephant
@@ -1367,6 +1412,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "6": scene_lothal_mound, "7": scene_dockbasin, "8": scene_riverboats, "9": scene_beads, "0": scene_microfossil,   # Lothal (Bharat reel 08)
           "α": scene_kabadi, "β": scene_mirror_room, "γ": scene_dark_mirror, "δ": scene_glass_woman,   # old mirror (Dastak Series 4); digits taken, use Greek letters
           "ε": scene_bindi_morning, "ι": lambda: scene_kabadi(False), "ζ": scene_haveli, "η": scene_covered, "θ": scene_empty_glass,   # old mirror Part 2
+          "ν": scene_shatter, "ξ": scene_amit_morning, "π": scene_shard,   # old mirror Part 3
           "κ": scene_vaja, "λ": scene_yamadvar, "μ": scene_yamaoffer}   # Nachiketa (Bharat reel 09)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -1483,7 +1529,8 @@ def draw_frame(tm, f):
         d.rounded_rectangle((hx - 40, hy - 10, hx + 40, hy + 40), radius=16, fill=c)
         for k2 in range(4): d.rounded_rectangle((hx - 40 + k2 * 21, hy + 20, hx - 24 + k2 * 21, hy + 70 + (k2 % 3) * 8), radius=8, fill=c)
     if key == "ζ": lamp = (660, 720, 160, False)
-    if key == "δ" or key == "η":
+    if key == "π": lamp = (560, 860, 260, False)
+    if key in ("δ", "η", "ν", "π"):
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key in "QZcexp":
