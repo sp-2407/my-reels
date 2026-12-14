@@ -87,8 +87,18 @@ Characters: Neha (newly married, Lucknow, main), the kabadiwala who sold the mir
 - Toolkit note: Part 2 scenes "ε" bindi morning, "ζ" Sarla's haveli, "η" covered mirror + 1:59 clock, "θ" empty glass
   ("hand": true on a line shows the pale hand), "ι" kabadi shop without the mirror.
 
-## Next run: Series 4 Part 3 (stories/part12.json), series finale. Compare the no-intro reels (07-09) with reels 01-06
-in the Monday 14 Dec note.
+- Part 3 (scheduled 14 Dec 2026, 8:30 PM via Buffer, reels/reel_12.mp4, stories/part12.json; 55 s, speed 1.1)
+  — SERIES COMPLETE. At 2 AM Neha's double, who never blinks (just like Sarla after that night 40 years ago), speaks in
+  Neha's voice: "अब तुम अंदर जाओ।" The mirror pulls Neha in; from inside she punches the old crack and the mirror shatters.
+  Morning: husband Amit hugs "Neha", who never blinks. Twist: the mirror woman now lives as Neha; the real Neha knocks
+  from inside one shard on the floor. New scenes: "ν" shatter, "ξ" Amit morning, "π" shard.
+- Voice note (Shubham, 14 Dec): put a clear pause between "कहानी ख़त्म" and the follow call. Split two ideas into two
+  separate lines with a gap (~0.9 s); a "।" inside one line does not pause long enough.
+
+## Monday 14 Dec note: no-intro reels 07-09 averaged 7.9 s watch time vs 6.9 s for 01-06; reels 10-11 (intro back)
+fell to ~3 s. Recommended keeping the intro off (waiting for Shubham's decision). Part 1s get ~1.5x the views of Parts 2-3.
+
+## Next run: start Series 5 (pick from the ideas below; consider a one-part standalone story).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 3. ट्रेन की आख़िरी बोगी — the last coach of a night train is always empty; one passenger who boards it never gets off.
