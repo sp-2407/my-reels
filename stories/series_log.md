@@ -98,10 +98,22 @@ Characters: Neha (newly married, Lucknow, main), the kabadiwala who sold the mir
 ## Monday 14 Dec note: no-intro reels 07-09 averaged 7.9 s watch time vs 6.9 s for 01-06; reels 10-11 (intro back)
 fell to ~3 s. Recommended keeping the intro off (waiting for Shubham's decision). Part 1s get ~1.5x the views of Parts 2-3.
 
-## Next run: start Series 5 (pick from the ideas below; consider a one-part standalone story).
+## Series 5: आख़िरी डिब्बा (The Last Coach) — 3 parts
+Characters: Vinod (railway TT in a black coat, main), the old woman (अम्मा) in a white shawl in coach S-13. Part 2 may add one
+more person (e.g. the train's guard), introduced with his relation.
+- Part 1 (scheduled 15 Dec 2026, 8:30 PM via Buffer, reels/reel_13.mp4, stories/part13.json; intro on; 59.1 s, speed 1.1):
+  A 12-coach night train; at 1 AM Vinod finds a 13th old brown coach "S-13" behind the last one, and a knock from inside.
+  Yellow lights, every berth empty, train noise gone. An old woman in a white shawl gives him a yellowed cardboard ticket
+  dated today, 15 Dec, but 1978. She calls him by name: "your black coat is just like my son's". The door back to coach 12
+  is gone; his own pocket holds the same ticket: "VINOD, SEAT 13". Planted clues for Parts 2-3: 15 Dec 1978, her son in a
+  black coat (also a TT?), seat 13, the vanished door. Idea for the twist: what happened to S-13 on that night in 1978.
+- Toolkit note: train scenes use uppercase Greek keys "Γ" train outside, "Δ" aisle to the S-13 door (Vinod), "Θ" empty
+  lit coach, "Λ" Amma at the window seat, "Ξ" her 1978 ticket, "Π" door gone, "Σ" Vinod's ticket. New sfx "train"
+  (synth rumble + wheel clacks) on a line; leave it off inside S-13 so the silence is felt.
+
+## Next run: Series 5 Part 2 (आख़िरी डिब्बा). Shubham has still not decided on the intro (no-intro recommended Monday).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
-3. ट्रेन की आख़िरी बोगी — the last coach of a night train is always empty; one passenger who boards it never gets off.
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
 5. नानी की संदूक — a grandchild opens grandmother's locked trunk; an old photo has one extra person who is in every family photo since.
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
