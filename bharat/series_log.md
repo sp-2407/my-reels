@@ -44,15 +44,18 @@ Next reel type: look at the last entry below and pick the other type.
   ended by a noble's betrayal (not named, sources differ); the gate the Mughals entered was named Fateh Darwaza). Sources: Wikipedia "Siege of Golconda",
   Outlook Traveller, The Better India. Status: approved 14 Dec 2026, scheduled in Buffer for 14 Dec 2026, 8:00 PM IST (7 PM slot had passed at approval).
   New scenes τ (fort on hill), υ (Fateh Darwaza + sound rings), φ (Bala Hissar + rings), ρ (diamonds), σ (siege at night).
+- Reel 11 — पौराणिक कथा — नचिकेता और यमराज, भाग 2 (Katha Upanishad 1.2–1.3; checked against Max Müller, SBE vol. 15). Status: approved 15 Dec 2026,
+  scheduled in Buffer for 15 Dec 2026, 9:15 PM IST (7 PM slot had passed at approval). Yama's teaching: shreya vs preya, the self is never born and never dies
+  (1.2.18), the chariot image (1.3.3–9), "उत्तिष्ठत जाग्रत" and the razor's edge (1.3.14). Closes the Nachiketa series. New scenes ψ (two paths), χ (chariot), ω (razor ridge).
 
-## Next mythology part: नचिकेता, भाग 2 — Yama's teaching (Katha Upanishad 1.2–1.3: shreya vs preya, the chariot image, "उत्तिष्ठत जाग्रत" 1.3.14). Check the source first.
+## Next mythology part: none open (Nachiketa finished in reel 11). Pick a new story from the mythology ideas below. Check the source first.
 Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
 Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifice (Adi Parva, Astika sub-parva). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
 2. अष्टावक्र — the boy who corrected his father while still in the womb, and his debate in King Janaka's court.
-3. ~~नचिकेता और यमराज~~ — part 1 done (reel 09), part 2 next.
+3. ~~नचिकेता और यमराज~~ — done (reels 09, 11).
 4. सावित्री का चौथा वरदान — how Savitri won Satyavan back with a clever boon (Mahabharata, Vana Parva).
 5. रावण का शिव तांडव स्तोत्र — why Ravana lifted Kailash and what happened next (Uttara Kanda tradition).
 6. जरासंध के दो टुकड़े — born in two halves, joined by the rakshasi Jara.
