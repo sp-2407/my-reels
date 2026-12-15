@@ -1547,6 +1547,44 @@ def scene_vinod_ticket():   # the same kind of ticket from Vinod's pocket, with 
 def scene_no_door():   # Vinod turns back: where the door to coach 12 was, there is only a blank wall
     img = aisle((200, 160, 85), door=False, label=False); d = ImageDraw.Draw(img)
     person(d, 540, 1360, 1.0, -1, 0, (2, 2, 3), arm_up=True); return img
+def scene_twopaths():   # shreya vs preya: a wide golden road to glittering riches, a narrow lit path climbing a hill; the boy at the fork
+    img = sky((40, 22, 40), (110, 60, 40), stars=30)
+    img = add_glow(img, 300, 700, 200, (120, 90, 30)); img = add_glow(img, 820, 520, 180, (90, 90, 110)); d = ImageDraw.Draw(img)
+    G = 1320; S = (8, 5, 6)
+    d.rectangle((0, G, W, H), fill=S)
+    d.polygon([(560, G), (360, G - 200), (40, G - 330), (40, G - 240), (300, G - 150), (500, G)], fill=(150, 105, 35))   # wide easy road to the left
+    for gx in (110, 200, 290): d.polygon([(gx - 40, G - 280), (gx, G - 340), (gx + 40, G - 270)], fill=(220, 170, 50))   # glitter at its end
+    d.polygon([(-40, G - 200), (300, G - 520), (600, G - 260)], fill=(20, 12, 14))
+    d.polygon([(520, G), (1180, G), (1180, 480), (900, 470)], fill=S)                    # the hill
+    d.line([(560, G), (700, G - 260), (790, G - 520), (880, G - 760), (900, 480)], fill=(200, 200, 215), width=10)   # narrow path up
+    person(d, 540, G, 0.75, 1, 0, S)                                                      # Nachiketa at the fork
+    return img
+def scene_chariot():   # Katha Upanishad 1.3.3-4: five horses, the charioteer with the reins, the master seated behind
+    img = sky((60, 30, 30), (16, 8, 8), stars=40)
+    img = add_glow(img, 540, 760, 320, (120, 60, 20)); d = ImageDraw.Draw(img)
+    G = 1310; S = (6, 3, 3)
+    d.rectangle((0, G, W, H), fill=S)
+    for i, (hx, sc) in enumerate(((640, 1.0), (700, 0.96), (760, 0.92), (820, 0.88), (880, 0.84))):   # five horses
+        animal(d, hx, G - i * 14, sc, S if i % 2 == 0 else (24, 10, 8), "horse", 1)
+    d.rounded_rectangle((150, 980, 520, 1180), radius=20, fill=S)                         # chariot body
+    d.ellipse((190, 1080, 430, 1320), outline=S, width=26)                                 # wheel
+    for a in range(0, 360, 45): d.line((310, 1200, 310 + 110 * math.cos(math.radians(a)), 1200 + 110 * math.sin(math.radians(a))), fill=S, width=10)
+    d.line((500, 1150, 760, 1180), fill=S, width=18)                                       # pole
+    person(d, 440, 990, 0.62, 1, 0, S)                                                     # charioteer
+    for hy in (1060, 1075, 1090, 1105, 1120): d.line((470, 860, 880, hy), fill=(200, 140, 60), width=3)   # reins
+    kneeling(d, 260, 1000, 0.75, S, bow=0.0)                                               # the master, seated
+    d.polygon([(200, 720), (210, 560), (300, 600)], fill=(150, 60, 20))                    # banner
+    d.line((205, 980, 205, 560), fill=S, width=8)
+    return img
+def scene_razor():   # dawn: a thin knife-edge ridge climbing to the rising sun, the boy walking up it
+    img = sky((60, 50, 90), (230, 140, 70), stars=0)
+    img = add_glow(img, 820, 640, 260, (150, 100, 40)); d = ImageDraw.Draw(img)
+    d.ellipse((740, 560, 900, 720), fill=(255, 225, 160))
+    G = 1340; S = (10, 6, 8)
+    d.polygon([(-40, H), (-40, G), (250, G - 120), (620, G - 420), (840, 760), (900, 760), (W + 40, G - 300), (W + 40, H)], fill=S)
+    d.line([(250, G - 120), (620, G - 420), (840, 760)], fill=(250, 200, 140), width=4)   # the sharp edge catching light
+    person(d, 470, G - 278, 0.55, 1, 0.5, S)
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1568,7 +1606,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "κ": scene_vaja, "λ": scene_yamadvar, "μ": scene_yamaoffer,   # Nachiketa (Bharat reel 09)
           "Γ": scene_train, "Δ": scene_coach_end, "Θ": scene_empty_coach, "Λ": scene_amma, "Ξ": scene_old_ticket,
           "Σ": scene_vinod_ticket, "Π": scene_no_door,   # last coach of the night train (Dastak Series 5)
-          "τ": scene_golconda, "υ": scene_fatehgate, "φ": scene_balahissar, "ρ": scene_diamonds, "σ": scene_siege}   # Golconda (Bharat reel 10)
+          "τ": scene_golconda, "υ": scene_fatehgate, "φ": scene_balahissar, "ρ": scene_diamonds, "σ": scene_siege,   # Golconda (Bharat reel 10)
+          "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor}   # Nachiketa part 2 (Bharat reel 11)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
