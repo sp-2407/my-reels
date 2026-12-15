@@ -165,6 +165,17 @@ def fire_snd(sec, level=0.18):   # yagna fire: low roar plus random crackles
 def whoosh_snd():
     L = at(0.9); env = np.sin(np.linspace(0, np.pi, L)) ** 2
     return np.convolve(np.random.randn(L), np.ones(60) / 60, "same") * 4 * env * 0.45
+def train_snd(sec, level=0.35):   # moving train: low rumble plus the double clack of wheels over rail joints
+    L = at(sec); rum = np.convolve(np.random.randn(L), np.ones(300) / 300, "same") * 10
+    out = rum * (0.8 + 0.2 * np.sin(2 * np.pi * 0.7 * np.arange(L) / SR))
+    x = 0.2
+    while at(x) < L:
+        for dt in (0.0, 0.13):
+            s0 = at(x + dt); c = (np.convolve(np.random.randn(at(0.07)), np.ones(12) / 12, "same") * 3 + np.sin(2 * np.pi * 90 * np.arange(at(0.07)) / SR)) * np.exp(-np.linspace(0, 8, at(0.07)))
+            e = min(L, s0 + len(c)); out[s0:e] += c[: e - s0] * 0.5 if s0 < L else 0
+        x += 0.95
+    f = min(at(0.4), L // 2); env = np.ones(L); env[:f] = np.linspace(0, 1, f); env[-f:] = np.linspace(1, 0, f)
+    return out * env * level
 def wail_snd(length):
     L = at(length); ph = np.arange(L) / SR
     f = 520 + 90 * np.sin(2 * np.pi * 0.35 * ph) + 12 * np.sin(2 * np.pi * 5.5 * ph)
@@ -192,6 +203,7 @@ for i, ln in enumerate(LINES):
             x = a + (b - a) * 0.35
             while x < b + 0.3: add(click_snd() * random.uniform(0.6, 1.0), x); x += random.uniform(0.07, 0.16)
         elif fx == "sting": add(sting_snd(), a)
+        elif fx == "train": add(train_snd(b - a + ln.get("gap", 0.38) + 0.35), a - 0.15)
         elif fx == "hiss": add(hiss_snd(), a + (b - a) * 0.5)
         elif fx == "fire": add(fire_snd(b - a + ln.get("gap", 0.38) + 0.3), a - 0.1)
         elif fx == "bell": add(bell_snd(level=0.35), a)
@@ -1450,6 +1462,91 @@ def scene_siege():   # night: Mughal tents and torches around the dark fort, a g
         d.polygon([(x, G + 60), (x + 60, G - 30), (x + 120, G + 60)], fill=(12, 8, 8))
         d.ellipse((x + 52, G - 70, x + 68, G - 50), fill=(255, 150, 50))
     return img
+# ---------- Series 5: the last coach of the night train ----------
+def coach_side(d, x0, x1, top, bot, body, win, plate=None):   # one coach seen from the side, windows lit with colour win
+    d.rectangle((x0, top, x1, bot), fill=body); d.rectangle((x0, top - 14, x1, top), fill=tuple(max(0, c - 6) for c in body))
+    for xx in range(x0 + 40, x1 - 60, 78): d.rectangle((xx, top + 40, xx + 46, top + 92), fill=win)
+    for wx in (x0 + 50, x0 + 130, x1 - 130, x1 - 50): d.ellipse((wx - 26, bot - 6, wx + 26, bot + 46), fill=(2, 2, 2))
+    if plate:
+        d.rectangle(((x0 + x1) // 2 - 70, bot - 52, (x0 + x1) // 2 + 70, bot - 12), fill=(150, 140, 110))
+        try: d.text(((x0 + x1) // 2, bot - 32), plate, fill=(30, 20, 14), font=_font(34), anchor="mm")
+        except Exception: pass
+def scene_train():   # night: a train crossing open fields; twelve lit coaches and, at the end, one old dark-brown coach S-13
+    img = moon(sky((6, 10, 24), (2, 3, 6)), 300, 360, 70); d = ImageDraw.Draw(img)
+    G = 1200; S = (3, 3, 4)
+    d.rectangle((0, G, W, H), fill=S); d.rectangle((0, G - 6, W, G + 4), fill=(30, 30, 34))        # rails
+    for x in (120, 960): tree(d, x, G - 260, 260, S)
+    coach_side(d, -200, 290, 960, 1140, (14, 22, 36), (190, 150, 70))
+    coach_side(d, 310, 620, 960, 1140, (14, 22, 36), (190, 150, 70))
+    d.rectangle((620, 1050, 650, 1070), fill=(2, 2, 2))                                            # coupling
+    coach_side(d, 650, 1180, 975, 1140, (40, 22, 14), (70, 90, 60), "S-13")                       # the extra old coach
+    d.polygon([(0, G + 4), (W, G + 4), (W, G + 40), (0, G + 40)], fill=(10, 10, 12))
+    return img
+def aisle(warm, door=True, label=True):   # inside a sleeper coach looking down the aisle to the end door
+    base = np.array(warm, np.float32)
+    img = Image.fromarray(np.full((H, W, 3), (base * 0.35).astype(np.uint8), np.uint8)); d = ImageDraw.Draw(img)
+    vx, vy = 540, 820; c = lambda k: tuple(int(v * k) for v in base)
+    d.polygon([(0, 1560), (W, 1560), (vx + 110, vy + 140), (vx - 110, vy + 140)], fill=c(0.22))   # floor
+    d.polygon([(0, 120), (W, 120), (vx + 110, vy - 170), (vx - 110, vy - 170)], fill=c(0.18))     # roof
+    for k2 in range(5):                                                                               # berths on both sides
+        f = k2 / 5; yb = 1500 - (1500 - vy - 140) * f; yt = 260 + (vy - 170 - 260) * f
+        xl = (vx - 110) * f; xr = W - (W - vx - 110) * f; dx = 150 * (1 - f) + 22
+        for yy in (yb - (yb - yt) * 0.25, yb - (yb - yt) * 0.6):
+            d.rectangle((xl, yy - 16 * (1 - f) - 6, xl + dx, yy), fill=c(0.5)); d.rectangle((xr - dx, yy - 16 * (1 - f) - 6, xr, yy), fill=c(0.5))
+    for k2 in range(4):
+        f = k2 / 4; y = 120 + (vy - 170 - 120) * f; hw = 260 * (1 - f) + 40
+        d.rectangle((vx - hw, y + 8, vx + hw, y + 18 - 6 * f), fill=c(1.0))                         # roof lights
+    d.rectangle((vx - 110, vy - 170, vx + 110, vy + 140), fill=c(0.28))                              # end wall
+    if door:
+        d.rectangle((vx - 60, vy - 140, vx + 60, vy + 140), fill=c(0.45)); d.rectangle((vx - 34, vy - 110, vx + 34, vy - 40), fill=(8, 10, 12))
+        d.ellipse((vx + 36, vy, vx + 48, vy + 12), fill=c(0.9))
+    else:
+        for _ in range(60): d.point((random.randint(vx - 100, vx + 100), random.randint(vy - 160, vy + 130)), fill=c(0.38))
+    if label:
+        d.rectangle((vx - 70, vy - 220, vx + 70, vy - 180), fill=(150, 140, 110))
+        try: d.text((vx, vy - 200), "S-13", fill=(30, 20, 14), font=_font(32), anchor="mm")
+        except Exception: pass
+    return img
+def scene_coach_end():   # Vinod in his black coat walks to the end of the last coach; a door that should not be there: S-13
+    img = aisle((90, 100, 110)); d = ImageDraw.Draw(img)
+    person(d, 540, 1330, 0.95, 1, 0, (2, 2, 3)); return img
+def scene_empty_coach():   # inside S-13: warm yellow lights on, every berth empty
+    return aisle((210, 170, 90), door=False, label=False)
+def scene_amma():   # window seat: an old woman in a white shawl, face in shadow; Vinod standing in his black coat
+    img = aisle((200, 160, 85), door=False, label=False).filter(ImageFilter.GaussianBlur(6)); d = ImageDraw.Draw(img)
+    d.rectangle((640, 520, 1000, 900), fill=(4, 6, 12)); d.rectangle((630, 510, 1010, 530), fill=(40, 34, 24))   # dark window
+    for yy in (650, 780): d.line((640, yy, 1000, yy), fill=(26, 24, 20), width=6)
+    d.rectangle((560, 1120, 1080, 1180), fill=(40, 30, 20)); d.rectangle((560, 900, 1080, 1120), fill=(56, 40, 24))  # berth
+    sh, sd = (178, 176, 168), (132, 130, 124)                                                    # seated in profile, facing Vinod
+    d.polygon([(690, 1010), (860, 1010), (860, 1070), (690, 1070)], fill=sd)                        # lap
+    d.polygon([(690, 1030), (740, 1030), (735, 1290), (680, 1290)], fill=sd)                        # shins
+    d.polygon([(660, 1280), (740, 1280), (740, 1300), (650, 1300)], fill=(30, 26, 22))              # feet
+    d.polygon([(790, 760), (840, 745), (890, 780), (915, 900), (930, 1075), (800, 1075), (790, 930), (765, 860)], fill=sh)  # shawl over head + back
+    d.polygon([(772, 800), (800, 792), (808, 870), (770, 880), (758, 845)], fill=(22, 18, 16))      # face in shadow
+    d.polygon([(800, 900), (790, 1000), (760, 1020), (720, 1010)], fill=sh)                         # shawl edge over the arm
+    d.ellipse((712, 990, 752, 1022), fill=(90, 74, 60)); d.ellipse((730, 996, 768, 1026), fill=(90, 74, 60))   # folded old hands
+    person(d, 230, 1430, 1.15, 1, 0, (2, 2, 3)); return img
+def ticket_img(lines):   # close-up: an old yellowed cardboard ticket in a lamp glow, slightly tilted
+    img = Image.fromarray(np.full((H, W, 3), (14, 10, 6), np.uint8)); img = add_glow(img, 540, 840, 420, (70, 50, 24))
+    t = Image.new("RGBA", (700, 380), (0, 0, 0, 0)); td = ImageDraw.Draw(t)
+    td.rounded_rectangle((0, 0, 699, 379), radius=18, fill=(196, 166, 98, 255)); td.rounded_rectangle((14, 14, 685, 365), radius=12, outline=(120, 90, 50, 255), width=4)
+    for _ in range(500): td.point((random.randrange(700), random.randrange(380)), fill=(160, 128, 70, 255))
+    for i, (txt, sz) in enumerate(lines):
+        try: td.text((350, 70 + i * 92), txt, fill=(46, 30, 16, 255), font=_font(sz), anchor="mm")
+        except Exception: pass
+    td.ellipse((590, 290, 640, 340), fill=(14, 10, 6, 255))                                          # punch hole
+    t = t.rotate(-6, expand=True, resample=Image.BICUBIC)
+    img.paste(t, ((W - t.width) // 2, 840 - t.height // 2), t); return img
+def scene_old_ticket(): return ticket_img([("COACH  S-13", 52), ("15 DEC 1978", 74), ("ONE PASSENGER", 44), ("- - - - - -", 40)])
+def scene_vinod_ticket():   # the same kind of ticket from Vinod's pocket, with his name and seat 13; his dark hand holds it
+    img = ticket_img([("COACH  S-13", 52), ("15 DEC 1978", 74), ("VINOD", 60), ("SEAT 13", 50)]); d = ImageDraw.Draw(img)
+    d.polygon([(60, 1450), (250, 1450), (330, 1080), (200, 1040)], fill=(4, 3, 3))                   # black coat sleeve
+    d.rounded_rectangle((190, 930, 330, 1090), radius=40, fill=(46, 34, 26))                        # hand
+    d.rounded_rectangle((280, 900, 370, 950), radius=22, fill=(52, 38, 30))                         # thumb pinning the ticket
+    return img
+def scene_no_door():   # Vinod turns back: where the door to coach 12 was, there is only a blank wall
+    img = aisle((200, 160, 85), door=False, label=False); d = ImageDraw.Draw(img)
+    person(d, 540, 1360, 1.0, -1, 0, (2, 2, 3), arm_up=True); return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1469,6 +1566,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ε": scene_bindi_morning, "ι": lambda: scene_kabadi(False), "ζ": scene_haveli, "η": scene_covered, "θ": scene_empty_glass,   # old mirror Part 2
           "ν": scene_shatter, "ξ": scene_amit_morning, "π": scene_shard,   # old mirror Part 3
           "κ": scene_vaja, "λ": scene_yamadvar, "μ": scene_yamaoffer,   # Nachiketa (Bharat reel 09)
+          "Γ": scene_train, "Δ": scene_coach_end, "Θ": scene_empty_coach, "Λ": scene_amma, "Ξ": scene_old_ticket,
+          "Σ": scene_vinod_ticket, "Π": scene_no_door,   # last coach of the night train (Dastak Series 5)
           "τ": scene_golconda, "υ": scene_fatehgate, "φ": scene_balahissar, "ρ": scene_diamonds, "σ": scene_siege}   # Golconda (Bharat reel 10)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -1590,11 +1689,12 @@ def draw_frame(tm, f):
         d.rounded_rectangle((hx - 40, hy - 10, hx + 40, hy + 40), radius=16, fill=c)
         for k2 in range(4): d.rounded_rectangle((hx - 40 + k2 * 21, hy + 20, hx - 24 + k2 * 21, hy + 70 + (k2 % 3) * 8), radius=8, fill=c)
     if key == "ζ": lamp = (660, 720, 160, False)
+    if key in "ΞΣ": lamp = (540, 840, 300, False)
     if key == "π": lamp = (560, 860, 260, False)
     if key in ("δ", "η", "ν", "π"):
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
-    if key in "QZcexp":
+    if key in "QZcexpΔ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "K":
@@ -1628,6 +1728,7 @@ def draw_frame(tm, f):
     if key == "θ": fr = fr + glow_mask((600 - ox) * z, (740 - oy) * z, 330 * z) * np.array([30, 44, 70], np.float32) * (0.45 + 0.08 * math.sin(tm * 1.3))
     if key == "δ": fr = fr + glow_mask((540 - ox) * z, (700 - oy) * z, 420 * z) * np.array([40, 60, 95], np.float32) * (0.45 + 0.08 * math.sin(tm * 1.3))
     if key == "Y": fr *= 0.92 + 0.08 * math.sin(tm * 31) * math.sin(tm * 5)
+    if key in "ΘΛΠ": fr *= 0.9 + 0.1 * math.sin(tm * 29) * math.sin(tm * 4.3)   # S-13: yellow coach lights flicker
     if key == "H": fr = fr + glow_mask((635 - ox) * z, (688 - oy) * z, 60 * z) * np.array([60, 90, 120], np.float32) * 0.5
     if key == "C": fr *= 0.85 + 0.15 * math.sin(tm * 2.1)
     flick = 1.0 if (key == "M" or PAGE["intro"] == "bell" or random.random() > 0.04) else random.uniform(0.6, 0.85)
