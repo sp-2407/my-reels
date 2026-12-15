@@ -3,7 +3,7 @@
 Owner: Shubham (Instagram @dastak_e_darr). He only approves; everything else is done here.
 Language with him: simple English, short steps. Reels are in Hindi.
 
-## Daily run (scheduled ~12:35 PM IST, reel must reach him by 1 PM)
+## Daily run (scheduled ~8:22 AM IST, reel must reach him by 9 AM)
 1. Setup: `bash toolkit/setup.sh` (installs packages, Hindi font, voice model into .models/).
 2. Read `STORY_GUIDE.md` and `stories/series_log.md`. Decide today's reel: next part of the current series,
    or a new series from the ideas list (or a better original idea). Never repeat a story already in the log.
