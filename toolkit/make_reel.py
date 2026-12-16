@@ -1700,7 +1700,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "Φ": scene_seat13, "Ψ": scene_badge, "Ω": scene_watch, "Υ": scene_coat_up,   # last coach Part 2
           "τ": scene_golconda, "υ": scene_fatehgate, "φ": scene_balahissar, "ρ": scene_diamonds, "σ": scene_siege,   # Golconda (Bharat reel 10)
           "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor,   # Nachiketa part 2 (Bharat reel 11)
-          "Ω": scene_gopuram, "Φ": scene_goldvault, "Ψ": scene_serpentdoor}   # Padmanabhaswamy Vault B (Bharat reel 12)
+          "Ж": scene_gopuram, "Д": scene_goldvault, "Щ": scene_serpentdoor}   # Padmanabhaswamy Vault B (Bharat reel 12); Greek capitals clash with Dastak, use Cyrillic
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
