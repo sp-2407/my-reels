@@ -47,6 +47,11 @@ Next reel type: look at the last entry below and pick the other type.
 - Reel 11 — पौराणिक कथा — नचिकेता और यमराज, भाग 2 (Katha Upanishad 1.2–1.3; checked against Max Müller, SBE vol. 15). Status: approved 15 Dec 2026,
   scheduled in Buffer for 15 Dec 2026, 9:15 PM IST (7 PM slot had passed at approval). Yama's teaching: shreya vs preya, the self is never born and never dies
   (1.2.18), the chariot image (1.3.3–9), "उत्तिष्ठत जाग्रत" and the razor's edge (1.3.14). Closes the Nachiketa series. New scenes ψ (two paths), χ (chariot), ω (razor ridge).
+- Reel 12 — इतिहास — पद्मनाभस्वामी मंदिर का वॉल्ट B (Thiruvananthapuram; vaults opened June 2011 on Supreme Court orders; gold idols, jewels, Roman-era gold coins;
+  value 'estimated' over ₹1 lakh crore; Vault B door with cobra images stays shut, opening it held inauspicious (told as मान्यता); ex-CAG Vinod Rai cited records of openings
+  in 1990 and 2002, royal family (Adithya Varma) says only the antechamber was opened). Sources: Wikipedia 'Padmanabhaswamy Temple treasure', The News Minute.
+  Status: approved 16 Dec 2026, scheduled in Buffer for 16 Dec 2026, 7:30 PM IST (7 PM slot too close at approval). New scenes Ж (gopuram), Д (gold vault), Щ (cobra door);
+  Cyrillic keys because Dastak reel 14 already took Ω Φ Ψ.
 
 ## Next mythology part: none open (Nachiketa finished in reel 11). Pick a new story from the mythology ideas below. Check the source first.
 Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
@@ -66,7 +71,7 @@ Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifi
 
 ## Ideas — history (verify facts by web search first)
 1. भानगढ़ का किला — what is documented vs the local legend (ASI board, timings).
-2. पद्मनाभस्वामी मंदिर का वॉल्ट B — the unopened vault and the 2011 survey.
+2. ~~पद्मनाभस्वामी मंदिर का वॉल्ट B~~ — done (reel 12).
 3. कोहिनूर का सफ़र — from the Kakatiya mines to the Tower of London.
 4. ~~रूपकुंड झील के कंकाल~~ — done (reel 04).
 5. ~~गोलकोंडा का ध्वनि संकेत~~ — done (reel 10).
