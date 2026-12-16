@@ -1547,6 +1547,40 @@ def scene_vinod_ticket():   # the same kind of ticket from Vinod's pocket, with 
 def scene_no_door():   # Vinod turns back: where the door to coach 12 was, there is only a blank wall
     img = aisle((200, 160, 85), door=False, label=False); d = ImageDraw.Draw(img)
     person(d, 540, 1360, 1.0, -1, 0, (2, 2, 3), arm_up=True); return img
+def berth13(warm=(200, 160, 85)):   # S-13 interior: one lower berth with seat number 13 above it (coat drawn on top)
+    img = aisle(warm, door=False, label=False).filter(ImageFilter.GaussianBlur(7)); d = ImageDraw.Draw(img)
+    d.rectangle((140, 980, 940, 1060), fill=(40, 30, 20)); d.rectangle((140, 860, 940, 990), fill=(62, 44, 26))   # berth seat + back
+    d.rectangle((140, 600, 940, 860), fill=(52, 38, 24))                                                     # coach wall
+    d.rounded_rectangle((470, 640, 610, 740), radius=10, fill=(150, 140, 110))                               # seat number plate
+    try: d.text((540, 690), "13", fill=(30, 20, 14), font=_font(70), anchor="mm")
+    except Exception: pass
+    return img
+def scene_seat13():   # seat 13: an old black coat folded neatly on the empty berth
+    img = berth13(); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((380, 930, 700, 1000), radius=14, fill=(8, 8, 10)); d.rounded_rectangle((400, 905, 680, 945), radius=12, fill=(14, 14, 16))
+    for bx in (460, 540, 620): d.ellipse((bx - 8, 915, bx + 8, 931), fill=(150, 120, 60))                    # brass buttons
+    return img
+def scene_badge():   # close-up: black coat cloth with a small brass name plate: MOHAN, T.T.E.
+    img = Image.fromarray(np.full((H, W, 3), (10, 10, 12), np.uint8)); img = add_glow(img, 540, 820, 460, (60, 46, 26)); d = ImageDraw.Draw(img)
+    for x in range(0, W, 9): d.line((x, 300, x + 40, 1400), fill=(16, 16, 19), width=2)                       # cloth weave
+    d.line((300, 300, 520, 1400), fill=(4, 4, 5), width=10)                                                   # lapel edge
+    d.rounded_rectangle((380, 700, 820, 880), radius=16, fill=(170, 136, 64)); d.rounded_rectangle((394, 714, 806, 866), radius=12, outline=(110, 84, 36), width=4)
+    try:
+        d.text((600, 760), "MOHAN", fill=(40, 26, 10), font=_font(78), anchor="mm"); d.text((600, 830), "T.T.E.", fill=(40, 26, 10), font=_font(44), anchor="mm")
+    except Exception: pass
+    for bx, by in ((470, 1060), (500, 1250)): d.ellipse((bx - 26, by - 26, bx + 26, by + 26), fill=(120, 96, 46))
+    return img
+def scene_watch():   # close-up: Vinod's wrist watch under the yellow light (the hands are drawn per frame, running backwards)
+    img = Image.fromarray(np.full((H, W, 3), (16, 12, 8), np.uint8)); img = add_glow(img, 540, 800, 480, (80, 60, 28)); d = ImageDraw.Draw(img)
+    d.polygon([(0, 640), (1080, 700), (1080, 960), (0, 1020)], fill=(5, 4, 4))                               # black coat sleeve / wrist
+    d.rectangle((470, 420, 610, 1180), fill=(40, 30, 22))                                                     # strap
+    d.ellipse((330, 590, 750, 1010), fill=(120, 100, 60)); d.ellipse((350, 610, 730, 990), fill=(226, 214, 186))
+    for k in range(12):
+        a = k * math.pi / 6; r1, r2 = 165, (140 if k % 3 else 125)
+        d.line((540 + r1 * math.sin(a), 800 - r1 * math.cos(a), 540 + r2 * math.sin(a), 800 - r2 * math.cos(a)), fill=(40, 30, 20), width=8 if k % 3 == 0 else 4)
+    return img
+def scene_coat_up():   # lights dim: the berth of seat 13 (the empty coat rising is drawn per frame)
+    return berth13((150, 118, 64))
 def scene_twopaths():   # shreya vs preya: a wide golden road to glittering riches, a narrow lit path climbing a hill; the boy at the fork
     img = sky((40, 22, 40), (110, 60, 40), stars=30)
     img = add_glow(img, 300, 700, 200, (120, 90, 30)); img = add_glow(img, 820, 520, 180, (90, 90, 110)); d = ImageDraw.Draw(img)
@@ -1606,6 +1640,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "κ": scene_vaja, "λ": scene_yamadvar, "μ": scene_yamaoffer,   # Nachiketa (Bharat reel 09)
           "Γ": scene_train, "Δ": scene_coach_end, "Θ": scene_empty_coach, "Λ": scene_amma, "Ξ": scene_old_ticket,
           "Σ": scene_vinod_ticket, "Π": scene_no_door,   # last coach of the night train (Dastak Series 5)
+          "Φ": scene_seat13, "Ψ": scene_badge, "Ω": scene_watch, "Υ": scene_coat_up,   # last coach Part 2
           "τ": scene_golconda, "υ": scene_fatehgate, "φ": scene_balahissar, "ρ": scene_diamonds, "σ": scene_siege,   # Golconda (Bharat reel 10)
           "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor}   # Nachiketa part 2 (Bharat reel 11)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
@@ -1727,13 +1762,27 @@ def draw_frame(tm, f):
         hx, hy = 470, 1000
         d.rounded_rectangle((hx - 40, hy - 10, hx + 40, hy + 40), radius=16, fill=c)
         for k2 in range(4): d.rounded_rectangle((hx - 40 + k2 * 21, hy + 20, hx - 24 + k2 * 21, hy + 70 + (k2 % 3) * 8), radius=8, fill=c)
+    if key == "Ω":   # the watch hands start at 1:13 and run backwards, faster and faster
+        d = ImageDraw.Draw(img := img.copy()); back = local * 0.5 + local ** 2 * 0.35
+        mn = (13 - back * 9) / 60 * 2 * math.pi; hr = (1 + (13 - back * 9) / 60) / 12 * 2 * math.pi
+        d.line((540, 800, 540 + 150 * math.sin(mn), 800 - 150 * math.cos(mn)), fill=(20, 14, 10), width=8)
+        d.line((540, 800, 540 + 95 * math.sin(hr), 800 - 95 * math.cos(hr)), fill=(20, 14, 10), width=12)
+        d.ellipse((528, 788, 552, 812), fill=(20, 14, 10))
+    if key == "Υ":   # the empty black coat lifts from the berth and sits up, nobody inside it
+        d = ImageDraw.Draw(img := img.copy()); u = min(1, max(0, (prog - 0.15) / 0.5)); u = u * u * (3 - 2 * u)
+        bx, by = 540, 990; hgt = 40 + 330 * u; wid = 300 - 90 * u
+        d.polygon([(bx - wid, by), (bx + wid, by), (bx + wid * 0.75, by - hgt), (bx + 50, by - hgt - 20 * u), (bx - 50, by - hgt - 20 * u), (bx - wid * 0.75, by - hgt)], fill=(6, 6, 8))
+        if u > 0.6:   # empty collar: no head, only the dark opening
+            a3 = (u - 0.6) / 0.4; d.ellipse((bx - 55, by - hgt - 40 * a3, bx + 55, by - hgt + 18), fill=(int(40 * a3), int(30 * a3), int(20 * a3)))
+            for k2 in range(3): d.ellipse((bx - 8, by - hgt + 60 + k2 * 80, bx + 8, by - hgt + 76 + k2 * 80), fill=(150, 120, 60))
     if key == "ζ": lamp = (660, 720, 160, False)
     if key in "ΞΣ": lamp = (540, 840, 300, False)
+    if key in "ΨΩ": lamp = (560, 800, 280, False)
     if key == "π": lamp = (560, 860, 260, False)
     if key in ("δ", "η", "ν", "π"):
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
-    if key in "QZcexpΔ":
+    if key in "QZcexpΔΠ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "K":
@@ -1767,7 +1816,7 @@ def draw_frame(tm, f):
     if key == "θ": fr = fr + glow_mask((600 - ox) * z, (740 - oy) * z, 330 * z) * np.array([30, 44, 70], np.float32) * (0.45 + 0.08 * math.sin(tm * 1.3))
     if key == "δ": fr = fr + glow_mask((540 - ox) * z, (700 - oy) * z, 420 * z) * np.array([40, 60, 95], np.float32) * (0.45 + 0.08 * math.sin(tm * 1.3))
     if key == "Y": fr *= 0.92 + 0.08 * math.sin(tm * 31) * math.sin(tm * 5)
-    if key in "ΘΛΠ": fr *= 0.9 + 0.1 * math.sin(tm * 29) * math.sin(tm * 4.3)   # S-13: yellow coach lights flicker
+    if key in "ΘΛΠΦΥ": fr *= 0.9 + 0.1 * math.sin(tm * 29) * math.sin(tm * 4.3)   # S-13: yellow coach lights flicker
     if key == "H": fr = fr + glow_mask((635 - ox) * z, (688 - oy) * z, 60 * z) * np.array([60, 90, 120], np.float32) * 0.5
     if key == "C": fr *= 0.85 + 0.15 * math.sin(tm * 2.1)
     flick = 1.0 if (key == "M" or PAGE["intro"] == "bell" or random.random() > 0.04) else random.uniform(0.6, 0.85)
