@@ -1619,6 +1619,63 @@ def scene_razor():   # dawn: a thin knife-edge ridge climbing to the rising sun,
     d.line([(250, G - 120), (620, G - 420), (840, 760)], fill=(250, 200, 140), width=4)   # the sharp edge catching light
     person(d, 470, G - 278, 0.55, 1, 0.5, S)
     return img
+def scene_gopuram():   # Sree Padmanabhaswamy temple: the tall seven-tier gopuram at dusk, reflected in the temple tank
+    img = sky((180, 96, 50), (50, 22, 14), stars=0); img = add_glow(img, 540, 760, 300, (130, 70, 26)); d = ImageDraw.Draw(img)
+    S = (22, 11, 6); G = 1180
+    for k in range(7):   # tiers narrowing upwards
+        y0, y1 = 1180 - k * 100, 1180 - (k + 1) * 100
+        w0, w1 = 300 - k * 30, 300 - (k + 1) * 30
+        d.polygon([(540 - w0, y0), (540 + w0, y0), (540 + w1, y1), (540 - w1, y1)], fill=S)
+        for xx in range(int(540 - w1 + 30), int(540 + w1 - 20), 56): d.rectangle((xx, y1 + 30, xx + 16, y1 + 66), fill=(150, 84, 34))   # lit niches
+    d.rounded_rectangle((540 - 100, 480 - 60, 540 + 100, 480 + 10), radius=40, fill=S)   # barrel-vault crown
+    for xx in range(460, 640, 36): d.polygon([(xx, 420), (xx + 10, 380), (xx + 20, 420)], fill=S)   # kalashas
+    d.rectangle((0, G - 60, W, G), fill=S); d.rounded_rectangle((470, G - 260, 610, G), radius=70, fill=(170, 100, 40))   # gate opening
+    d.rectangle((0, G, W, H), fill=(30, 16, 10))   # the tank: a dimmed mirror image
+    ref = img.crop((0, G - 900, W, G)).transpose(Image.FLIP_TOP_BOTTOM).point(lambda v: int(v * 0.45))
+    img.paste(ref.crop((0, 0, W, H - G)), (0, G)); d = ImageDraw.Draw(img)
+    for yy in range(G + 30, H, 60): d.line((random.randint(0, 300), yy, random.randint(700, W), yy), fill=(60, 34, 20), width=2)
+    for x in (60, 1020): tree(d, x, G, 380, S)
+    return img
+def scene_goldvault():   # the opened vault: a low stone chamber, the grille open, heaps of gold and coins glowing in torchlight
+    img = Image.fromarray(np.full((H, W, 3), (16, 11, 8), np.uint8)); img = add_glow(img, 540, 1050, 520, (150, 100, 30)); d = ImageDraw.Draw(img)
+    for row in range(300, 1400, 90):   # stone blocks
+        off = 0 if (row // 90) % 2 else 80
+        for xb in range(-80 + off, W, 160): d.rectangle((xb, row, xb + 150, row + 82), outline=(34, 24, 16), width=4)
+    for xx in range(60, W, 90): d.line((xx, 200, xx, 520), fill=(10, 8, 6), width=14)   # the lifted grille
+    d.line((0, 520, W, 520), fill=(10, 8, 6), width=18)
+    for cx, cy, r in ((300, 1200, 230), (720, 1230, 260), (520, 1110, 200)):   # gold heaps
+        d.pieslice((cx - r, cy - r * 0.8, cx + r, cy + r * 0.8), 180, 360, fill=(190, 140, 40))
+        for _ in range(60):
+            a = random.uniform(math.pi, 2 * math.pi); rr = random.random() * r * 0.9
+            x, y = cx + math.cos(a) * rr, cy + math.sin(a) * rr * 0.8; c = random.randint(9, 18)
+            d.ellipse((x - c, y - c * 0.6, x + c, y + c * 0.6), fill=(240, 200, 90), outline=(150, 100, 20))
+    d.rectangle((0, 1230, W, H), fill=(26, 18, 10))
+    for _ in range(90):   # spilled coins on the floor
+        x, y, c = random.randrange(W), random.randint(1240, 1420), random.randint(10, 18)
+        d.ellipse((x - c, y - c * 0.5, x + c, y + c * 0.5), fill=(210, 165, 60))
+    return img
+def scene_serpentdoor():   # Vault B: a heavy iron door in a stone passage, two cobra hoods engraved on it, a single lamp
+    img = Image.fromarray(np.full((H, W, 3), (10, 8, 8), np.uint8)); img = add_glow(img, 540, 820, 460, (70, 46, 26)); d = ImageDraw.Draw(img)
+    d.rectangle((190, 330, 890, 1330), fill=(26, 22, 20))   # stone frame
+    d.rectangle((250, 390, 830, 1330), fill=(38, 34, 32))   # iron door
+    for yy in (470, 1250):
+        for xx in range(290, 820, 90): d.ellipse((xx - 12, yy - 12, xx + 12, yy + 12), fill=(70, 62, 56))   # rivets
+    E = (150, 112, 50)
+    for cx, sd in ((390, 1), (690, -1)):   # two raised cobras facing each other, cast in relief on the door
+        pts = [(cx + sd * 70 * math.sin(t / 30 * 3 * math.pi) * (1 - t / 45), 820 + t * 13) for t in range(31)]
+        d.line(pts, fill=(96, 72, 36), width=34, joint="curve"); d.line(pts, fill=E, width=6, joint="curve")   # body
+        d.ellipse((cx - 110, 1170, cx + 110, 1270), outline=E, width=8)   # coil at the base
+        hood = [(cx, 520), (cx + 60, 560), (cx + 105, 650), (cx + 95, 760), (cx + 40, 840), (cx - 40, 840), (cx - 95, 760), (cx - 105, 650), (cx - 60, 560)]
+        d.polygon(hood, fill=(96, 72, 36), outline=E, width=8)
+        d.ellipse((cx - 34, 470, cx + 34, 560), fill=(96, 72, 36), outline=E, width=6)   # head on top of the hood
+        d.ellipse((cx + sd * 8 - 8, 490, cx + sd * 8 + 8, 506), fill=(230, 180, 80))   # eye
+        for ox in (-30, 30): d.ellipse((cx + ox - 18, 640, cx + ox + 18, 676), outline=E, width=5)   # spectacle mark
+        d.line((cx - 12, 658, cx + 12, 658), fill=E, width=5)
+    d.rectangle((510, 640, 570, 1240), outline=E, width=6)   # the seam between the leaves
+    d.rectangle((0, 1330, W, H), fill=(14, 10, 8))
+    d.polygon([(880, 1330), (930, 1240), (980, 1330)], fill=(30, 20, 12)); img = add_glow(img, 930, 1210, 50, (200, 130, 40))
+    d = ImageDraw.Draw(img); d.ellipse((920, 1190, 940, 1230), fill=(255, 210, 120))   # diya flame
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1642,7 +1699,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "Σ": scene_vinod_ticket, "Π": scene_no_door,   # last coach of the night train (Dastak Series 5)
           "Φ": scene_seat13, "Ψ": scene_badge, "Ω": scene_watch, "Υ": scene_coat_up,   # last coach Part 2
           "τ": scene_golconda, "υ": scene_fatehgate, "φ": scene_balahissar, "ρ": scene_diamonds, "σ": scene_siege,   # Golconda (Bharat reel 10)
-          "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor}   # Nachiketa part 2 (Bharat reel 11)
+          "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor,   # Nachiketa part 2 (Bharat reel 11)
+          "Ω": scene_gopuram, "Φ": scene_goldvault, "Ψ": scene_serpentdoor}   # Padmanabhaswamy Vault B (Bharat reel 12)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
