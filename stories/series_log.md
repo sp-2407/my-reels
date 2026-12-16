@@ -111,7 +111,16 @@ more person (e.g. the train's guard), introduced with his relation.
   lit coach, "Λ" Amma at the window seat, "Ξ" her 1978 ticket, "Π" door gone, "Σ" Vinod's ticket. New sfx "train"
   (synth rumble + wheel clacks) on a line; leave it off inside S-13 so the silence is felt.
 
-## Next run: Series 5 Part 2 (आख़िरी डिब्बा). Shubham has still not decided on the intro (no-intro recommended Monday).
+- Part 2 (scheduled 16 Dec 2026, 8:30 PM via Buffer, reels/reel_14.mp4, stories/part14.json; intro on; 58.8 s, speed 1.1):
+  Trapped in S-13, Vinod finds an old black coat folded on seat 13 with a brass plate "MOHAN, T.T.E."; Amma says her son
+  Mohan came here to check tickets on this night in 1978 and never returned. Vinod's watch reads 1:13 and runs backwards.
+  The train's guard Sharma ji knocks on the wall where the door was: "this train has only 12 coaches!" The empty coat sits up.
+  Open threads for Part 3: what happened to Mohan and S-13 in 1978, why Vinod (same black coat, seat 13), the guard outside,
+  the backwards watch; twist + ending.
+- Toolkit note: Part 2 scenes "Φ" seat 13 with folded coat, "Ψ" MOHAN name plate, "Ω" watch (hands run backwards per frame),
+  "Υ" empty coat rising (per frame).
+
+## Next run: Series 5 Part 3 (आख़िरी डिब्बा), the final part. Shubham has still not decided on the intro (no-intro recommended Monday).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
