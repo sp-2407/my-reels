@@ -1581,6 +1581,60 @@ def scene_watch():   # close-up: Vinod's wrist watch under the yellow light (the
     return img
 def scene_coat_up():   # lights dim: the berth of seat 13 (the empty coat rising is drawn per frame)
     return berth13((150, 118, 64))
+def scene_fog_window():   # S-13 window fogged over; an empty black coat sleeve has written भागो in the mist
+    img = Image.fromarray(np.full((H, W, 3), (26, 20, 12), np.uint8)); img = add_glow(img, 540, 300, 520, (70, 54, 26)); d = ImageDraw.Draw(img)
+    d.rectangle((90, 380, 990, 1180), fill=(40, 34, 22)); d.rectangle((120, 410, 960, 1150), fill=(92, 96, 98))        # frame + fogged glass
+    fog = Image.new("RGB", (840, 740), (100, 104, 106)); fd = ImageDraw.Draw(fog)
+    for _ in range(900): x, y = random.randrange(840), random.randrange(740); fd.ellipse((x - 3, y - 3, x + 3, y + 3), fill=(124, 128, 130))
+    img.paste(fog.filter(ImageFilter.GaussianBlur(4)), (120, 410)); d = ImageDraw.Draw(img)
+    try: d.text((540, 720), "भागो", fill=(6, 8, 12), font=_font(230, "Noto Sans Devanagari:bold"), anchor="mm")   # finger-wiped: the dark night shows through
+    except Exception: pass
+    for k2 in range(6): x = 330 + k2 * 80; d.line((x, 820, x + random.randint(-6, 6), 820 + random.randint(60, 160)), fill=(20, 22, 26), width=6)   # drips
+    d.polygon([(1080, 1500), (1080, 1180), (860, 1000), (760, 1080), (930, 1300), (900, 1500)], fill=(5, 5, 6))   # empty sleeve, no hand
+    d.ellipse((780, 1010, 860, 1080), fill=(2, 2, 3))
+    return img
+def scene_amma_void():   # lights dim red-brown: Amma's shawl has slipped; where her face should be there is only darkness
+    img = aisle((120, 80, 50), door=False, label=False).filter(ImageFilter.GaussianBlur(6)); d = ImageDraw.Draw(img)
+    sh = (150, 146, 138)
+    d.polygon([(560, 800), (700, 780), (760, 900), (780, 1300), (520, 1300), (540, 900)], fill=sh)                 # shawl now around the shoulders
+    d.ellipse((580, 590, 720, 790), fill=(0, 0, 0))                                                          # head: pure black void
+    img = add_glow(img, 650, 690, 150, (30, 4, 4)); d = ImageDraw.Draw(img)
+    d.ellipse((590, 600, 710, 780), fill=(0, 0, 0))
+    d.ellipse((520, 1120, 570, 1160), fill=(90, 74, 60)); d.ellipse((730, 1120, 780, 1160), fill=(90, 74, 60))   # old hands at her sides
+    person(d, 200, 1480, 1.2, 1, 0, (2, 2, 3)); return img
+def scene_torn_ticket():   # the old S-13 ticket torn in two, halves falling apart; the empty black sleeve above
+    img = Image.fromarray(np.full((H, W, 3), (14, 10, 6), np.uint8)); img = add_glow(img, 540, 900, 420, (70, 50, 24))
+    full = ticket_img([("COACH  S-13", 52), ("15 DEC 1978", 74), ("VINOD", 60), ("SEAT 13", 50)])
+    crop = full.crop((150, 600, 930, 1080)); mask = Image.new("L", crop.size, 0); md = ImageDraw.Draw(mask)
+    jag = [(390 + (18 if k % 2 else -18), k * 24) for k in range(21)]
+    md.polygon([(0, 0)] + jag + [(0, 480)], fill=255); left = crop.copy(); left.putalpha(mask)
+    mask2 = Image.eval(mask, lambda v: 255 - v); right = crop.copy(); right.putalpha(mask2)
+    lm = Image.new("L", crop.size, 0); ImageDraw.Draw(lm).rectangle((0, 0, *crop.size), fill=255)
+    left = left.rotate(14, expand=True, resample=Image.BICUBIC); right = right.rotate(-18, expand=True, resample=Image.BICUBIC)
+    img.paste(left, (40, 560), left); img.paste(right, (300, 680), right); d = ImageDraw.Draw(img)
+    d.polygon([(380, 0), (700, 0), (640, 420), (480, 440)], fill=(5, 5, 6)); d.ellipse((470, 400, 650, 470), fill=(2, 2, 3))   # empty sleeve
+    return img
+def scene_door_back():   # a door is back in the blank wall: it stands open, cold light of coach 12 pouring in; Vinod runs to it
+    img = aisle((150, 110, 60), door=False, label=False); img = add_glow(img, 540, 830, 260, (90, 110, 130)); d = ImageDraw.Draw(img)
+    d.rectangle((480, 680, 600, 960), fill=(190, 205, 215)); d.rectangle((470, 670, 480, 960), fill=(40, 34, 24)); d.rectangle((600, 670, 610, 960), fill=(40, 34, 24))
+    person(d, 540, 1400, 1.05, 1, 0.8, (2, 2, 3), arm_up=True); return img
+def scene_train12():   # grey before dawn: the train has only its twelve coaches; behind the last one, empty rails and fog
+    img = sky((30, 34, 44), (10, 12, 16), stars=10); d = ImageDraw.Draw(img)
+    G = 1200; S = (5, 5, 7)
+    d.rectangle((0, G, W, H), fill=S); d.rectangle((0, G - 6, W, G + 4), fill=(40, 40, 44))
+    for x in (120, 980): tree(d, x, G - 260, 260, S)
+    coach_side(d, -200, 290, 960, 1140, (20, 28, 40), (150, 130, 80))
+    coach_side(d, 310, 620, 960, 1140, (20, 28, 40), (150, 130, 80), "12")
+    d.rectangle((620, 1050, 640, 1070), fill=(2, 2, 2))
+    person(d, 560, 1200, 0.55, 1, 0, (2, 2, 3), arm_up=True); person(d, 500, 1200, 0.55, -1, 0, (2, 2, 3))   # guard Sharma ji holding Vinod
+    img = add_glow(img, 880, 1060, 260, (40, 42, 48))                                                        # fog where S-13 was
+    d = ImageDraw.Draw(img); d.polygon([(0, G + 4), (W, G + 4), (W, G + 40), (0, G + 40)], fill=(12, 12, 14))
+    return img
+def scene_new_ticket():   # next morning: a fresh ticket in Vinod's coat pocket for next year's 15 December
+    img = ticket_img([("COACH  S-13", 52), ("15 DEC 2027", 74), ("VINOD", 60), ("SEAT 13", 50)]); d = ImageDraw.Draw(img)
+    d.polygon([(60, 1450), (250, 1450), (330, 1080), (200, 1040)], fill=(4, 3, 3))
+    d.rounded_rectangle((190, 930, 330, 1090), radius=40, fill=(46, 34, 26)); d.rounded_rectangle((280, 900, 370, 950), radius=22, fill=(52, 38, 30))
+    return img
 def scene_twopaths():   # shreya vs preya: a wide golden road to glittering riches, a narrow lit path climbing a hill; the boy at the fork
     img = sky((40, 22, 40), (110, 60, 40), stars=30)
     img = add_glow(img, 300, 700, 200, (120, 90, 30)); img = add_glow(img, 820, 520, 180, (90, 90, 110)); d = ImageDraw.Draw(img)
@@ -1698,6 +1752,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "Γ": scene_train, "Δ": scene_coach_end, "Θ": scene_empty_coach, "Λ": scene_amma, "Ξ": scene_old_ticket,
           "Σ": scene_vinod_ticket, "Π": scene_no_door,   # last coach of the night train (Dastak Series 5)
           "Φ": scene_seat13, "Ψ": scene_badge, "Ω": scene_watch, "Υ": scene_coat_up,   # last coach Part 2
+          "Ա": scene_fog_window, "Բ": scene_amma_void, "Գ": scene_torn_ticket, "Դ": scene_door_back,
+          "Ե": scene_train12, "Զ": scene_new_ticket,   # last coach Part 3 (Greek/Cyrillic taken, use Armenian)
           "τ": scene_golconda, "υ": scene_fatehgate, "φ": scene_balahissar, "ρ": scene_diamonds, "σ": scene_siege,   # Golconda (Bharat reel 10)
           "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor,   # Nachiketa part 2 (Bharat reel 11)
           "Ж": scene_gopuram, "Д": scene_goldvault, "Щ": scene_serpentdoor}   # Padmanabhaswamy Vault B (Bharat reel 12); Greek capitals clash with Dastak, use Cyrillic
@@ -1834,13 +1890,13 @@ def draw_frame(tm, f):
             a3 = (u - 0.6) / 0.4; d.ellipse((bx - 55, by - hgt - 40 * a3, bx + 55, by - hgt + 18), fill=(int(40 * a3), int(30 * a3), int(20 * a3)))
             for k2 in range(3): d.ellipse((bx - 8, by - hgt + 60 + k2 * 80, bx + 8, by - hgt + 76 + k2 * 80), fill=(150, 120, 60))
     if key == "ζ": lamp = (660, 720, 160, False)
-    if key in "ΞΣ": lamp = (540, 840, 300, False)
+    if key in "ΞΣԶ": lamp = (540, 840, 300, False)
     if key in "ΨΩ": lamp = (560, 800, 280, False)
     if key == "π": lamp = (560, 860, 260, False)
     if key in ("δ", "η", "ν", "π"):
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
-    if key in "QZcexpΔΠ":
+    if key in "QZcexpΔΠԴԶ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "K":
@@ -1925,6 +1981,8 @@ for i, ln in enumerate(LINES):
         if len(cur) == 3 or re.search(r"[,।?!]|\.\.\.$", item[0]) or (len(cur) == 2 and len(item[0]) > 6):
             chunks.append(cur); cur = []
     if cur: chunks.append(cur)
+    if len(chunks) > 1 and len(chunks[-1]) == 1 and len(chunks[-2]) <= 3 and not re.search(r"[,।?!]|\.\.\.$", chunks[-2][-1][0]):
+        chunks[-2] += chunks.pop()   # never leave the last word (e.g. "नहीं।") alone on screen (Shubham, 17 Dec)
     for c, ch in enumerate(chunks):
         st0 = ch[0][1]; en0 = chunks[c + 1][0][1] if c + 1 < len(chunks) else b + 0.3
         parts = "".join(f"{{\\k{max(1, round(d * 100))}}}{w} " for w, _, d in ch)
