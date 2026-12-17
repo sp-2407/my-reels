@@ -1730,6 +1730,82 @@ def scene_serpentdoor():   # Vault B: a heavy iron door in a stone passage, two 
     d.polygon([(880, 1330), (930, 1240), (980, 1330)], fill=(30, 20, 12)); img = add_glow(img, 930, 1210, 50, (200, 130, 40))
     d = ImageDraw.Draw(img); d.ellipse((920, 1190, 940, 1230), fill=(255, 210, 120))   # diya flame
     return img
+def lamp(img, x, G, s=1.0):   # a small oil lamp on the ground with its glow
+    img = add_glow(img, x, G - 60 * s, 110 * s, (170, 100, 30)); d = ImageDraw.Draw(img)
+    d.ellipse((x - 34 * s, G - 22 * s, x + 34 * s, G), fill=(90, 50, 20))
+    d.polygon([(x, G - 22 * s), (x - 10 * s, G - 50 * s), (x, G - 82 * s), (x + 10 * s, G - 50 * s)], fill=(255, 200, 90))
+    return img
+def scene_kahoda():   # night in the ashram hut: Kahoda reciting from a pothi by a lamp, two disciples, Sujata seated apart with a soft glow
+    img = Image.fromarray(np.full((H, W, 3), (18, 9, 6), np.uint8)); img = add_glow(img, 470, 1150, 420, (90, 46, 18))
+    G = 1300; S = (6, 3, 2)
+    img = lamp(img, 470, G, 1.2); img = add_glow(img, 860, 1120, 120, (110, 80, 60)); d = ImageDraw.Draw(img)   # a gentle light at Sujata
+    d.rectangle((0, G, W, H), fill=S)
+    d.polygon([(0, 430), (540, 170), (W, 430), (W, 470), (540, 220), (0, 470)], fill=S)   # thatched roof edge
+    for xx in (60, 1020): d.rectangle((xx - 18, 450, xx + 18, G), fill=S)   # posts
+    kneeling(d, 330, G, 1.25, S, bow=0.15)   # Kahoda
+    d.rounded_rectangle((350, G - 200, 470, G - 170), radius=10, fill=(120, 80, 40))   # open pothi in his hands
+    for i, kx in enumerate((150, 600)): kneeling(d, kx, G, 0.8, S, bow=0.25)   # disciples
+    woman(d, 860, G, 0.85, S)   # Sujata
+    return img
+def scene_court():   # King Janaka's court: pillared hall, the king on a raised seat, a scholar standing, another led away to the water
+    img = Image.fromarray(np.full((H, W, 3), (40, 20, 10), np.uint8)); img = add_glow(img, 540, 760, 460, (120, 70, 24)); d = ImageDraw.Draw(img)
+    G = 1280; S = (10, 5, 3)
+    d.rectangle((0, 300, W, 360), fill=S)
+    for xx in (90, 300, 780, 990):   # carved pillars
+        d.rectangle((xx - 26, 360, xx + 26, G), fill=S)
+        for yy in (420, G - 80): d.rectangle((xx - 40, yy, xx + 40, yy + 30), fill=S)
+    d.rectangle((400, G - 170, 680, G), fill=S)   # raised seat
+    d.rounded_rectangle((470, G - 470, 610, G - 170), radius=60, fill=S)   # throne back
+    person(d, 540, G - 170, 0.85, 1, 0, S); d.polygon([(510, G - 455), (540, G - 500), (570, G - 455)], fill=S)   # the king with a crown
+    person(d, 250, G, 0.95, 1, 0, S, arm_up=True)   # Bandi, arguing
+    d.rectangle((0, G, W, H), fill=S)
+    d.rectangle((760, G - 20, W, G + 10), fill=(40, 70, 90))   # the water at the side of the hall
+    for k in range(4): d.line((780 + k * 60, G - 8, 820 + k * 60, G - 8), fill=(120, 160, 180), width=3)
+    person(d, 880, G - 10, 0.7, -1, 0.3, S)   # the defeated rishi led to the water
+    return img
+def scene_lap():   # the ashram yard by day: old Uddalaka seated, two boys, one pulling the other away
+    img = sky((200, 140, 80), (90, 50, 26), stars=0); d = ImageDraw.Draw(img)
+    G = 1290; S = (14, 8, 5)
+    d.rectangle((0, G, W, H), fill=S)
+    tree(d, 120, G, 900, S); hut(d, 900, G + 10, 280, S)
+    kneeling(d, 470, G, 1.35, S, bow=0.0)   # Uddalaka seated
+    d.polygon([(450, G - 280), (480, G - 280), (465, G - 210)], fill=S)   # beard
+    person(d, 640, G, 0.55, -1, 0.2, S, arm_up=True)   # Shvetaketu pulling
+    sx, sy = 590, G - 40   # Ashtavakra: small, bent figure stepping off the lap
+    d.ellipse((sx - 16, sy - 150, sx + 16, sy - 118), fill=S)
+    d.line([(sx, sy - 118), (sx - 14, sy - 90), (sx + 6, sy - 60), (sx - 8, sy - 30)], fill=S, width=26, joint="curve")
+    d.line((sx - 8, sy - 30, sx - 30, sy + 40), fill=S, width=14); d.line((sx - 8, sy - 30, sx + 18, sy + 40), fill=S, width=14)
+    return img
+def boy_bent(d, x, G, s, S):   # a small boy with a bent body and a staff, standing straight-backed in spirit
+    d.ellipse((x - 18 * s, G - 230 * s, x + 18 * s, G - 194 * s), fill=S)
+    d.line([(x, G - 194 * s), (x - 16 * s, G - 160 * s), (x + 8 * s, G - 120 * s), (x - 10 * s, G - 80 * s)], fill=S, width=int(30 * s), joint="curve")
+    d.line((x - 10 * s, G - 80 * s, x - 34 * s, G), fill=S, width=int(15 * s)); d.line((x - 10 * s, G - 80 * s, x + 20 * s, G), fill=S, width=int(15 * s))
+    d.line((x + 10 * s, G - 170 * s, x + 46 * s, G - 120 * s), fill=S, width=int(12 * s))   # arm to the staff
+    d.line((x + 46 * s, G - 250 * s, x + 46 * s, G), fill=S, width=int(9 * s))   # staff
+def scene_gate():   # the palace gate at the sacrifice: a tall guard with a spear stops the small bent boy; Shvetaketu behind
+    img = sky((170, 84, 40), (40, 18, 10), stars=0); img = add_glow(img, 600, 900, 260, (150, 80, 30)); d = ImageDraw.Draw(img)
+    G = 1300; S = (12, 6, 4)
+    d.rectangle((0, 560, W, G), fill=(34, 16, 8)); d.rectangle((0, 520, W, 560), fill=S)
+    d.rounded_rectangle((420, 700, 780, G), radius=180, fill=(200, 120, 50))   # lit gateway
+    for xx in (380, 820): d.rectangle((xx - 34, 520, xx + 34, G), fill=S)
+    d.polygon([(330, 520), (600, 360), (870, 520)], fill=S)
+    d.rectangle((0, G, W, H), fill=S)
+    person(d, 640, G, 1.25, -1, 0, S)   # guard
+    d.line((560, G - 470, 560, G), fill=S, width=10); d.polygon([(545, G - 470), (560, G - 530), (575, G - 470)], fill=S)   # spear
+    boy_bent(d, 330, G, 1.3, S)   # Ashtavakra
+    person(d, 160, G, 0.6, 1, 0, S)   # Shvetaketu
+    return img
+def scene_face():   # inside the court: the small boy alone on the floor facing the tall scholar Bandi; the king far behind
+    img = Image.fromarray(np.full((H, W, 3), (30, 14, 8), np.uint8)); img = add_glow(img, 540, 900, 500, (110, 60, 22)); d = ImageDraw.Draw(img)
+    G = 1290; S = (8, 4, 3)
+    for xx in (80, 1000): d.rectangle((xx - 30, 300, xx + 30, G), fill=S)
+    d.rectangle((0, 260, W, 310), fill=S)
+    d.rounded_rectangle((480, 620, 600, 860), radius=50, fill=(20, 10, 6))   # the king far behind
+    d.rectangle((0, G, W, H), fill=S)
+    for k in range(5): d.line((0, G + 20 + k * 30, W, G + 20 + k * 30), fill=(24, 12, 6), width=2)
+    person(d, 780, G, 1.5, -1, 0, S)   # Bandi, tall
+    boy_bent(d, 300, G, 1.25, S)   # Ashtavakra, facing him
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1756,7 +1832,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "Ե": scene_train12, "Զ": scene_new_ticket,   # last coach Part 3 (Greek/Cyrillic taken, use Armenian)
           "τ": scene_golconda, "υ": scene_fatehgate, "φ": scene_balahissar, "ρ": scene_diamonds, "σ": scene_siege,   # Golconda (Bharat reel 10)
           "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor,   # Nachiketa part 2 (Bharat reel 11)
-          "Ж": scene_gopuram, "Д": scene_goldvault, "Щ": scene_serpentdoor}   # Padmanabhaswamy Vault B (Bharat reel 12); Greek capitals clash with Dastak, use Cyrillic
+          "Ж": scene_gopuram, "Д": scene_goldvault, "Щ": scene_serpentdoor,   # Padmanabhaswamy Vault B (Bharat reel 12); Greek capitals clash with Dastak, use Cyrillic
+          "Б": scene_kahoda, "Ю": scene_court, "Я": scene_lap, "Ч": scene_gate, "Ш": scene_face}   # Ashtavakra part 1 (Bharat reel 13)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
