@@ -120,7 +120,18 @@ more person (e.g. the train's guard), introduced with his relation.
 - Toolkit note: Part 2 scenes "Φ" seat 13 with folded coat, "Ψ" MOHAN name plate, "Ω" watch (hands run backwards per frame),
   "Υ" empty coat rising (per frame).
 
-## Next run: Series 5 Part 3 (आख़िरी डिब्बा), the final part. Shubham has still not decided on the intro (no-intro recommended Monday).
+- Part 3 FINAL (scheduled 17 Dec 2026, 8:30 PM via Buffer, reels/reel_15.mp4, stories/part15.json; intro on; 59.1 s, speed 1.1):
+  The empty coat writes "भागो" on the fogged window; Amma's face is only darkness; the coat tears Vinod's 1978 ticket, a knock
+  brings the door back and guard Sharma ji pulls him out; the train is 12 coaches again. Twist: Amma was never Mohan's mother;
+  every year on this night she keeps one TT in a black coat as her "son". Mohan (stuck for years) saved Vinod. Sting: next
+  morning a new ticket in Vinod's pocket: 15 Dec next year, seat 13. Series 5 complete.
+- Toolkit note: Part 3 scenes use Armenian keys "Ա" fog window, "Բ" Amma void, "Գ" torn ticket, "Դ" door back,
+  "Ե" 12-coach train at dawn, "Զ" new 2027 ticket. Subtitle chunks never leave a line's last word alone.
+- Voice notes (Shubham, 17 Dec): say फँसा as "fasa": use "फ़सा" in the tts field. Keep a short sentence like
+  "अम्मा मोहन की माँ थीं ही नहीं।" as its own line so its last word is not split off.
+
+## Next run: start Series 6 (new story, Part 1). Vary from trains: pick a new setting, protagonist and ghost type.
+Shubham has still not decided on the intro (no-intro recommended Monday).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
