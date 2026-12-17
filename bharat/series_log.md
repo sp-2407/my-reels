@@ -53,13 +53,17 @@ Next reel type: look at the last entry below and pick the other type.
   Status: approved 16 Dec 2026, scheduled in Buffer for 16 Dec 2026, 7:30 PM IST (7 PM slot too close at approval). New scenes Ж (gopuram), Д (gold vault), Щ (cobra door);
   Cyrillic keys because Dastak reel 14 already took Ω Φ Ψ.
 
-## Next mythology part: none open (Nachiketa finished in reel 11). Pick a new story from the mythology ideas below. Check the source first.
-Reel 03 ended asking who saved the snakes at Janamejaya's sarpa satra. Natural next mythology reel: Astika (son of rishi
-Jaratkaru and the Naga woman Jaratkaru, Vasuki's sister) stops the snake sacrifice (Adi Parva, Astika sub-parva). Check the source first.
+- Reel 13 — पौराणिक कथा — अष्टावक्र, भाग 1 (Mahabharata, Vana Parva, sections 132–133, Ganguli translation). Status: approved 17 Dec 2026,
+  scheduled in Buffer for 17 Dec 2026, 7:00 PM IST. Unborn child corrects Kahoda's Veda recitation, is cursed to be bent in eight places; Kahoda is defeated
+  by Bandi (Vandin) at Janaka's court and drowned; at twelve, Shvetaketu says "not your father's lap", Sujata tells the truth; the gatekeeper stops him,
+  "not white hair but knowledge makes one great". Ends with the boy facing Bandi. New scenes Б (recitation), Ю (court), Я (lap), Ч (gate), Ш (facing Bandi).
+
+## Next mythology part: अष्टावक्र, भाग 2 (Vana Parva 133–134): Janaka's riddles, the debate with Bandi (number riddles one to thirteen),
+Bandi revealed as Varuna's son, Kahoda returns from Varuna's sacrifice, bathing in the Samanga river straightens Ashtavakra's limbs. Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
-2. अष्टावक्र — the boy who corrected his father while still in the womb, and his debate in King Janaka's court.
+2. अष्टावक्र (in progress, reel 13) — the boy who corrected his father while still in the womb, and his debate in King Janaka's court.
 3. ~~नचिकेता और यमराज~~ — done (reels 09, 11).
 4. सावित्री का चौथा वरदान — how Savitri won Satyavan back with a clever boon (Mahabharata, Vana Parva).
 5. रावण का शिव तांडव स्तोत्र — why Ravana lifted Kailash and what happened next (Uttara Kanda tradition).
