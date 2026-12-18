@@ -130,7 +130,19 @@ more person (e.g. the train's guard), introduced with his relation.
 - Voice notes (Shubham, 17 Dec): say फँसा as "fasa": use "फ़सा" in the tts field. Keep a short sentence like
   "अम्मा मोहन की माँ थीं ही नहीं।" as its own line so its last word is not split off.
 
-## Next run: start Series 6 (new story, Part 1). Vary from trains: pick a new setting, protagonist and ghost type.
+## Series 6: नानी का संदूक (Nani's Trunk) — 3 parts
+Characters: Pooja (granddaughter visiting her Nani's village in the winter holidays, main), Pooja's Nani, the faceless man
+in a white kurta in every family photo.
+- Part 1 (scheduled 18 Dec 2026, 9:30 PM via Buffer (8:30 PM had passed when approved), reels/reel_16.mp4, stories/part16.json;
+  intro on; 58.1 s, speed 1.1): Nani's old iron trunk, padlock tied with red thread; Nani: never open it. At night Pooja opens it:
+  family photos from 60 years ago to last month; in every one a man in a white kurta with a blurred face stands at the back, a
+  little closer in each newer photo. In last month's birthday photo he stands right behind Pooja, his hand on her shoulder.
+  A knock: Nani's voice outside, "Pooja, open the door", but Nani is asleep next to her. Planted clues for Parts 2-3: the red
+  thread on the lock, the man's blurred face, his hand on her shoulder (threat or protector?), which Nani is real.
+- Toolkit note: Series 6 scenes use Armenian keys "Է" closed trunk, "Ը" open trunk + Pooja, "Թ" four photos (man closer
+  each time), "Ժ" birthday photo, "Ի" Nani asleep + door with light under it. Keep figures above y≈1300 (subtitle band).
+
+## Next run: Series 6 Part 2 (escalation): who is at the door, who is the man in the photos. Recap Pooja + Nani in line 1.
 Shubham has still not decided on the intro (no-intro recommended Monday).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
