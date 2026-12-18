@@ -58,6 +58,12 @@ Next reel type: look at the last entry below and pick the other type.
   by Bandi (Vandin) at Janaka's court and drowned; at twelve, Shvetaketu says "not your father's lap", Sujata tells the truth; the gatekeeper stops him,
   "not white hair but knowledge makes one great". Ends with the boy facing Bandi. New scenes Б (recitation), Ю (court), Я (lap), Ч (gate), Ш (facing Bandi).
 
+- Reel 14 — इतिहास — भानगढ़ का किला (Alwar district, Rajasthan, edge of Sariska; founded 1573 by Raja Bhagwant Das of Amer for his son Madho Singh,
+  younger brother of Man Singh I; deserted after the 1783 famine; ASI board bans entry before sunrise and after sunset, said to be for safety; sadhu-shadow
+  and princess Ratnavati/tantrik stories told as लोककथा, tantrik left unnamed as sources differ). Sources: Wikipedia "Bhangarh", Patrika, Culture Trip.
+  Status: approved 18 Dec 2026, scheduled in Buffer for 18 Dec 2026, 9:45 PM IST (7 PM slot had passed at approval). Voice fix: सेनापति -> tts सेना-पति.
+  New scenes Ц (ASI board), Й (palace ruin), Ъ (bazaar), Л (sadhu legend), Э (Ratnavati legend).
+
 ## Next mythology part: अष्टावक्र, भाग 2 (Vana Parva 133–134): Janaka's riddles, the debate with Bandi (number riddles one to thirteen),
 Bandi revealed as Varuna's son, Kahoda returns from Varuna's sacrifice, bathing in the Samanga river straightens Ashtavakra's limbs. Check the source first.
 
@@ -74,7 +80,7 @@ Bandi revealed as Varuna's son, Kahoda returns from Varuna's sacrifice, bathing 
 10. ऋषि दधीचि — the rishi who gave his bones to make the vajra.
 
 ## Ideas — history (verify facts by web search first)
-1. भानगढ़ का किला — what is documented vs the local legend (ASI board, timings).
+1. ~~भानगढ़ का किला~~ — done (reel 14).
 2. ~~पद्मनाभस्वामी मंदिर का वॉल्ट B~~ — done (reel 12).
 3. कोहिनूर का सफ़र — from the Kakatiya mines to the Tower of London.
 4. ~~रूपकुंड झील के कंकाल~~ — done (reel 04).
