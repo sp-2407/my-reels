@@ -1885,6 +1885,82 @@ def scene_nani_asleep():   # Pooja turns: Nani lies asleep on the charpai under 
     d.polygon([(200, 1090), (700, 1030), (860, 1090)], fill=(92, 68, 50)); d.ellipse((140, 1020, 240, 1090), fill=(185, 180, 172))   # quilt, white-haired head
     S = (3, 2, 2); d.ellipse((400, 760, 480, 850), fill=S); d.polygon([(370, 850), (510, 850), (540, 1080), (340, 1080)], fill=S)   # Pooja sitting up, frozen
     return img
+# ---------- Bharat reel 14: Bhangarh fort ----------
+def aravalli(d, G, col, top=860):   # low rolling Aravalli hills behind the town
+    pts = [(-40, G)] + [(x, top + 120 * math.sin(x / 170.0) + 60 * math.sin(x / 61.0)) for x in range(-40, W + 80, 40)] + [(W + 40, G)]
+    d.polygon(pts, fill=col)
+def ruin_palace(d, cx, base, s, S, lit=None):   # the roofless multi-storey palace on the slope: stacked broken walls, empty arches
+    for k, (w, h) in enumerate(((520, 170), (420, 150), (300, 140), (170, 110))):
+        y1 = base - k * 150 * s; y0 = y1 - h * s; x0, x1 = cx - w * s / 2, cx + w * s / 2
+        d.rectangle((x0, y0, x1, y1), fill=S)
+        for j in range(int(w / 70)):   # broken top edge
+            if (j + k) % 3: d.rectangle((x0 + j * 70 * s, y0 - 22 * s, x0 + j * 70 * s + 40 * s, y0), fill=S)
+        if lit:
+            for xx in range(int(x0 + 30 * s), int(x1 - 30 * s), int(70 * s)):
+                d.rounded_rectangle((xx, y0 + 34 * s, xx + 32 * s, y1 - 18 * s), radius=int(16 * s), fill=lit)
+def ruin_row(d, x0, x1, base, S, h=120):   # a ruined bazaar row: roofless shop walls of uneven height
+    for i, xx in enumerate(range(x0, x1, 90)):
+        hh = h * (0.55 + 0.45 * ((i * 37) % 5) / 4)
+        d.rectangle((xx, base - hh, xx + 70, base), fill=S)
+        d.rectangle((xx + 70, base - hh * 0.4, xx + 90, base), fill=S)
+def scene_bhangarh_board():   # dusk: a stone notice board in front of the ruined palace on the hill
+    img = sky((170, 82, 40), (40, 16, 10), stars=0); img = add_glow(img, 760, 900, 220, (150, 70, 20)); d = ImageDraw.Draw(img)
+    S = (18, 9, 5); G = 1330
+    aravalli(d, G, (60, 28, 16), 900); ruin_palace(d, 760, 1060, 0.8, (34, 16, 9))
+    d.rectangle((0, G, W, H), fill=S)
+    d.rectangle((150, 1000, 175, G), fill=S); d.rectangle((585, 1000, 610, G), fill=S)   # posts
+    d.rectangle((110, 560, 650, 1010), fill=(26, 14, 8)); d.rectangle((126, 576, 634, 994), fill=(214, 196, 160))
+    d.text((380, 650), "चेतावनी", fill=(150, 20, 10), font=_font(70, "Noto Sans Devanagari:bold"), anchor="mm")
+    for k, t in enumerate(("सूर्योदय से पहले और", "सूर्यास्त के बाद", "प्रवेश वर्जित है")):
+        d.text((380, 770 + k * 76), t, fill=(30, 20, 12), font=_font(52, "Noto Sans Devanagari:bold"), anchor="mm")
+    for x in (900, 1030): tree(d, x, G + 4, 280, S)
+    return img
+def scene_bhangarh_town():   # golden afternoon: the palace ruin on the slope of the hills, broken town walls below
+    img = sky((214, 140, 70), (90, 44, 20), stars=0); img = add_glow(img, 240, 520, 200, (160, 100, 40)); d = ImageDraw.Draw(img)
+    S = (26, 12, 6); G = 1330
+    aravalli(d, G, (82, 40, 20), 760); aravalli(d, G, (52, 24, 12), 980)
+    ruin_palace(d, 620, 1100, 1.0, S, lit=(140, 80, 34))
+    ruin_row(d, 0, W, G, S, 150); d.rectangle((0, G, W, H), fill=S)
+    for x in (80, 1000): tree(d, x, G + 4, 260, S)
+    return img
+def scene_bhangarh_bazaar():   # the old bazaar street: two rows of roofless shops leading to the palace, a temple shikhara at the side
+    img = sky((180, 110, 60), (70, 34, 18), stars=0); d = ImageDraw.Draw(img)
+    S = (24, 12, 6); G = 1330; vx, vy = 540, 980
+    aravalli(d, vy, (70, 34, 18), 760); ruin_palace(d, vx, vy, 0.55, (44, 22, 12))
+    d.polygon([(0, G), (W, G), (vx + 40, vy), (vx - 40, vy)], fill=(96, 60, 32))   # street
+    for side in (-1, 1):
+        for k in range(6):
+            f0, f1 = k / 6, (k + 0.75) / 6
+            xa = vx + side * (60 + (500 - 60) * (1 - f0) ** 1.6); xb = vx + side * (60 + (500 - 60) * (1 - f1) ** 1.6)
+            ya, yb = G - (G - vy) * f0, G - (G - vy) * f1
+            ha, hb = 360 * (1 - f0) + 40, 360 * (1 - f1) + 40
+            d.polygon([(xa, ya), (xb, yb), (xb, yb - hb * (0.7 + 0.3 * (k % 2))), (xa, ya - ha)], fill=S)
+    shikhara(d, 900, 1000, 120, 300, (34, 18, 10))
+    d.rectangle((0, G, W, H), fill=S)
+    return img
+def scene_bhangarh_sadhu():   # the legend: the palace on the hill throws a long shadow down onto a small hut; a sadhu sits outside it
+    img = sky((200, 96, 44), (60, 22, 12), stars=0); img = add_glow(img, 160, 820, 200, (170, 80, 24)); d = ImageDraw.Draw(img)
+    S = (16, 8, 4); G = 1330
+    aravalli(d, G, (66, 30, 16), 900)
+    d.polygon([(0, G), (0, 1120), (260, 1060), (420, G)], fill=(40, 18, 10))   # hill where the palace stands
+    ruin_palace(d, 230, 1080, 0.7, S, lit=(160, 84, 30))
+    d.polygon([(380, 1080), (W, 1160), (W, G), (330, G)], fill=(30, 12, 6))   # the long shadow across the ground
+    d.rectangle((0, G, W, H), fill=S)
+    hut(d, 830, G, 180, S); sage(d, 980, G, 0.6, S)
+    return img
+def scene_bhangarh_princess():   # the legend: the princess on a palace terrace, a bottle falling, a boulder on the slope below; a dark figure at the foot
+    img = sky((60, 36, 70), (18, 10, 18), stars=90); img = moon(img, 820, 360, 70); d = ImageDraw.Draw(img)
+    S = (8, 5, 8); G = 1330
+    d.rectangle((60, 760, 520, G), fill=S)   # palace wall
+    for xx in range(60, 520, 60): d.rectangle((xx, 730, xx + 34, 760), fill=S)
+    for xx in (140, 300, 440): d.rounded_rectangle((xx - 30, 900, xx + 30, 1040), radius=30, fill=(110, 70, 40))
+    woman(d, 300, 730, 0.75, S)
+    d.ellipse((560, 840, 600, 890), fill=(160, 120, 200)); d.rectangle((572, 820, 588, 842), fill=(160, 120, 200))   # the glass bottle in the air
+    d.polygon([(520, G), (W, 1060), (W, G)], fill=(14, 9, 12))   # slope
+    d.ellipse((760, 960, 960, 1150), fill=S)   # boulder
+    person(d, 640, G, 0.7, -1, 0.4, S)   # the tantrik, small, below
+    d.rectangle((0, G, W, H), fill=S)
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -1913,7 +1989,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor,   # Nachiketa part 2 (Bharat reel 11)
           "Ж": scene_gopuram, "Д": scene_goldvault, "Щ": scene_serpentdoor,   # Padmanabhaswamy Vault B (Bharat reel 12); Greek capitals clash with Dastak, use Cyrillic
           "Б": scene_kahoda, "Ю": scene_court, "Я": scene_lap, "Ч": scene_gate, "Ш": scene_face,   # Ashtavakra part 1 (Bharat reel 13)
-          "Է": scene_trunk, "Ը": scene_trunk_open, "Թ": scene_photos, "Ժ": scene_bday_photo, "Ի": scene_nani_asleep}   # Nani's trunk (Dastak Series 6)
+          "Է": scene_trunk, "Ը": scene_trunk_open, "Թ": scene_photos, "Ժ": scene_bday_photo, "Ի": scene_nani_asleep,   # Nani's trunk (Dastak Series 6)
+          "Ц": scene_bhangarh_board, "Й": scene_bhangarh_town, "Ъ": scene_bhangarh_bazaar, "Л": scene_bhangarh_sadhu, "Э": scene_bhangarh_princess}   # Bhangarh (Bharat reel 14)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
