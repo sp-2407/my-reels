@@ -1806,6 +1806,48 @@ def scene_face():   # inside the court: the small boy alone on the floor facing 
     person(d, 780, G, 1.5, -1, 0, S)   # Bandi, tall
     boy_bent(d, 300, G, 1.25, S)   # Ashtavakra, facing him
     return img
+def scene_count():   # the debate: a rising arc of thirteen lamps above the small boy and tall Bandi; the thirteenth burns brightest
+    img = Image.fromarray(np.full((H, W, 3), (26, 12, 7), np.uint8)); img = add_glow(img, 540, 1000, 480, (100, 54, 20))
+    G = 1290; S = (8, 4, 3)
+    for k in range(13):
+        a = math.pi * (1 - k / 12.0); x = 540 + 420 * math.cos(a); y = 760 - 360 * math.sin(a)
+        img = add_glow(img, int(x), int(y), 70 if k < 12 else 150, (200, 130, 40) if k < 12 else (255, 200, 90))
+        dd = ImageDraw.Draw(img); r = 12 if k < 12 else 20
+        dd.ellipse((x - r, y - r * 2, x + r, y + r), fill=(255, 210, 120))
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, G, W, H), fill=S)
+    person(d, 760, G, 1.35, -1, 0, S, arm_up=True)   # Bandi
+    boy_bent(d, 320, G, 1.2, S)   # Ashtavakra
+    return img
+def person_in_water(img, x, G, s, cut, col, **kw):   # a standing silhouette cut off at the waterline y=cut (no cover box)
+    m = Image.new("L", (W, H), 0); person(ImageDraw.Draw(m), x, G, s, col=255, **kw)
+    ImageDraw.Draw(m).rectangle((0, cut, W, H), fill=0); img.paste(col, (0, 0), m); return ImageDraw.Draw(img)
+def scene_varuna_sea():   # dawn by the sea: a radiant figure (Kahoda) rising from the waves; Bandi walking into the water; the boy on the shore
+    img = sky((210, 120, 60), (60, 28, 14), stars=0); img = add_glow(img, 560, 760, 260, (255, 190, 110)); d = ImageDraw.Draw(img)
+    hz = 820; S = (10, 6, 4)
+    d.rectangle((0, hz, W, H), fill=(30, 40, 56))
+    for k in range(14): yy = hz + 20 + k * 34; d.line((40 + (k * 53) % 200, yy, 1040 - (k * 37) % 200, yy), fill=(90, 110, 130), width=3)
+    img = add_glow(img, 560, 980, 200, (220, 180, 120)); d = ImageDraw.Draw(img)
+    d = person_in_water(img, 560, 1060, 0.9, 1040, (40, 30, 24))   # Kahoda rising from the water
+    for k in range(3): d.arc((460 - k * 40, 1020 - k * 10, 660 + k * 40, 1060 + k * 10), 0, 180, fill=(200, 200, 210), width=3)
+    d = person_in_water(img, 860, 1150, 0.8, 1130, S, lantern_side=-1, leg=0.2)   # Bandi walking into the sea
+    d.arc((800, 1115, 920, 1145), 0, 180, fill=(140, 160, 180), width=3)
+    d.polygon([(0, 1330), (0, 1250), (420, 1300), (W, 1360), (W, H), (0, H)], fill=S)   # shore
+    boy_bent(d, 220, 1310, 1.2, S)
+    return img
+def scene_samanga():   # sunrise over the river Samanga: the boy stands straight in the water, light around him; his father on the bank
+    img = sky((230, 160, 80), (110, 60, 30), stars=0); img = add_glow(img, 540, 700, 220, (255, 220, 150)); d = ImageDraw.Draw(img)
+    S = (14, 8, 5); wl = 1050
+    d.polygon([(0, 900), (300, 820), (700, 880), (W, 800), (W, wl), (0, wl)], fill=(80, 46, 24))   # far bank
+    d.rectangle((0, wl, W, H), fill=(60, 70, 80))
+    for k in range(12): yy = wl + 30 + k * 40; d.line((100 + (k * 61) % 160, yy, 980 - (k * 43) % 160, yy), fill=(200, 170, 120), width=3)
+    img = add_glow(img, 540, 1050, 230, (255, 210, 130)); d = ImageDraw.Draw(img)
+    d = person_in_water(img, 540, 1200, 0.75, 1160, S, arm_up=True)   # Ashtavakra, now straight
+    for k in range(3): d.ellipse((480 - k * 45, 1148 - k * 8, 600 + k * 45, 1172 + k * 8), outline=(240, 210, 150), width=3)
+    d.polygon([(0, 1500), (0, 1350), (300, 1420), (380, 1550), (380, H), (0, H)], fill=S)   # near bank
+    kneeling(d, 170, 1430, 1.0, S, bow=0.0)   # Kahoda watching
+    tree(d, 60, 1400, 700, S)
+    return img
 # ---------- नानी का संदूक (Dastak Series 6): Pooja, her grandmother (नानी), the old iron trunk of family photos ----------
 def nani_room(glow=(70, 46, 22)):   # Nani's village room at night: plastered wall, wooden beam, a small window, a diya glow
     y = np.linspace(0, 1, H)[:, None]
@@ -2029,6 +2071,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor,   # Nachiketa part 2 (Bharat reel 11)
           "Ж": scene_gopuram, "Д": scene_goldvault, "Щ": scene_serpentdoor,   # Padmanabhaswamy Vault B (Bharat reel 12); Greek capitals clash with Dastak, use Cyrillic
           "Б": scene_kahoda, "Ю": scene_court, "Я": scene_lap, "Ч": scene_gate, "Ш": scene_face,   # Ashtavakra part 1 (Bharat reel 13)
+          "Ы": scene_count, "Ё": scene_varuna_sea, "Ь": scene_samanga,   # Ashtavakra part 2 (Bharat reel 15)
           "Է": scene_trunk, "Ը": scene_trunk_open, "Թ": scene_photos, "Ժ": scene_bday_photo, "Ի": scene_nani_asleep,
           "Լ": scene_no_shadow, "Խ": scene_photo_point, "Ծ": scene_latch, "Կ": scene_nani_wakes, "Հ": scene_thread_snap,   # Nani's trunk Part 2
           "Ц": scene_bhangarh_board, "Й": scene_bhangarh_town, "Ъ": scene_bhangarh_bazaar, "Л": scene_bhangarh_sadhu, "Э": scene_bhangarh_princess}   # Bhangarh (Bharat reel 14)
