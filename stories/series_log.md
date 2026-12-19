@@ -142,7 +142,16 @@ in a white kurta in every family photo.
 - Toolkit note: Series 6 scenes use Armenian keys "Է" closed trunk, "Ը" open trunk + Pooja, "Թ" four photos (man closer
   each time), "Ժ" birthday photo, "Ի" Nani asleep + door with light under it. Keep figures above y≈1300 (subtitle band).
 
-## Next run: Series 6 Part 2 (escalation): who is at the door, who is the man in the photos. Recap Pooja + Nani in line 1.
+- Part 2 (scheduled 19 Dec 2026, 8:30 PM via Buffer, reels/reel_17.mp4, stories/part17.json; intro on; 55.5 s, speed 1.1):
+  Knock again; Nani's voice outside, crying: "the one next to you is not me". In the diya light the sleeping Nani has no shadow.
+  In the birthday photo the man's hand has left Pooja's shoulder and points at the door. Pooja reaches for the latch; the Nani in
+  bed sits up: "don't open it, the one outside tied the red thread on the trunk". The red thread snaps by itself.
+  Open threads for Part 3: which Nani is real (bed-Nani has no shadow; red thread = protection, now broken = something released),
+  the man in white pointing to the door (protector? e.g. Pooja's late Nana), state the twist plainly in one line.
+- Toolkit note: Part 2 scenes "Լ" no shadow, "Խ" photo with pointing arm (photo(point=True)), "Ծ" Pooja at the latch,
+  "Կ" Nani sits up with pale eyes, "Հ" trunk with snapped thread (trunk(snapped=True)).
+
+## Next run: Series 6 Part 3 FINAL (twist + ending). Recap Pooja + two Nanis + snapped thread in line 1.
 Shubham has still not decided on the intro (no-intro recommended Monday).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
