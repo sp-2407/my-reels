@@ -1815,7 +1815,7 @@ def nani_room(glow=(70, 46, 22)):   # Nani's village room at night: plastered wa
     d.rectangle((790, 470, 960, 680), fill=(10, 12, 20)); d.line((875, 470, 875, 680), fill=(30, 22, 14), width=8)
     d.line((790, 575, 960, 575), fill=(30, 22, 14), width=8)
     return add_glow(img, 220, 1220, 360, glow)
-def trunk(d, cx, base, w, h, open_lid=False):   # an old rusty iron trunk with metal bands, a padlock tied with red thread
+def trunk(d, cx, base, w, h, open_lid=False, snapped=False):   # an old rusty iron trunk with metal bands, a padlock tied with red thread
     x0, x1, top = cx - w // 2, cx + w // 2, base - h
     d.rectangle((x0, top, x1, base), fill=(38, 30, 24))
     for bx in (x0 + 60, cx, x1 - 60): d.rectangle((bx - 14, top, bx + 14, base), fill=(58, 44, 30))
@@ -1826,8 +1826,12 @@ def trunk(d, cx, base, w, h, open_lid=False):   # an old rusty iron trunk with m
     else:
         d.rectangle((x0 - 10, top - 40, x1 + 10, top + 20), fill=(46, 36, 28))
         d.rectangle((cx - 34, top + 10, cx + 34, top + 90), fill=(120, 96, 50)); d.arc((cx - 26, top - 30, cx + 26, top + 30), 180, 360, fill=(120, 96, 50), width=10)
-        d.line((cx - 60, top + 40, cx + 60, top + 70), fill=(170, 20, 20), width=7); d.line((cx - 50, top + 75, cx + 55, top + 35), fill=(170, 20, 20), width=7)
-        d.line((cx + 50, top + 60, cx + 70, top + 120), fill=(170, 20, 20), width=5)
+        if snapped:   # two loose ends hanging from the lock, cut pieces on the floor
+            d.line((cx - 30, top + 50, cx - 70, top + 160), fill=(190, 24, 24), width=6); d.line((cx + 30, top + 50, cx + 60, top + 150), fill=(190, 24, 24), width=6)
+            d.line((cx - 160, base + 2, cx - 60, base - 8), fill=(190, 24, 24), width=5); d.line((cx + 90, base - 4, cx + 180, base + 4), fill=(190, 24, 24), width=5)
+        else:
+            d.line((cx - 60, top + 40, cx + 60, top + 70), fill=(170, 20, 20), width=7); d.line((cx - 50, top + 75, cx + 55, top + 35), fill=(170, 20, 20), width=7)
+            d.line((cx + 50, top + 60, cx + 70, top + 120), fill=(170, 20, 20), width=5)
 def scene_trunk():   # the closed trunk by the wall, padlock tied with red thread, diya glowing beside it
     img = nani_room(); d = ImageDraw.Draw(img)
     trunk(d, 560, 1300, 560, 300); d.ellipse((190, 1260, 270, 1300), fill=(80, 50, 20)); d.ellipse((222, 1225, 238, 1258), fill=(255, 200, 110))
@@ -1841,7 +1845,7 @@ def scene_trunk_open():   # midnight: the lid is up, photos spill out, Pooja kne
     S = (3, 2, 2); d.ellipse((120, 980, 200, 1065), fill=S); d.polygon([(90, 1070), (220, 1070), (260, 1260), (60, 1260)], fill=S)
     d.line((200, 1100, 280, 1030), fill=S, width=22)
     return add_glow(img, 420, 1010, 200, (60, 46, 24))
-def photo(w, h, n, man, sepia=True, birthday=False):   # one family photo; `man` = 0 (far, small) .. 1 (right behind), None = no man
+def photo(w, h, n, man, sepia=True, birthday=False, point=False):   # one family photo; `man` = 0 (far, small) .. 1 (right behind), None = no man
     bg = (150, 128, 92) if sepia else (120, 104, 96)
     p = Image.new("RGB", (w, h), (236, 228, 210)); pd = ImageDraw.Draw(p); pd.rectangle((14, 14, w - 15, h - 15), fill=bg)
     fam = (54, 40, 28) if sepia else (40, 34, 40)
@@ -1859,7 +1863,10 @@ def photo(w, h, n, man, sepia=True, birthday=False):   # one family photo; `man`
         pd.ellipse((x - 48, h * 0.04, x + 48, h * 0.19), fill=(196, 192, 186))
         pd.ellipse((x - hs * 0.32, h - 15 - hs * 2.6, x + hs * 0.32, h - 15 - hs * 1.9), fill=(60, 30, 40))
         pd.polygon([(x - hs * 0.55, h - 15 - hs * 1.85), (x + hs * 0.55, h - 15 - hs * 1.85), (x + hs * 0.7, h - 15), (x - hs * 0.7, h - 15)], fill=(140, 40, 60))
-        pd.rounded_rectangle((x + hs * 0.2, h - 15 - hs * 1.95, x + hs * 0.6, h - 15 - hs * 1.7), radius=10, fill=(214, 210, 200))   # the hand
+        if point:   # the hand has left her shoulder: a pale arm points out of the photo, toward the door
+            pd.line((x + 60, h * 0.26, w - 15, h * 0.34), fill=(214, 210, 200), width=26)
+        else:
+            pd.rounded_rectangle((x + hs * 0.2, h - 15 - hs * 1.95, x + hs * 0.6, h - 15 - hs * 1.7), radius=10, fill=(214, 210, 200))   # the hand
         pd.rectangle((x - 70, h - 90, x + 70, h - 15), fill=(230, 200, 160)); pd.line((x, h - 130, x, h - 90), fill=(250, 240, 200), width=5)
         pd.ellipse((x - 8, h - 150, x + 8, h - 126), fill=(255, 190, 80))
     if man is not None or birthday:   # the man's face is a smudge, never sharp
@@ -1885,6 +1892,39 @@ def scene_nani_asleep():   # Pooja turns: Nani lies asleep on the charpai under 
     d.polygon([(200, 1090), (700, 1030), (860, 1090)], fill=(92, 68, 50)); d.ellipse((140, 1020, 240, 1090), fill=(185, 180, 172))   # quilt, white-haired head
     S = (3, 2, 2); d.ellipse((400, 760, 480, 850), fill=S); d.polygon([(370, 850), (510, 850), (540, 1080), (340, 1080)], fill=S)   # Pooja sitting up, frozen
     return img
+def scene_no_shadow():   # diya on the floor: Pooja's big shadow stretches up the wall; Nani asleep on the charpai casts none
+    img = nani_room((50, 34, 18)); d = ImageDraw.Draw(img)
+    S = (3, 2, 2); sh = (16, 11, 8)
+    d.ellipse((330, 360, 520, 560), fill=sh); d.polygon([(280, 560), (570, 560), (650, 1080), (200, 1080)], fill=sh)   # Pooja's shadow on the wall
+    d.rectangle((560, 1080, 1040, 1130), fill=(18, 13, 9)); d.line((580, 1130, 580, 1300), fill=(18, 13, 9), width=14); d.line((1020, 1130, 1020, 1300), fill=(18, 13, 9), width=14)
+    d.polygon([(640, 1090), (900, 1030), (1000, 1090)], fill=(92, 68, 50)); d.ellipse((570, 1020, 670, 1090), fill=(185, 180, 172))   # Nani: lit, but no shadow behind her
+    d.ellipse((380, 900, 450, 975), fill=S); d.polygon([(355, 975), (480, 975), (505, 1180), (330, 1180)], fill=S)   # Pooja sitting
+    d.ellipse((200, 1260, 280, 1300), fill=(80, 50, 20)); d.ellipse((232, 1225, 248, 1258), fill=(255, 200, 110))
+    return add_glow(img, 240, 1230, 300, (90, 60, 26))
+def scene_photo_point():   # the birthday photo again: the man's hand has left Pooja's shoulder; his arm points out of the photo, to the right
+    img = Image.fromarray(np.full((H, W, 3), (12, 9, 7), np.uint8)); img = add_glow(img, 540, 800, 460, (60, 42, 22))
+    p = photo(820, 640, 2, None, sepia=False, birthday=True, point=True).rotate(-3, expand=True, resample=Image.BICUBIC, fillcolor=(12, 9, 7))
+    img.paste(p, ((W - p.width) // 2, 440)); return img
+def scene_latch():   # Pooja at the door, her hand up at the latch; light under the door
+    img = nani_room((30, 22, 12)); img = add_glow(img, 640, 1290, 300, (100, 72, 36)); d = ImageDraw.Draw(img)
+    d.rectangle((380, 420, 900, 1300), fill=(14, 9, 6)); d.rectangle((400, 440, 880, 1284), fill=(62, 40, 22))
+    for i in range(5): d.line((440 + i * 90, 450, 440 + i * 90, 1280), fill=(44, 28, 15), width=5)
+    d.rectangle((400, 1284, 880, 1300), fill=(255, 210, 130)); d.rectangle((760, 840, 830, 870), fill=(120, 96, 56))   # light, latch
+    S = (3, 2, 2); d.ellipse((560, 740, 660, 850), fill=S); d.polygon([(520, 850), (700, 850), (740, 1300), (480, 1300)], fill=S)
+    d.line((680, 880, 770, 855), fill=S, width=26)   # her hand on the latch
+    return img
+def scene_nani_wakes():   # behind Pooja: Nani sits up on the charpai in the dark, quilt slipping, two pale eyes
+    img = nani_room((26, 18, 10)); d = ImageDraw.Draw(img)
+    d.rectangle((160, 1080, 920, 1130), fill=(18, 13, 9)); d.line((180, 1130, 180, 1300), fill=(18, 13, 9), width=16); d.line((900, 1130, 900, 1300), fill=(18, 13, 9), width=16)
+    S = (6, 4, 3); d.ellipse((462, 690, 608, 810), fill=(120, 116, 110)); d.ellipse((440, 760, 500, 830), fill=(110, 106, 100)); d.ellipse((570, 760, 630, 830), fill=(110, 106, 100))   # loose white hair
+    d.ellipse((482, 722, 588, 845), fill=S); d.polygon([(420, 840), (650, 840), (700, 1090), (370, 1090)], fill=S)   # sitting up
+    for ex in (510, 560): d.ellipse((ex - 9, 760, ex + 9, 774), fill=(230, 226, 210))
+    d.polygon([(250, 1090), (380, 1000), (720, 1040), (860, 1090)], fill=(70, 52, 38))   # quilt
+    return add_glow(img, 535, 770, 120, (26, 24, 22))
+def scene_thread_snap():   # the trunk: the red thread on the padlock has snapped, its ends falling
+    img = nani_room(); d = ImageDraw.Draw(img)
+    trunk(d, 560, 1300, 560, 300, snapped=True); d.ellipse((190, 1260, 270, 1300), fill=(80, 50, 20)); d.ellipse((222, 1225, 238, 1258), fill=(255, 200, 110))
+    return add_glow(img, 560, 1060, 160, (50, 8, 8))
 # ---------- Bharat reel 14: Bhangarh fort ----------
 def aravalli(d, G, col, top=860):   # low rolling Aravalli hills behind the town
     pts = [(-40, G)] + [(x, top + 120 * math.sin(x / 170.0) + 60 * math.sin(x / 61.0)) for x in range(-40, W + 80, 40)] + [(W + 40, G)]
@@ -1989,7 +2029,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ψ": scene_twopaths, "χ": scene_chariot, "ω": scene_razor,   # Nachiketa part 2 (Bharat reel 11)
           "Ж": scene_gopuram, "Д": scene_goldvault, "Щ": scene_serpentdoor,   # Padmanabhaswamy Vault B (Bharat reel 12); Greek capitals clash with Dastak, use Cyrillic
           "Б": scene_kahoda, "Ю": scene_court, "Я": scene_lap, "Ч": scene_gate, "Ш": scene_face,   # Ashtavakra part 1 (Bharat reel 13)
-          "Է": scene_trunk, "Ը": scene_trunk_open, "Թ": scene_photos, "Ժ": scene_bday_photo, "Ի": scene_nani_asleep,   # Nani's trunk (Dastak Series 6)
+          "Է": scene_trunk, "Ը": scene_trunk_open, "Թ": scene_photos, "Ժ": scene_bday_photo, "Ի": scene_nani_asleep,
+          "Լ": scene_no_shadow, "Խ": scene_photo_point, "Ծ": scene_latch, "Կ": scene_nani_wakes, "Հ": scene_thread_snap,   # Nani's trunk Part 2
           "Ц": scene_bhangarh_board, "Й": scene_bhangarh_town, "Ъ": scene_bhangarh_bazaar, "Л": scene_bhangarh_sadhu, "Э": scene_bhangarh_princess}   # Bhangarh (Bharat reel 14)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
