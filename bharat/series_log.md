@@ -64,12 +64,17 @@ Next reel type: look at the last entry below and pick the other type.
   Status: approved 18 Dec 2026, scheduled in Buffer for 18 Dec 2026, 9:45 PM IST (7 PM slot had passed at approval). Voice fix: सेनापति -> tts सेना-पति.
   New scenes Ц (ASI board), Й (palace ruin), Ъ (bazaar), Л (sadhu legend), Э (Ratnavati legend).
 
-## Next mythology part: अष्टावक्र, भाग 2 (Vana Parva 133–134): Janaka's riddles, the debate with Bandi (number riddles one to thirteen),
-Bandi revealed as Varuna's son, Kahoda returns from Varuna's sacrifice, bathing in the Samanga river straightens Ashtavakra's limbs. Check the source first.
+- Reel 15 — पौराणिक कथा — अष्टावक्र, भाग 2 (Mahabharata, Vana Parva, sections 133–134, Ganguli translation). Status: approved 19 Dec 2026,
+  scheduled in Buffer for 19 Dec 2026, 7:00 PM IST. Janaka's riddle (what never shuts its eyes in sleep: a fish); the counting debate one to thirteen
+  (Bandi: seven rishis, Ashtavakra: eight Vasus); at thirteen Bandi stops at half a verse and Ashtavakra finishes it; Bandi reveals he is Varuna's son and
+  the defeated rishis went to Varuna's twelve-year sacrifice; Kahoda rises from the sea; the Samanga river straightens the eight limbs. Closes the Ashtavakra series.
+  Voice fix: मूँदता -> tts मूँद्ता. New scenes Ы (13 lamps of the debate), Ё (sea, Kahoda rising), Ь (Samanga river); new helper person_in_water.
+
+## Next mythology part: none in progress. Pick a new series from the ideas list (e.g. सावित्री का चौथा वरदान or बर्बरीक का शीश). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
-2. अष्टावक्र (in progress, reel 13) — the boy who corrected his father while still in the womb, and his debate in King Janaka's court.
+2. ~~अष्टावक्र~~ — done (reels 13, 15).
 3. ~~नचिकेता और यमराज~~ — done (reels 09, 11).
 4. सावित्री का चौथा वरदान — how Savitri won Satyavan back with a clever boon (Mahabharata, Vana Parva).
 5. रावण का शिव तांडव स्तोत्र — why Ravana lifted Kailash and what happened next (Uttara Kanda tradition).
