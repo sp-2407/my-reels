@@ -70,6 +70,12 @@ Next reel type: look at the last entry below and pick the other type.
   the defeated rishis went to Varuna's twelve-year sacrifice; Kahoda rises from the sea; the Samanga river straightens the eight limbs. Closes the Ashtavakra series.
   Voice fix: मूँदता -> tts मूँद्ता. New scenes Ы (13 lamps of the debate), Ё (sea, Kahoda rising), Ь (Samanga river); new helper person_in_water.
 
+- Reel 16 — इतिहास — कोहिनूर का सफ़र (origin told as "माना जाता है" from the Golconda-region mines; first firm record in Shah Jahan's Peacock Throne, 1628;
+  Nader Shah took it in 1739, name story told as "कहा जाता है"; reached Maharaja Ranjit Singh in Lahore 1813; British took it from 10-year-old Duleep Singh 1849;
+  London crowd thought it looked like glass; recut 1852 from 186 to 105.6 carats; now in a crown at the Tower of London, claimed by several countries).
+  Sources: Smithsonian Magazine, World History Encyclopedia. Status: approved 20 Dec 2026, scheduled in Buffer for 20 Dec 2026, 9:15 PM IST (7 PM slot had passed at approval).
+  New scenes Ձ (gem), Ղ (Peacock Throne), Ճ (Nader Shah caravan), Մ (Lahore court), Յ (Duleep Singh), Ն (Great Exhibition), Շ (recut), Ո (crown); Armenian keys; reuses ρ.
+
 ## Next mythology part: none in progress. Pick a new series from the ideas list (e.g. सावित्री का चौथा वरदान or बर्बरीक का शीश). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
@@ -87,7 +93,7 @@ Next reel type: look at the last entry below and pick the other type.
 ## Ideas — history (verify facts by web search first)
 1. ~~भानगढ़ का किला~~ — done (reel 14).
 2. ~~पद्मनाभस्वामी मंदिर का वॉल्ट B~~ — done (reel 12).
-3. कोहिनूर का सफ़र — from the Kakatiya mines to the Tower of London.
+3. ~~कोहिनूर का सफ़र~~ — done (reel 16).
 4. ~~रूपकुंड झील के कंकाल~~ — done (reel 04).
 5. ~~गोलकोंडा का ध्वनि संकेत~~ — done (reel 10).
 6. नालंदा — the library said to have burned for months.
