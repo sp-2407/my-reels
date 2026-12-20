@@ -1967,6 +1967,46 @@ def scene_thread_snap():   # the trunk: the red thread on the padlock has snappe
     img = nani_room(); d = ImageDraw.Draw(img)
     trunk(d, 560, 1300, 560, 300, snapped=True); d.ellipse((190, 1260, 270, 1300), fill=(80, 50, 20)); d.ellipse((222, 1225, 238, 1258), fill=(255, 200, 110))
     return add_glow(img, 560, 1060, 160, (50, 8, 8))
+def scene_nani_float():   # Part 3: the shadowless Nani stands up from the charpai; her feet hang above the floor, no shadow under her
+    img = nani_room((22, 16, 10)); d = ImageDraw.Draw(img)
+    d.rectangle((560, 1080, 1040, 1130), fill=(18, 13, 9)); d.line((580, 1130, 580, 1300), fill=(18, 13, 9), width=14); d.line((1020, 1130, 1020, 1300), fill=(18, 13, 9), width=14)
+    S = (6, 4, 3); cx = 360
+    d.ellipse((cx - 70, 560, cx + 70, 680), fill=(120, 116, 110))   # loose white hair
+    d.ellipse((cx - 52, 590, cx + 52, 710), fill=S); d.polygon([(cx - 80, 705), (cx + 80, 705), (cx + 120, 1120), (cx - 120, 1120)], fill=S)   # long saree, floating
+    for ex in (cx - 22, cx + 22): d.ellipse((ex - 9, 630, ex + 9, 644), fill=(230, 226, 210))
+    d.line((cx - 30, 1120, cx - 34, 1170), fill=S, width=14); d.line((cx + 30, 1120, cx + 34, 1170), fill=S, width=14)   # bare feet hanging
+    for k in range(3): d.line((cx - 60 + k * 10, 1210 + k * 22, cx + 60 - k * 10, 1210 + k * 22), fill=(60, 44, 26), width=3)   # gap of light under her feet
+    return add_glow(add_glow(img, cx, 640, 140, (28, 26, 24)), cx, 1230, 150, (60, 40, 18))
+def scene_real_nani():   # the door is open: real Nani outside in the cold night with a diya, her long shadow on the ground
+    img = nani_room((20, 14, 8)); d = ImageDraw.Draw(img)
+    d.rectangle((300, 380, 880, 1300), fill=(14, 9, 6)); d.rectangle((320, 400, 860, 1300), fill=(18, 24, 40))   # open doorway: night outside
+    for k in range(25): x = 330 + (k * 97) % 520; y = 410 + (k * 53) % 320; d.ellipse((x, y, x + 4, y + 4), fill=(200, 200, 220))
+    d.polygon([(320, 1060), (860, 1020), (860, 1300), (320, 1300)], fill=(26, 22, 20))   # courtyard
+    img = add_glow(img, 640, 900, 220, (120, 80, 34)); d = ImageDraw.Draw(img)
+    S = (4, 3, 2); cx = 590
+    d.ellipse((cx - 46, 730, cx + 46, 830), fill=S); d.polygon([(cx - 70, 828), (cx + 70, 828), (cx + 95, 1150), (cx - 95, 1150)], fill=S)
+    d.ellipse((cx - 50, 720, cx + 30, 770), fill=(110, 106, 100))   # white hair under the pallu
+    d.line((cx + 60, 900, cx + 110, 880), fill=S, width=20); d.ellipse((cx + 95, 885, cx + 135, 905), fill=(80, 50, 20)); d.ellipse((cx + 108, 855, cx + 122, 882), fill=(255, 200, 110))   # diya in her hand
+    d.polygon([(cx - 95, 1150), (cx + 40, 1150), (cx - 200, 1290), (cx - 420, 1290)], fill=(8, 6, 5))   # her shadow, long on the ground
+    return img
+def scene_empty_charpai():   # looking back into the room: the charpai is empty, the quilt lies flat, the diya flickers
+    img = nani_room((50, 34, 18)); d = ImageDraw.Draw(img)
+    d.rectangle((160, 1080, 920, 1130), fill=(18, 13, 9)); d.line((180, 1130, 180, 1300), fill=(18, 13, 9), width=16); d.line((900, 1130, 900, 1300), fill=(18, 13, 9), width=16)
+    d.polygon([(200, 1082), (880, 1070), (900, 1092), (180, 1096)], fill=(92, 68, 50))   # quilt, flat
+    d.ellipse((200, 1260, 280, 1300), fill=(80, 50, 20)); d.ellipse((232, 1225, 248, 1258), fill=(255, 200, 110))
+    return add_glow(img, 240, 1230, 300, (90, 60, 26))
+def scene_nana_portrait():   # on the wall: an old framed portrait of Nana in a white kurta, a marigold garland over the frame, a diya below
+    img = nani_room((40, 28, 14)); d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = 300, 470, 780, 1080
+    d.rectangle((x0 - 30, y0 - 30, x1 + 30, y1 + 30), fill=(70, 46, 20)); d.rectangle((x0, y0, x1, y1), fill=(150, 128, 92))
+    cx = (x0 + x1) // 2
+    d.ellipse((cx - 80, 590, cx + 80, 780), fill=(96, 74, 52)); d.chord((cx - 84, 580, cx + 84, 700), 180, 360, fill=(36, 26, 16))   # face, hair
+    d.polygon([(cx - 150, 790), (cx + 150, 790), (cx + 220, y1), (cx - 220, y1)], fill=(236, 232, 222))   # white kurta
+    for k in range(26):   # marigold garland hanging across the frame
+        t = k / 25; gx = x0 - 20 + t * (x1 - x0 + 40); gy = y0 - 10 + 70 * math.sin(math.pi * t)
+        d.ellipse((gx - 20, gy - 20, gx + 20, gy + 20), fill=(240, 140 + (k % 2) * 40, 20))
+    d.ellipse((cx - 40, 1170, cx + 40, 1210), fill=(80, 50, 20)); d.ellipse((cx - 8, 1135, cx + 8, 1168), fill=(255, 200, 110))
+    return add_glow(img, cx, 1150, 260, (120, 80, 30))
 # ---------- Bharat reel 14: Bhangarh fort ----------
 def aravalli(d, G, col, top=860):   # low rolling Aravalli hills behind the town
     pts = [(-40, G)] + [(x, top + 120 * math.sin(x / 170.0) + 60 * math.sin(x / 61.0)) for x in range(-40, W + 80, 40)] + [(W + 40, G)]
@@ -2178,6 +2218,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "Ы": scene_count, "Ё": scene_varuna_sea, "Ь": scene_samanga,   # Ashtavakra part 2 (Bharat reel 15)
           "Է": scene_trunk, "Ը": scene_trunk_open, "Թ": scene_photos, "Ժ": scene_bday_photo, "Ի": scene_nani_asleep,
           "Լ": scene_no_shadow, "Խ": scene_photo_point, "Ծ": scene_latch, "Կ": scene_nani_wakes, "Հ": scene_thread_snap,   # Nani's trunk Part 2
+          "ა": scene_nani_float, "ბ": scene_real_nani, "გ": scene_empty_charpai, "დ": scene_nana_portrait,   # Nani's trunk Part 3 (Armenian keys taken by Kohinoor, use Georgian)
           "Ц": scene_bhangarh_board, "Й": scene_bhangarh_town, "Ъ": scene_bhangarh_bazaar, "Л": scene_bhangarh_sadhu, "Э": scene_bhangarh_princess,   # Bhangarh (Bharat reel 14)
           "Ձ": scene_kohinoor, "Ղ": scene_peacock_throne, "Ճ": scene_nadir, "Մ": scene_lahore, "Յ": scene_duleep,
           "Ն": scene_exhibition, "Շ": scene_recut, "Ո": scene_crown}   # Kohinoor (Bharat reel 16)
