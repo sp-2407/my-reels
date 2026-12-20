@@ -151,12 +151,20 @@ in a white kurta in every family photo.
 - Toolkit note: Part 2 scenes "Լ" no shadow, "Խ" photo with pointing arm (photo(point=True)), "Ծ" Pooja at the latch,
   "Կ" Nani sits up with pale eyes, "Հ" trunk with snapped thread (trunk(snapped=True)).
 
-## Next run: Series 6 Part 3 FINAL (twist + ending). Recap Pooja + two Nanis + snapped thread in line 1.
-Shubham has still not decided on the intro (no-intro recommended Monday).
+- Part 3 FINAL (scheduled 20 Dec 2026, 8:30 PM via Buffer, reels/reel_18.mp4, stories/part18.json; intro on; 56.3 s, speed 1.1)
+  — SERIES COMPLETE. The red thread snaps; the shadowless Nani rises, feet not touching the floor: "60 years locked in this trunk... no more."
+  Pooja opens the door after a last knock: the real Nani with a diya and a shadow pulls her out; the charpai behind is empty.
+  60 years ago Pooja's Nana locked that spirit in the trunk. Twist: the man in white in every photo was Nana, guarding the family
+  even after death. Sting: next morning a new red thread is on the trunk, and a knock comes from inside.
+- Toolkit note: Part 3 scenes use Georgian keys "ა" floating Nani, "ბ" real Nani at the open door, "გ" empty charpai,
+  "დ" Nana's garlanded portrait (Armenian Ձ-Ո are taken by Bharat reel 16 Kohinoor). Line-count lesson: the first 15-line
+  draft ran 77 s; 12 lines (incl. 2 end-card lines) fit in 56 s at speed 1.1.
+
+## Next run: start Series 7 (new story, Part 1). Vary the setting: recent series were village, train, home; try a city/office
+or the haveli idea. Shubham has still not decided on the intro (no-intro recommended Monday).
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
-5. नानी की संदूक — a grandchild opens grandmother's locked trunk; an old photo has one extra person who is in every family photo since.
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
 7. श्मशान वाली चाय की दुकान — a tea stall near a cremation ground gets one silent customer every night who pays with old coins.
 8. बारिश वाली रात का कॉल — a call from a number that belonged to a friend who drowned last monsoon.
