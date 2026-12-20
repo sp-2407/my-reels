@@ -2043,6 +2043,110 @@ def scene_bhangarh_princess():   # the legend: the princess on a palace terrace,
     person(d, 640, G, 0.7, -1, 0.4, S)   # the tantrik, small, below
     d.rectangle((0, G, W, H), fill=S)
     return img
+# ---------- Bharat reel 16: the journey of the Kohinoor ----------
+def gem(d, x, y, s, col=(210, 222, 240)):   # an oval faceted diamond seen from above
+    pts = [(x + s * math.cos(a) * 1.15, y + s * math.sin(a) * 0.85) for a in [k * math.pi / 4 + math.pi / 8 for k in range(8)]]
+    d.polygon(pts, fill=col, outline=(255, 255, 255))
+    inner = [(x + s * 0.5 * math.cos(a) * 1.15, y + s * 0.5 * math.sin(a) * 0.85) for a in [k * math.pi / 4 for k in range(8)]]
+    d.polygon(inner, fill=tuple(min(255, c + 25) for c in col), outline=(170, 185, 215))
+    for p, q in zip(pts, inner): d.line((p, q), fill=(150, 165, 200), width=max(1, int(s / 30)))
+    d.polygon([(x - s * 0.35, y - s * 0.45), (x + s * 0.05, y - s * 0.5), (x - s * 0.15, y - s * 0.15)], fill=(255, 255, 255))
+def domes(d, G, S, cx=540):   # a long palace wall with domed pavilions (Delhi / Lahore skyline)
+    d.rectangle((0, G - 260, W, G), fill=S)
+    for xx in range(0, W, 46): d.rectangle((xx, G - 285, xx + 26, G - 260), fill=S)
+    for px in (cx - 380, cx, cx + 380):
+        d.rectangle((px - 70, G - 400, px + 70, G - 260), fill=S); d.ellipse((px - 80, G - 500, px + 80, G - 340), fill=S)
+        d.line((px, G - 500, px, G - 545), fill=S, width=8)
+def camel(d, x, y, s, side, col):
+    P = lambda a, b: (x + side * a * s, y - b * s)
+    d.ellipse((x - 120 * s, y - 230 * s, x + 120 * s, y - 120 * s), fill=col); d.ellipse((x - 60 * s, y - 290 * s, x + 50 * s, y - 180 * s), fill=col)   # body + hump
+    d.line([P(100, 190), P(160, 260), P(170, 320)], fill=col, width=int(30 * s) + 1); d.ellipse((P(150, 345)[0] - 40 * s, y - 345 * s, P(150, 345)[0] + 40 * s, y - 305 * s), fill=col)
+    for a in (-90, -60, 60, 90): d.line([P(a, 140), P(a, 0)], fill=col, width=int(16 * s) + 1)
+def scene_kohinoor():   # close-up: one large oval diamond on a dark red velvet cushion, glowing
+    img = Image.fromarray(np.full((H, W, 3), (18, 8, 10), np.uint8)); img = add_glow(img, 540, 820, 520, (90, 30, 30)); d = ImageDraw.Draw(img)
+    d.ellipse((200, 900, 880, 1150), fill=(80, 14, 18)); d.ellipse((240, 910, 840, 1110), fill=(110, 22, 26))
+    img = add_glow(img, 540, 880, 260, (80, 80, 110)); d = ImageDraw.Draw(img)
+    gem(d, 540, 900, 170)
+    return img
+def scene_peacock_throne():   # Shah Jahan's court: the canopied throne, a peacock fan behind, the diamond glowing at its centre
+    img = sky((70, 40, 20), (20, 10, 6), stars=0); img = add_glow(img, 540, 760, 380, (130, 80, 30)); d = ImageDraw.Draw(img)
+    S = (14, 7, 4); G = 1330
+    for xx in (40, 900):   # pillars and arches of the hall
+        d.rectangle((xx, 380, xx + 140, G), fill=S)
+    d.rectangle((0, 300, W, 380), fill=S)
+    for k in range(13):   # the peacock tail fan
+        a = math.pi * (0.1 + 0.8 * k / 12); ex, ey = 540 + 330 * math.cos(a), 900 - 330 * math.sin(a)
+        d.line((540, 900, ex, ey), fill=(30, 60, 50), width=10); d.ellipse((ex - 34, ey - 34, ex + 34, ey + 34), fill=(40, 90, 80)); d.ellipse((ex - 14, ey - 14, ex + 14, ey + 14), fill=(200, 150, 40))
+    d.rectangle((300, 520, 780, 545), fill=S); d.polygon([(290, 520), (540, 400), (790, 520)], fill=S)   # canopy
+    for xx in (310, 755): d.rectangle((xx, 545, xx + 18, 1100), fill=S)
+    d.rectangle((330, 1000, 750, 1100), fill=S); d.rectangle((280, 1100, 800, 1160), fill=S); d.rectangle((240, 1160, 840, G), fill=S)   # seat + steps
+    img = add_glow(img, 540, 900, 90, (110, 110, 140)); d = ImageDraw.Draw(img); gem(d, 540, 900, 42)
+    d.rectangle((0, G, W, H), fill=S)
+    return img
+def scene_nadir():   # 1739, dusk: a long caravan of horses and camels leaving the walls of Delhi, loads glinting
+    img = sky((180, 80, 36), (50, 20, 12), stars=0); img = add_glow(img, 820, 760, 240, (160, 80, 24)); d = ImageDraw.Draw(img)
+    S = (16, 8, 5); G = 1330
+    domes(d, 1000, (52, 24, 14), 600)
+    d.rectangle((0, 1000, W, H), fill=(40, 18, 10)); d.rectangle((0, G, W, H), fill=S)
+    for k, x in enumerate(range(60, W, 210)):
+        (camel if k % 2 else horse)(d, x, G - 20 + (k % 2) * 10, 0.55, -1, S)
+        d.ellipse((x - 10, G - 170, x + 10, G - 150), fill=(250, 200, 110))   # gold glinting on the loads
+    person(d, 960, G - 150, 0.5, -1, 0, S)   # a rider on the last horse
+    return img
+def scene_lahore():   # Maharaja Ranjit Singh's court at Lahore: a seated figure with a turban, the diamond on his arm glowing
+    img = sky((90, 50, 24), (24, 12, 6), stars=0); img = add_glow(img, 540, 820, 360, (120, 70, 26)); d = ImageDraw.Draw(img)
+    S = (12, 6, 4); G = 1330
+    for xx in range(60, W, 240): d.rounded_rectangle((xx, 360, xx + 180, 1000), radius=90, outline=S, width=26)   # cusped arches
+    d.rectangle((0, 1000, W, H), fill=S); d.rectangle((0, 300, W, 360), fill=S)
+    d.rectangle((330, 900, 750, 1000), fill=S); d.polygon([(330, 900), (300, 760), (380, 900)], fill=S); d.polygon([(750, 900), (780, 760), (700, 900)], fill=S)   # low throne
+    d.ellipse((490, 600, 590, 700), fill=S); d.ellipse((470, 560, 610, 650), fill=S)   # head + turban
+    d.polygon([(450, 700), (630, 700), (680, 920), (400, 920)], fill=S)   # seated body
+    d.line((620, 720, 700, 830), fill=S, width=34)   # arm
+    img = add_glow(img, 660, 770, 70, (110, 110, 140)); d = ImageDraw.Draw(img); gem(d, 660, 770, 26)
+    person(d, 180, G - 330, 0.9, 1, 0, S); person(d, 900, G - 330, 0.9, -1, 0, S)   # attendants
+    return img
+def scene_duleep():   # 1849: a small boy alone in a big hall, a tall officer in a top hat walks away holding a small glowing box
+    img = sky((50, 40, 46), (14, 10, 12), stars=0); img = add_glow(img, 760, 840, 260, (80, 70, 80)); d = ImageDraw.Draw(img)
+    S = (8, 6, 6); G = 1330
+    for xx in (60, 860): d.rectangle((xx, 300, xx + 160, G), fill=S)
+    d.rectangle((0, 260, W, 330), fill=S); d.rectangle((0, G, W, H), fill=S)
+    d.ellipse((260, 820, 300, 860), fill=S); d.ellipse((248, 796, 312, 840), fill=S); d.polygon([(250, 860), (310, 860), (325, 1060), (235, 1060)], fill=S)   # the boy
+    d.line((260, 1060, 260, G), fill=S, width=16); d.line((300, 1060, 300, G), fill=S, width=16)
+    person(d, 760, G, 1.35, 1, 0.5, S)   # officer
+    d.rectangle((728, G - 445 - 70, 792, G - 445), fill=S); d.rectangle((706, G - 450, 814, G - 438), fill=S)   # top hat
+    img = add_glow(img, 830, G - 300, 60, (120, 120, 150)); d = ImageDraw.Draw(img)
+    d.rectangle((810, G - 320, 860, G - 285), fill=(60, 30, 20)); gem(d, 835, G - 318, 14)
+    return img
+def scene_exhibition():   # 1851, the Great Exhibition: an iron-and-glass arched hall, a crowd around a small cage with the diamond
+    img = Image.fromarray(np.full((H, W, 3), (40, 46, 56), np.uint8)); img = add_glow(img, 540, 500, 520, (60, 66, 76)); d = ImageDraw.Draw(img)
+    S = (10, 10, 14); G = 1330
+    for k in range(6): d.arc((-200 + k * 20, 200 + k * 20, W + 200 - k * 20, 1500 - k * 20), 180, 360, fill=(26, 30, 38), width=10)   # vaulted roof
+    for xx in range(0, W, 90): d.line((xx, 260, xx, G), fill=(30, 34, 42), width=6)
+    d.rectangle((0, G, W, H), fill=S)
+    d.rectangle((470, 960, 610, 1180), outline=(140, 120, 70), width=8); d.rectangle((450, 1180, 630, G), fill=(30, 26, 22))   # cage on a stand
+    for xx in range(490, 600, 24): d.line((xx, 960, xx, 1180), fill=(140, 120, 70), width=3)
+    gem(d, 540, 1070, 20, (150, 150, 160))   # small and dull
+    for x, s, side in ((150, 1.0, 1), (300, 0.9, 1), (780, 0.95, -1), (930, 1.05, -1)): person(d, x, G, s, side, 0, S)
+    return img
+def scene_recut():   # 1852: the outline of the big old stone, and inside it the smaller re-cut diamond on a grinding wheel
+    img = Image.fromarray(np.full((H, W, 3), (14, 12, 18), np.uint8)); img = add_glow(img, 540, 800, 440, (50, 46, 70)); d = ImageDraw.Draw(img)
+    for k in range(0, 360, 12):   # dashed outline of the original 186-carat stone
+        a0, a1 = math.radians(k), math.radians(k + 7)
+        d.line((540 + 300 * math.cos(a0) * 1.1, 800 + 300 * math.sin(a0) * 0.85, 540 + 300 * math.cos(a1) * 1.1, 800 + 300 * math.sin(a1) * 0.85), fill=(150, 150, 170), width=6)
+    img = add_glow(img, 540, 800, 220, (70, 70, 100)); d = ImageDraw.Draw(img); gem(d, 540, 800, 170)
+    d.ellipse((300, 1150, 780, 1290), fill=(30, 28, 34), outline=(90, 90, 100), width=6); d.ellipse((520, 1200, 560, 1240), fill=(90, 90, 100))   # grinding wheel
+    d.text((540, 380), "186 से 105.6 कैरेट", fill=(230, 220, 190), font=_font(84, "Noto Sans Devanagari:bold"), anchor="mm")
+    return img
+def scene_crown():   # today: a crown under glass in a dark room, the big diamond at its front glowing
+    img = Image.fromarray(np.full((H, W, 3), (8, 8, 14), np.uint8)); img = add_glow(img, 540, 800, 400, (50, 44, 70)); d = ImageDraw.Draw(img)
+    d.rectangle((240, 420, 840, 1150), outline=(80, 90, 110), width=6); d.rectangle((200, 1150, 880, 1330), fill=(20, 18, 26))   # glass case + plinth
+    d.ellipse((330, 960, 750, 1080), fill=(110, 20, 40))   # velvet band
+    d.polygon([(340, 1010), (330, 760), (420, 880), (470, 700), (540, 860), (610, 700), (660, 880), (750, 760), (740, 1010)], fill=(190, 150, 70), outline=(240, 200, 110))   # crown arches
+    d.ellipse((520, 600, 560, 640), fill=(200, 160, 80)); d.line((540, 640, 540, 700), fill=(200, 160, 80), width=8)   # cross-like finial kept plain
+    for xx in range(360, 740, 40): d.ellipse((xx - 8, 990, xx + 8, 1006), fill=(230, 230, 240))   # pearls
+    img = add_glow(img, 540, 900, 110, (100, 100, 140)); d = ImageDraw.Draw(img); gem(d, 540, 900, 46)
+    d.rectangle((0, 1330, W, H), fill=(4, 4, 8))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -2074,7 +2178,9 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "Ы": scene_count, "Ё": scene_varuna_sea, "Ь": scene_samanga,   # Ashtavakra part 2 (Bharat reel 15)
           "Է": scene_trunk, "Ը": scene_trunk_open, "Թ": scene_photos, "Ժ": scene_bday_photo, "Ի": scene_nani_asleep,
           "Լ": scene_no_shadow, "Խ": scene_photo_point, "Ծ": scene_latch, "Կ": scene_nani_wakes, "Հ": scene_thread_snap,   # Nani's trunk Part 2
-          "Ц": scene_bhangarh_board, "Й": scene_bhangarh_town, "Ъ": scene_bhangarh_bazaar, "Л": scene_bhangarh_sadhu, "Э": scene_bhangarh_princess}   # Bhangarh (Bharat reel 14)
+          "Ц": scene_bhangarh_board, "Й": scene_bhangarh_town, "Ъ": scene_bhangarh_bazaar, "Л": scene_bhangarh_sadhu, "Э": scene_bhangarh_princess,   # Bhangarh (Bharat reel 14)
+          "Ձ": scene_kohinoor, "Ղ": scene_peacock_throne, "Ճ": scene_nadir, "Մ": scene_lahore, "Յ": scene_duleep,
+          "Ն": scene_exhibition, "Շ": scene_recut, "Ո": scene_crown}   # Kohinoor (Bharat reel 16)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
