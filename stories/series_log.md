@@ -160,8 +160,22 @@ in a white kurta in every family photo.
   "დ" Nana's garlanded portrait (Armenian Ձ-Ո are taken by Bharat reel 16 Kohinoor). Line-count lesson: the first 15-line
   draft ran 77 s; 12 lines (incl. 2 end-card lines) fit in 56 s at speed 1.1.
 
-## Next run: start Series 7 (new story, Part 1). Vary the setting: recent series were village, train, home; try a city/office
-or the haveli idea. Shubham has still not decided on the intro (no-intro recommended Monday).
+## Series 7: कैमरा नंबर 6 (Camera Number 6) — 3 parts
+Characters: Suraj (night guard, alone in a Noida office building, main), his supervisor Tiwari ji (on the phone), the dark figure.
+- Part 1 (scheduled 21 Dec 2026, 8:30 PM via Buffer, reels/reel_19.mp4, stories/part19.json; intro on; 59.5 s, speed 1.1):
+  At 2:00 camera 6 shows Suraj's own room with his tea cup broken on the floor, but the cup is still in his hand: the camera's
+  clock is 10 minutes ahead. At 2:10 the cup really falls. Now the camera (02:20) shows his chair empty, the door open and a tall
+  dark figure inside. Tiwari ji: camera 6 has been off for 5 years. At 2:19 a knock; a dark head stands behind the frosted pane.
+  Open threads for Parts 2-3: who is at the door, why the chair is empty at 2:20, what happened 5 years ago when camera 6 was
+  switched off. Twist idea: the figure is an earlier guard who uses the camera to warn Suraj, not to harm him.
+- Toolkit note: Georgian keys "ე" office tower, "ვ" monitor wall + Suraj, "ზ" camera: broken cup, "თ" two clocks, "ი" real cup on
+  floor, "კ" camera: empty chair, "ნ" camera: figure, "ლ" phone call + NO SIGNAL, "მ" steel door (shadow after the knock).
+  cctv(cup_broken, guard, door_open, figure, clock) draws any camera 6 picture. New sfx "crash" (china cup breaking, at line end).
+
+## Monday 21 Dec note: no-intro reels 07-09 averaged 7.9 s watch time, intro reels 10-18 averaged 7.0 s (small gap, few reels).
+Best watch time so far: reel 15 (12.2 s). Asked Shubham whether Parts 2-3 of Series 7 should skip the intro; no answer yet.
+
+## Next run: Series 7 Part 2 (reel 20). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
