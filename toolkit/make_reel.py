@@ -162,6 +162,12 @@ def fire_snd(sec, level=0.18):   # yagna fire: low roar plus random crackles
         p = random.randrange(L - 400); c = np.random.randn(300) * np.exp(-np.linspace(0, 9, 300)); cr[p:p + 300] += c * random.uniform(0.3, 1)
     f = min(at(0.4), L // 2); env = np.ones(L); env[:f] = np.linspace(0, 1, f); env[-f:] = np.linspace(1, 0, f)
     return (roar + cr * 0.5) * env * level
+def crash_snd(level=0.5):   # a china cup breaking: sharp burst, then ringing shards
+    L = at(0.9); ph = np.arange(L) / SR; out = np.diff(np.random.randn(L + 1)) * np.exp(-ph * 38)
+    for _ in range(22):
+        s0 = int(abs(random.gauss(0, 0.13)) * SR); q = ph[: L - s0]
+        out[s0:] += random.uniform(0.1, 0.35) * np.sin(2 * np.pi * random.uniform(2200, 6800) * q) * np.exp(-q * random.uniform(18, 45))
+    return out / np.abs(out).max() * level
 def whoosh_snd():
     L = at(0.9); env = np.sin(np.linspace(0, np.pi, L)) ** 2
     return np.convolve(np.random.randn(L), np.ones(60) / 60, "same") * 4 * env * 0.45
@@ -206,6 +212,7 @@ for i, ln in enumerate(LINES):
         elif fx == "train": add(train_snd(b - a + ln.get("gap", 0.38) + 0.35), a - 0.15)
         elif fx == "hiss": add(hiss_snd(), a + (b - a) * 0.5)
         elif fx == "fire": add(fire_snd(b - a + ln.get("gap", 0.38) + 0.3), a - 0.1)
+        elif fx == "crash": add(crash_snd(), b + 0.05)
         elif fx == "bell": add(bell_snd(level=0.35), a)
         elif fx == "bell_end": add(bell_snd(level=0.3), b + 0.1)
         elif fx == "sting_soft": add(sting_snd(0.5), b - 0.3)
@@ -2187,6 +2194,116 @@ def scene_crown():   # today: a crown under glass in a dark room, the big diamon
     img = add_glow(img, 540, 900, 110, (100, 100, 140)); d = ImageDraw.Draw(img); gem(d, 540, 900, 46)
     d.rectangle((0, 1330, W, H), fill=(4, 4, 8))
     return img
+# ---- Camera number 6 (Dastak Series 7): night guard Suraj in an office control room ----
+def cctv(cup_broken=False, guard=True, door_open=False, figure=False, clock="02:10", w=960, h=860):
+    """The picture of CCTV camera 6: the control room seen from a high corner, green-grey."""
+    im = Image.new("RGB", (w, h), (58, 72, 66)); d = ImageDraw.Draw(im)
+    d.polygon([(0, 560), (w, 470), (w, h), (0, h)], fill=(84, 98, 90))                               # floor
+    for k in range(6): d.line((k * 200 - 100, h, 300 + k * 110, 510), fill=(74, 88, 80), width=3)
+    d.rectangle((610, 130, 830, 510), fill=(38, 48, 44))                                               # door frame
+    if door_open:
+        d.rectangle((625, 145, 815, 505), fill=(3, 5, 4)); d.polygon([(815, 145), (900, 185), (900, 560), (815, 505)], fill=(98, 112, 104))
+    else:
+        d.rectangle((625, 145, 815, 505), fill=(104, 118, 110)); d.ellipse((640, 320, 662, 342), fill=(30, 36, 34))
+    d.polygon([(30, 470), (330, 440), (330, 500), (30, 535)], fill=(34, 42, 38)); d.rectangle((45, 530, 65, 720), fill=(34, 42, 38)); d.rectangle((305, 495, 325, 650), fill=(34, 42, 38))   # desk
+    for k in range(3): d.polygon([(45 + k * 95, 350 - k * 9), (125 + k * 95, 342 - k * 9), (125 + k * 95, 440 - k * 9), (45 + k * 95, 450 - k * 9)], fill=(168, 190, 178), outline=(26, 32, 30), width=6)
+    C = (22, 28, 25); d.rounded_rectangle((365, 430, 505, 610), radius=26, fill=C); d.rounded_rectangle((345, 595, 515, 640), radius=16, fill=C)   # chair
+    d.rectangle((424, 640, 440, 720), fill=C); d.line((360, 740, 432, 712, 505, 740), fill=C, width=14)
+    if guard:
+        G = (12, 15, 14); d.ellipse((385, 320, 465, 415), fill=G); d.chord((378, 306, 472, 390), 180, 360, fill=(46, 58, 70)); d.rectangle((352, 345, 425, 356), fill=(46, 58, 70))   # cap
+        d.polygon([(362, 425), (488, 425), (500, 610), (352, 610)], fill=G); d.line((372, 460, 300, 500), fill=G, width=30); d.line((370, 612, 320, 620, 312, 730), fill=G, width=34)
+    if cup_broken:
+        d.ellipse((545, 690, 745, 770), fill=(44, 40, 32))
+        for q in ([(580, 690), (625, 660), (640, 712)], [(655, 700), (700, 672), (712, 722)], [(610, 740), (650, 730), (640, 765)], [(715, 745), (748, 730), (742, 762)]): d.polygon(q, fill=(226, 236, 228))
+    if figure:
+        F = (0, 0, 0); m = Image.new("L", (w, h)); e = ImageDraw.Draw(m)
+        e.ellipse((560, 175, 632, 275), fill=255); e.polygon([(545, 280), (648, 280), (672, 690), (524, 690)], fill=255)
+        e.line((552, 300, 510, 560), fill=255, width=20); e.line((642, 300, 684, 560), fill=255, width=20)
+        im.paste(F, (0, 0), m.filter(ImageFilter.GaussianBlur(5))); d = ImageDraw.Draw(im)
+    a = np.asarray(im, np.float32); a[::4] *= 0.72; a += np.random.randn(h, w, 1) * 9                  # scan lines + noise
+    im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+    f = _font(54, "Noto Sans:bold")
+    d.text((30, 24), "CAM 06", fill=(235, 245, 238), font=f); d.text((w - 30, h - 88), clock, fill=(235, 245, 238), font=_font(66, "Noto Sans:bold"), anchor="ra")
+    return im
+def feed_scene(**kw):   # camera 6 filling a monitor in the dark
+    img = Image.fromarray(np.full((H, W, 3), (5, 7, 8), np.uint8)); img = add_glow(img, 540, 870, 560, (24, 36, 32)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((24, 404, 1056, 1316), radius=26, fill=(16, 17, 19)); img.paste(cctv(**kw), (60, 432))
+    return img
+def scene_feed_cup(): return feed_scene(cup_broken=True)
+def scene_feed_empty(): return feed_scene(cup_broken=True, guard=False, door_open=True, clock="02:20")
+def scene_feed_figure(): return feed_scene(cup_broken=True, guard=False, door_open=True, figure=True, clock="02:20")
+def scene_tower():   # glass office tower in Noida at night, everything dark but one ground-floor window
+    img = sky((14, 16, 32), (6, 6, 12), 60); d = ImageDraw.Draw(img); rng = random.Random(5)
+    for k in range(9):
+        x = k * 130 - 20; t = 760 + rng.randint(0, 260); d.rectangle((x, t, x + 110, 1400), fill=(9, 10, 18))
+        for _ in range(9): wx, wy = x + rng.randint(8, 90), rng.randint(t + 10, 1250); d.rectangle((wx, wy, wx + 8, wy + 10), fill=(90, 76, 44))
+    d.rectangle((300, 430, 780, 1400), fill=(12, 16, 26))
+    for r in range(15):
+        for c in range(7): d.rectangle((318 + c * 65, 450 + r * 56, 372 + c * 65, 494 + r * 56), fill=(20, 27, 42) if (r + c) % 3 else (24, 33, 50))
+    d.rectangle((0, 1300, W, H), fill=(5, 5, 8)); d.rectangle((280, 1290, 800, 1310), fill=(20, 22, 30))
+    img = add_glow(img, 430, 1240, 110, (110, 120, 84)); d = ImageDraw.Draw(img); d.rectangle((375, 1200, 485, 1285), fill=(196, 214, 168)); d.line((430, 1200, 430, 1285), fill=(20, 24, 30), width=6)
+    d.ellipse((398, 1222, 420, 1246), fill=(8, 10, 10)); d.rectangle((390, 1246, 426, 1285), fill=(8, 10, 10))
+    return img
+def monitor_wall(dead6=False):   # nine CCTV monitors, number 6 brighter (or dead)
+    img = Image.fromarray(np.full((H, W, 3), (9, 11, 15), np.uint8)); img = add_glow(img, 540, 720, 520, (22, 32, 34)); d = ImageDraw.Draw(img); rng = random.Random(3)
+    big = cctv(cup_broken=True).resize((296, 220))
+    for k in range(9):
+        x = 60 + (k % 3) * 326; y = 420 + (k // 3) * 250; d.rounded_rectangle((x, y, x + 308, y + 232), radius=10, fill=(18, 20, 24))
+        if k == 5:
+            if dead6: d.rectangle((x + 6, y + 6, x + 302, y + 226), fill=(2, 2, 3)); d.text((x + 154, y + 116), "NO SIGNAL", fill=(150, 40, 36), font=_font(42, "Noto Sans:bold"), anchor="mm")
+            else: img.paste(big, (x + 6, y + 6)); d = ImageDraw.Draw(img); d.rounded_rectangle((x, y, x + 308, y + 232), radius=10, outline=(170, 210, 190), width=5)
+            continue
+        d.rectangle((x + 6, y + 6, x + 302, y + 226), fill=(30, 38, 40)); vx, vy = x + 154 + rng.randint(-50, 50), y + 100   # empty corridors
+        d.polygon([(x + 6, y + 226), (x + 302, y + 226), (vx + 24, vy + 18), (vx - 24, vy + 18)], fill=(46, 56, 57)); d.rectangle((vx - 24, vy - 24, vx + 24, vy + 18), fill=(10, 13, 14))
+        d.line((x + 6, y + 6, vx - 24, vy - 24), fill=(54, 66, 66), width=3); d.line((x + 302, y + 6, vx + 24, vy - 24), fill=(54, 66, 66), width=3)
+        d.text((x + 18, y + 10), f"{k + 1:02d}", fill=(150, 165, 158), font=_font(30, "Noto Sans:bold"))
+    d.rectangle((0, 1240, W, H), fill=(4, 5, 7))
+    return img
+def guard_back(d, cx, y, s=1.0, S=(1, 1, 2)):   # Suraj from behind: cap, shoulders
+    d.ellipse((cx - 62 * s, y - 300 * s, cx + 62 * s, y - 160 * s), fill=S); d.chord((cx - 76 * s, y - 325 * s, cx + 76 * s, y - 200 * s), 180, 360, fill=(22, 30, 44)); d.rectangle((cx - 76 * s, y - 266 * s, cx + 76 * s, y - 250 * s), fill=(14, 20, 30))
+    d.polygon([(cx - 120 * s, y - 140 * s), (cx - 40 * s, y - 175 * s), (cx + 40 * s, y - 175 * s), (cx + 120 * s, y - 140 * s), (cx + 150 * s, y + 260 * s), (cx - 150 * s, y + 260 * s)], fill=S)
+def scene_control():   # Suraj from behind before the monitors, steel-white tea cup raised in his hand
+    img = monitor_wall(); d = ImageDraw.Draw(img); guard_back(d, 400, 1270, 1.15)
+    d.line((520, 1150, 640, 1230, 690, 1130), fill=(1, 1, 2), width=44, joint="curve")
+    d.rectangle((662, 1040, 736, 1130), fill=(226, 230, 224)); d.arc((722, 1056, 772, 1112), 270, 90, fill=(226, 230, 224), width=10); d.ellipse((662, 1030, 736, 1052), fill=(120, 74, 40))
+    for k in range(2): d.line([(684 + k * 28 + 7 * math.sin(q / 2), 1022 - q * 9) for q in range(9)], fill=(110, 120, 118), width=4)   # steam
+    return img
+def scene_two_clocks():   # the wall clock says 2:00, camera 6 says 02:10
+    img = Image.fromarray(np.full((H, W, 3), (16, 19, 25), np.uint8)); img = add_glow(img, 540, 640, 380, (34, 36, 36)); d = ImageDraw.Draw(img)
+    cx, cy, r = 540, 620, 190; d.ellipse((cx - r - 16, cy - r - 16, cx + r + 16, cy + r + 16), fill=(30, 26, 24)); d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(222, 218, 202))
+    for h2 in range(12): a = h2 * math.pi / 6; d.line((cx + (r - 34) * math.sin(a), cy - (r - 34) * math.cos(a), cx + (r - 12) * math.sin(a), cy - (r - 12) * math.cos(a)), fill=(30, 26, 24), width=10)
+    a = 2 * math.pi / 6; d.line((cx, cy, cx + 95 * math.sin(a), cy - 95 * math.cos(a)), fill=(20, 16, 14), width=16); d.line((cx, cy, cx, cy - 145), fill=(20, 16, 14), width=10); d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), fill=(150, 30, 26))
+    img = add_glow(img, 540, 1080, 260, (20, 60, 44)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((180, 930, 900, 1250), radius=24, fill=(14, 16, 18)); d.rectangle((204, 954, 876, 1226), fill=(26, 40, 34))
+    d.text((230, 966), "CAM 06", fill=(200, 224, 210), font=_font(44, "Noto Sans:bold")); d.text((540, 1120), "02:10", fill=(150, 255, 200), font=_font(170, "Noto Sans:bold"), anchor="mm")
+    return img
+def scene_cup_floor():   # the real floor: shards, spilled tea, Suraj's boots
+    img = Image.fromarray(np.full((H, W, 3), (22, 26, 30), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, W, 640), fill=(10, 12, 16))
+    for k in range(-3, 10): d.line((540 + (k * 150 - 450) * 0.5, 640, 540 + (k * 150 - 450) * 2, 1500), fill=(15, 18, 21), width=4)
+    for y in (760, 920, 1130): d.line((0, y, W, y), fill=(15, 18, 21), width=4)
+    img = add_glow(img, 560, 1050, 380, (34, 44, 42)); d = ImageDraw.Draw(img)
+    for x in (150, 350): d.rectangle((x + 10, 420, x + 130, 830), fill=(3, 4, 6)); d.rounded_rectangle((x, 800, x + 190, 900), radius=36, fill=(1, 1, 2))   # boots
+    d.ellipse((420, 1000, 960, 1200), fill=(66, 40, 20)); d.ellipse((340, 1120, 560, 1200), fill=(66, 40, 20)); d.ellipse((560, 1030, 760, 1080), fill=(98, 62, 34))
+    W1, W2 = (232, 234, 226), (176, 180, 174)
+    for q, c in (([(540, 1090), (560, 950), (650, 940), (670, 1060), (610, 1110)], W1), ([(560, 950), (650, 940), (640, 985), (572, 992)], W2), ([(720, 1080), (800, 1000), (850, 1090)], W1),
+                 ([(450, 1130), (510, 1090), (520, 1150)], W1), ([(690, 1160), (760, 1130), (770, 1180)], W2), ([(880, 1140), (930, 1110), (925, 1160)], W1), ([(400, 1040), (440, 1010), (446, 1050)], W2)): d.polygon(q, fill=c)
+    d.arc((820, 940, 900, 1020), 200, 60, fill=W1, width=16)
+    return img
+def scene_phone_call():   # Suraj on the phone, monitor 6 is suddenly dead: NO SIGNAL
+    img = monitor_wall(dead6=True); d = ImageDraw.Draw(img); guard_back(d, 420, 1270, 1.15)
+    d.line((540, 1240, 610, 1130, 520, 1000), fill=(1, 1, 2), width=44, joint="curve"); d.rounded_rectangle((486, 930, 522, 1040), radius=8, fill=(40, 50, 62))
+    return add_glow(img, 506, 980, 60, (50, 80, 110))
+def scene_steel_door(shadow=False):   # inside the control room: the closed steel door with a frosted pane, digital clock 02:19 above
+    img = Image.fromarray(np.full((H, W, 3), (17, 20, 25), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((270, 560, 810, 1500), fill=(9, 11, 14)); d.rectangle((296, 584, 784, 1500), fill=(48, 55, 62)); d.rectangle((320, 1120, 760, 1420), outline=(38, 44, 50), width=8)
+    img = add_glow(img, 540, 830, 190, (46, 54, 50)); d = ImageDraw.Draw(img); d.rectangle((400, 640, 680, 1040), fill=(120, 134, 128))
+    if shadow:
+        m = Image.new("L", (W, H)); e = ImageDraw.Draw(m); e.ellipse((484, 690, 596, 838), fill=255); e.polygon([(440, 850), (640, 850), (665, 1040), (415, 1040)], fill=255)
+        mk = Image.new("L", (W, H)); ImageDraw.Draw(mk).rectangle((400, 640, 680, 1040), fill=255); m = Image.composite(m.filter(ImageFilter.GaussianBlur(9)), Image.new("L", (W, H)), mk); img.paste((6, 8, 9), (0, 0), m); d = ImageDraw.Draw(img)
+    d.rectangle((392, 632, 688, 1048), outline=(20, 24, 28), width=14); d.rounded_rectangle((710, 1060, 750, 1210), radius=14, fill=(150, 156, 160))
+    d.rounded_rectangle((390, 420, 690, 530), radius=12, fill=(6, 4, 4)); d.text((540, 474), "02:19", fill=(255, 60, 44), font=_font(92, "Noto Sans:bold"), anchor="mm")
+    return add_glow(img, 540, 474, 110, (70, 10, 6))
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -2221,8 +2338,11 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ა": scene_nani_float, "ბ": scene_real_nani, "გ": scene_empty_charpai, "დ": scene_nana_portrait,   # Nani's trunk Part 3 (Armenian keys taken by Kohinoor, use Georgian)
           "Ц": scene_bhangarh_board, "Й": scene_bhangarh_town, "Ъ": scene_bhangarh_bazaar, "Л": scene_bhangarh_sadhu, "Э": scene_bhangarh_princess,   # Bhangarh (Bharat reel 14)
           "Ձ": scene_kohinoor, "Ղ": scene_peacock_throne, "Ճ": scene_nadir, "Մ": scene_lahore, "Յ": scene_duleep,
-          "Ն": scene_exhibition, "Շ": scene_recut, "Ո": scene_crown}   # Kohinoor (Bharat reel 16)
+          "Ն": scene_exhibition, "Շ": scene_recut, "Ո": scene_crown,   # Kohinoor (Bharat reel 16)
+          "ე": scene_tower, "ვ": scene_control, "ზ": scene_feed_cup, "თ": scene_two_clocks, "ი": scene_cup_floor,
+          "კ": scene_feed_empty, "ნ": scene_feed_figure, "ლ": scene_phone_call, "მ": scene_steel_door}   # camera number 6 (Dastak Series 7), Georgian keys
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
+STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
 INTRO_BG = Image.new("RGB", (W, H)); INTRO_BG.paste(LOGO.resize((W, W)), (0, (H - W) // 2 - 100))
 END_BG = scene_D(); END_BG.paste(LOGO.resize((520, 520)), ((W - 520) // 2, 380))
@@ -2362,6 +2482,15 @@ def draw_frame(tm, f):
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key in "QZcexpΔΠԴԶ":
+        for kt in KNOCK_TIMES:
+            if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
+    if key in "ზკნ":   # CCTV picture: blinking REC dot and a bright interference bar rolling down
+        d = ImageDraw.Draw(img)
+        if int(tm * 1.6) % 2 == 0: d.ellipse((930, 470, 966, 506), fill=(230, 40, 34))
+        by = 432 + int(local * 210) % 820; a = np.asarray(img.crop((60, by, 1020, by + 40)), np.float32)
+        img.paste(Image.fromarray(np.clip(np.roll(a, random.randint(-14, 14), 1) * 1.25 + 14, 0, 255).astype(np.uint8)), (60, by))
+    if key == "მ":   # after the first knock a dark head and shoulders stand behind the frosted pane
+        if any(tm >= kt for kt in KNOCK_TIMES[:1]): img = STEEL_SHADOW.copy()
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "K":
