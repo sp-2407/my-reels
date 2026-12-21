@@ -76,13 +76,18 @@ Next reel type: look at the last entry below and pick the other type.
   Sources: Smithsonian Magazine, World History Encyclopedia. Status: approved 20 Dec 2026, scheduled in Buffer for 20 Dec 2026, 9:15 PM IST (7 PM slot had passed at approval).
   New scenes Ձ (gem), Ղ (Peacock Throne), Ճ (Nader Shah caravan), Մ (Lahore court), Յ (Duleep Singh), Ն (Great Exhibition), Շ (recut), Ո (crown); Armenian keys; reuses ρ.
 
-## Next mythology part: none in progress. Pick a new series from the ideas list (e.g. सावित्री का चौथा वरदान or बर्बरीक का शीश). Check the source first.
+- Reel 17 — पौराणिक कथा — सावित्री और यमराज: पाँचवाँ वरदान (Mahabharata, Vana Parva, sections 292–296, Ganguli translation). Status: approved 21 Dec 2026,
+  scheduled in Buffer for 21 Dec 2026, 7:00 PM IST. Narada foretells Satyavan's death within a year; three-night vow; Yama takes the thumb-sized life-essence south;
+  boons 1-4 (father-in-law's sight, his kingdom, 100 sons for her father, 100 sons with Satyavan) exclude Satyavan's life, the fifth does not; both get 400 years.
+  Standalone. Voice fix: पाँचवें/पाँचवीं -> tts पाँच्वें/पाँच्वीं. New scenes ო პ ჟ რ ს ტ უ ფ ქ (Georgian; Dastak Series 7 has ე-ნ).
+
+## Next mythology part: none in progress. Pick a new series from the ideas list (e.g. बर्बरीक का शीश or ऋषि दधीचि). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
 2. ~~अष्टावक्र~~ — done (reels 13, 15).
 3. ~~नचिकेता और यमराज~~ — done (reels 09, 11).
-4. सावित्री का चौथा वरदान — how Savitri won Satyavan back with a clever boon (Mahabharata, Vana Parva).
+4. ~~सावित्री का चौथा वरदान~~ — done (reel 17).
 5. रावण का शिव तांडव स्तोत्र — why Ravana lifted Kailash and what happened next (Uttara Kanda tradition).
 6. जरासंध के दो टुकड़े — born in two halves, joined by the rakshasi Jara.
 7. ~~उलूपी और अर्जुन~~ — done (reel 07).
