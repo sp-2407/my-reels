@@ -2304,6 +2304,100 @@ def scene_steel_door(shadow=False):   # inside the control room: the closed stee
     d.rectangle((392, 632, 688, 1048), outline=(20, 24, 28), width=14); d.rounded_rectangle((710, 1060, 750, 1210), radius=14, fill=(150, 156, 160))
     d.rounded_rectangle((390, 420, 690, 530), radius=12, fill=(6, 4, 4)); d.text((540, 474), "02:19", fill=(255, 60, 44), font=_font(92, "Noto Sans:bold"), anchor="mm")
     return add_glow(img, 540, 474, 110, (70, 10, 6))
+# ---------- सावित्री और यमराज (Bharat reel 17) ----------
+def lying(d, x, G, s, col):   # a figure lying on the ground, head to the right
+    d.rounded_rectangle((x - 190 * s, G - 44 * s, x + 130 * s, G + 6 * s), radius=int(20 * s), fill=col)
+    d.ellipse((x + 128 * s, G - 58 * s, x + 184 * s, G - 2 * s), fill=col)
+def yama(img, x, G, s, noose=True):   # Yamaraj: a tall dark dignified figure, crown, red garment edge, red-gold halo; no face
+    img = add_glow(img, x, int(G - 300 * s), int(230 * s), (150, 46, 22)); d = ImageDraw.Draw(img); C = (26, 8, 10)
+    hh = 430 * s
+    d.polygon([(x - 48 * s, G - hh + 70 * s), (x + 48 * s, G - hh + 70 * s), (x + 86 * s, G), (x - 86 * s, G)], fill=(96, 18, 16))   # red robe
+    d.polygon([(x - 34 * s, G - hh + 70 * s), (x + 34 * s, G - hh + 70 * s), (x + 50 * s, G), (x - 50 * s, G)], fill=C)
+    d.ellipse((x - 30 * s, G - hh, x + 30 * s, G - hh + 66 * s), fill=C)
+    d.polygon([(x - 34 * s, G - hh + 14 * s), (x - 40 * s, G - hh - 34 * s), (x - 16 * s, G - hh - 12 * s), (x, G - hh - 62 * s),
+               (x + 16 * s, G - hh - 12 * s), (x + 40 * s, G - hh - 34 * s), (x + 34 * s, G - hh + 14 * s)], fill=(206, 150, 54))   # diadem
+    if noose:
+        hx, hy = x - 104 * s, G - hh + 190 * s
+        d.line((x - 40 * s, G - hh + 90 * s, hx, hy), fill=C, width=int(24 * s))
+        d.ellipse((hx - 46 * s, hy, hx + 46 * s, hy + 120 * s), outline=(222, 176, 90), width=int(8 * s) + 1)   # the noose
+    return img
+def scene_sv_narada():   # King Ashvapati's hall: Narada with his veena speaks, Savitri stands firm
+    img = sky((104, 58, 24), (26, 12, 8), stars=0); img = add_glow(img, 540, 760, 260, (120, 74, 24)); d = ImageDraw.Draw(img); G = 1290; S = (10, 5, 4)
+    d.rectangle((0, G, W, H), fill=S)
+    for x in (70, 330, 750, 1010): d.rectangle((x - 30, 520, x + 30, G), fill=(44, 22, 12)); d.rectangle((x - 52, 500, x + 52, 540), fill=(44, 22, 12))
+    d.rectangle((0, 380, W, 505), fill=(36, 18, 10))
+    person(d, 350, G, 1.35, 1, 0, S); d.ellipse((332, G - 480, 368, G - 440), fill=S)   # Narada, top knot
+    d.line((250, G - 180, 470, G - 420), fill=S, width=14); d.ellipse((220, G - 215, 290, G - 145), fill=S); d.ellipse((448, G - 450, 500, G - 398), fill=S)   # veena
+    woman(d, 740, G, 1.3, S)
+    return img
+def scene_sv_vow():   # night in the ashram: Savitri stands in vow by a lamp; three moons for three nights; Satyavan's hut
+    img = sky((18, 18, 40), (6, 5, 10), stars=170); img = add_glow(img, 400, 1080, 230, (120, 66, 22)); d = ImageDraw.Draw(img); G = 1300; S = (5, 4, 6)
+    for k in range(3): x = 340 + k * 200; d.ellipse((x - 44, 560, x + 44, 648), fill=(208, 206, 186)); d.ellipse((x - 44 + 22 + k * 8, 552, x + 44 + 22 + k * 8, 640), fill=(17, 17, 37))
+    d.rectangle((0, G, W, H), fill=S); hut(d, 840, G + 10, 330, S); d.rectangle((800, G - 110, 880, G), fill=(120, 70, 26))
+    tree(d, 60, G, 800, S); woman(d, 420, G, 1.35, S)
+    img = lamp(img, 250, G, 1.3)
+    return img
+def forest_day(top, bot, G, S):
+    img = sky(top, bot, stars=0); img = add_glow(img, 540, 900, 300, (90, 66, 26)); d = ImageDraw.Draw(img)
+    for i in range(7): tree(d, 40 + i * 170, G, 640 + (i * 137) % 330, (34, 26, 14))
+    d.rectangle((0, G, W, H), fill=S); return img
+def scene_sv_lap():   # the forest: Satyavan's head in Savitri's lap, an axe and cut wood beside them
+    G = 1290; S = (9, 7, 4); img = forest_day((150, 104, 48), (54, 36, 18), G, S); d = ImageDraw.Draw(img)
+    tree(d, 960, G, 1050, S)
+    kneeling(d, 640, G + 14, 1.35, S, bow=-0.15); d.polygon([(600, G - 240), (560, G - 60), (640, G - 30), (690, G - 220)], fill=S)   # Savitri, veil
+    d.polygon([(190, G + 6), (200, G - 26), (330, G - 40), (430, G - 62), (545, G - 104), (570, G - 60), (560, G + 6)], fill=S)   # Satyavan lying back
+    d.line((300, G - 14, 370, G - 96, 440, G - 30), fill=S, width=30, joint="curve"); d.ellipse((540, G - 142, 602, G - 80), fill=S)   # raised knee, head on her lap
+    d.line((830, G + 4, 900, G - 150), fill=S, width=14); d.polygon([(880, G - 160), (960, G - 175), (950, G - 105), (890, G - 125)], fill=(70, 66, 60))   # axe
+    for k in range(3): d.rounded_rectangle((60 + k * 14, G - 34 - k * 30, 200 - k * 10, G - 6 - k * 30), radius=12, fill=(40, 26, 14))
+    return img
+def scene_sv_yama():   # Yama stands over them with the noose, a thumb-sized light in it
+    G = 1300; S = (5, 4, 5); img = sky((40, 18, 24), (10, 5, 8), stars=40); d = ImageDraw.Draw(img)
+    for i in range(7): tree(d, 40 + i * 170, G, 640 + (i * 137) % 330, (16, 9, 12))
+    img = yama(img, 720, G, 1.5); d = ImageDraw.Draw(img); d.rectangle((0, G, W, H), fill=S)
+    img = add_glow(img, 564, 1030, 60, (220, 170, 90)); d = ImageDraw.Draw(img)
+    person(d, 564, 1068, 0.2, 1, 0, (255, 236, 180))   # the life-essence, the size of a thumb
+    lying(d, 330, G + 4, 1.0, S); kneeling(d, 190, G + 14, 1.1, S, bow=0.2)
+    return img
+def scene_sv_follow():   # Yama walks south into the dusk, Savitri follows a few steps behind
+    G = 1290; S = (6, 4, 6); img = sky((66, 30, 44), (150, 62, 30), stars=30); d = ImageDraw.Draw(img)
+    d.polygon([(0, 1010), (260, 900), (520, 990), (800, 880), (W, 980), (W, G), (0, G)], fill=(48, 22, 26))
+    d.rectangle((0, G, W, H), fill=S); img = yama(img, 780, G, 1.15); img = add_glow(img, 660, 1092, 46, (220, 170, 90)); d = ImageDraw.Draw(img); d.rectangle((0, G, W, H), fill=S)
+    person(d, 660, 1122, 0.16, 1, 0, (255, 236, 180))
+    tree(d, 60, G, 760, S); woman(d, 330, G, 1.15, S, 0.8)
+    return img
+def scene_sv_boons():   # face to face: the granted boons as lights (eyes, crown, brothers) rising between Yama and Savitri
+    G = 1300; S = (6, 4, 6); img = sky((34, 20, 44), (12, 6, 12), stars=120)
+    for k, (x, y) in enumerate(((300, 700), (480, 600), (660, 700))): img = add_glow(img, x, y, 90, (120, 84, 34))
+    img = yama(img, 830, G, 1.2, noose=False); d = ImageDraw.Draw(img); d.rectangle((0, G, W, H), fill=S); Y = (255, 214, 120)
+    d.polygon([(250, 700), (300, 668), (350, 700), (300, 732)], outline=Y, width=7); d.ellipse((284, 684, 316, 716), fill=Y)   # eyesight
+    d.polygon([(436, 632), (428, 568), (458, 596), (480, 552), (502, 596), (532, 568), (524, 632)], fill=Y)   # the kingdom
+    for k in range(5): person(d, 616 + k * 22, 736, 0.2, 1, 0, Y)   # a hundred sons
+    woman(d, 290, G, 1.25, S)
+    return img
+def scene_sv_caught():   # the fourth boon: a hundred small lights around Savitri, Yama still
+    G = 1300; S = (6, 4, 6); img = sky((60, 34, 30), (16, 8, 8), stars=0); img = add_glow(img, 330, 900, 300, (130, 84, 30))
+    img = yama(img, 800, G, 1.3, noose=False); d = ImageDraw.Draw(img); d.rectangle((0, G, W, H), fill=S)
+    for k in range(100):
+        a = math.pi * (1.02 + 0.96 * (k % 20) / 19); r = 250 + (k // 20) * 42; x, y = 330 + math.cos(a) * r, 1000 + math.sin(a) * r
+        if 20 < x < 640: d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=(255, 220, 130))
+    woman(d, 330, G, 1.35, S)
+    return img
+def scene_sv_free():   # the noose is untied: Yama's open noose, the small light flies free
+    G = 1300; S = (6, 4, 6); img = sky((90, 50, 40), (200, 120, 60), stars=0)
+    img = yama(img, 790, G, 1.3, noose=False); d = ImageDraw.Draw(img); d.rectangle((0, G, W, H), fill=S)
+    d.line((742, G - 440, 640, G - 330), fill=(26, 8, 10), width=30)
+    d.line([(640 - 14 * math.sin(i / 3), G - 330 + i * 9) for i in range(32)], fill=(222, 176, 90), width=9)   # open rope hanging straight
+    for k in range(12): t = k / 11; r = 5 + 5 * t; x, y = 620 - 230 * t, 950 - 220 * math.sin(t * 2.2); d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 224, 150))
+    img = add_glow(img, 390, 770, 90, (240, 190, 110)); d = ImageDraw.Draw(img); person(d, 390, 806, 0.24, 1, 0, (255, 246, 214), arm_up=True)
+    woman(d, 250, G, 1.25, S)
+    return img
+def scene_sv_wake():   # night path home: Satyavan alive, walking beside Savitri towards the ashram lamp
+    G = 1300; S = (4, 4, 6); img = moon(sky((24, 26, 52), (8, 8, 16), stars=160), 780, 640, 62); img = add_glow(img, 480, 1100, 280, (74, 66, 80)); d = ImageDraw.Draw(img)
+    d.rectangle((0, G, W, H), fill=S); d.polygon([(380, G), (640, G), (1000, H), (100, H)], fill=(18, 17, 24))
+    for x, h in ((60, 980), (190, 700), (960, 900)): tree(d, x, G, h, S)
+    person(d, 430, G + 30, 1.25, 1, 0.5, S); woman(d, 580, G + 30, 1.2, S, 0.6)
+    hut(d, 850, G + 6, 170, S); d.rectangle((830, G - 60, 870, G), fill=(230, 150, 60))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -2340,7 +2434,9 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "Ձ": scene_kohinoor, "Ղ": scene_peacock_throne, "Ճ": scene_nadir, "Մ": scene_lahore, "Յ": scene_duleep,
           "Ն": scene_exhibition, "Շ": scene_recut, "Ո": scene_crown,   # Kohinoor (Bharat reel 16)
           "ე": scene_tower, "ვ": scene_control, "ზ": scene_feed_cup, "თ": scene_two_clocks, "ი": scene_cup_floor,
-          "კ": scene_feed_empty, "ნ": scene_feed_figure, "ლ": scene_phone_call, "მ": scene_steel_door}   # camera number 6 (Dastak Series 7), Georgian keys
+          "კ": scene_feed_empty, "ნ": scene_feed_figure, "ლ": scene_phone_call, "მ": scene_steel_door,   # camera number 6 (Dastak Series 7), Georgian keys
+          "ო": scene_sv_narada, "პ": scene_sv_vow, "ჟ": scene_sv_lap, "რ": scene_sv_yama, "ს": scene_sv_follow,
+          "ტ": scene_sv_boons, "უ": scene_sv_caught, "ფ": scene_sv_free, "ქ": scene_sv_wake}   # Savitri (Bharat reel 17); Georgian keys
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
