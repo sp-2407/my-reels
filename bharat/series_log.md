@@ -81,6 +81,13 @@ Next reel type: look at the last entry below and pick the other type.
   boons 1-4 (father-in-law's sight, his kingdom, 100 sons for her father, 100 sons with Satyavan) exclude Satyavan's life, the fifth does not; both get 400 years.
   Standalone. Voice fix: पाँचवें/पाँचवीं -> tts पाँच्वें/पाँच्वीं. New scenes ო პ ჟ რ ს ტ უ ფ ქ (Georgian; Dastak Series 7 has ე-ნ).
 
+- Reel 18 — इतिहास — ललितादित्य मुक्तापीड: जो सम्राट लौटा ही नहीं (Karkota king of Kashmir, c. 724–760 CE per historians; Kalhana's Rajatarangini, 12th c.;
+  defeat of Yashovarman of Kannauj per Kalhana; his envoy reached the Tang court in 733 per the New Book of Tang; Martand sun temple ruins near Anantnag;
+  historians say Kalhana exaggerated the conquests; Kalhana's three accounts of his end: fought on, died in unseasonal snow in Aryanaka, or gave his life to fire).
+  Sources: Wikipedia "Lalitaditya Muktapida", "Martand Sun Temple". Status: approved 22 Dec 2026, scheduled in Buffer for 22 Dec 2026, 7:00 PM IST.
+  Parihasapura line cut for length (81 s -> 56 s). New scenes ღ (valley), ყ (victory), შ (Tang envoy), ჩ (Martand), ც (Parihasapura, unused), ძ (messenger), წ (three accounts);
+  Georgian keys; new helpers peaks(), rider() (seated, crown optional).
+
 ## Next mythology part: none in progress. Pick a new series from the ideas list (e.g. बर्बरीक का शीश or ऋषि दधीचि). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
@@ -102,7 +109,7 @@ Next reel type: look at the last entry below and pick the other type.
 4. ~~रूपकुंड झील के कंकाल~~ — done (reel 04).
 5. ~~गोलकोंडा का ध्वनि संकेत~~ — done (reel 10).
 6. नालंदा — the library said to have burned for months.
-7. ललितादित्य मुक्तापीड — the Kashmir emperor few people know.
+7. ~~ललितादित्य मुक्तापीड~~ — done (reel 18).
 8. ~~लोथल का डॉकयार्ड~~ — done (reel 08).
 9. ~~कैलाश मंदिर, एलोरा~~ — done (reel 02).
 10. ~~रानी की वाव~~ — done (reel 06).
