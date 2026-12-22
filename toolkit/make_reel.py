@@ -2433,6 +2433,104 @@ def scene_sv_wake():   # night path home: Satyavan alive, walking beside Savitri
     person(d, 430, G + 30, 1.25, 1, 0.5, S); woman(d, 580, G + 30, 1.2, S, 0.6)
     hut(d, 850, G + 6, 170, S); d.rectangle((830, G - 60, 870, G), fill=(230, 150, 60))
     return img
+# ---------- ललितादित्य मुक्तापीड (Bharat reel 18) ----------
+def peaks(d, base, col, cap=(220, 226, 236), seed=0):   # a Himalayan range with snow caps
+    rnd = random.Random(seed); xs = list(range(-100, W + 200, 180))
+    for x in xs:
+        h = rnd.randint(300, 520); w = rnd.randint(200, 300)
+        d.polygon([(x - w, base), (x, base - h), (x + w, base)], fill=col)
+        d.polygon([(x - w * 0.28, base - h * 0.72), (x, base - h), (x + w * 0.28, base - h * 0.72), (x + w * 0.1, base - h * 0.78), (x - w * 0.08, base - h * 0.7)], fill=cap)
+def rider(d, x, G, s, side, col, banner=None, crown=True):   # a king on horseback, crown, optional banner
+    horse(d, x, G, s, side, col)
+    hx = x - side * 10 * s; sy = G - 170 * s; hy = sy - 230 * s   # seated: saddle line, head top
+    d.polygon([(hx - 30 * s, sy), (hx + 30 * s, sy), (hx + 28 * s, hy + 60 * s), (hx - 28 * s, hy + 60 * s)], fill=col)   # torso
+    d.ellipse((hx - 20 * s, hy + 6 * s, hx + 20 * s, hy + 52 * s), fill=col)   # head
+    d.line([(hx, sy - 10 * s), (hx + side * 30 * s, sy + 50 * s), (hx + side * 16 * s, sy + 105 * s)], fill=col, width=int(20 * s) + 1, joint="curve")   # leg down the flank
+    d.line([(hx + side * 20 * s, hy + 80 * s), (hx + side * 70 * s, sy - 40 * s)], fill=col, width=int(14 * s) + 1)   # arm to the reins
+    if crown: d.polygon([(hx - 20 * s, hy + 6 * s), (hx - 24 * s, hy - 26 * s), (hx - 8 * s, hy - 10 * s), (hx, hy - 34 * s), (hx + 8 * s, hy - 10 * s), (hx + 24 * s, hy - 26 * s), (hx + 20 * s, hy + 6 * s)], fill=col)
+    if banner:
+        px = x + side * 60 * s; d.line((px, G - 160 * s, px, G - 620 * s), fill=col, width=int(10 * s) + 1)
+        d.polygon([(px, G - 620 * s), (px + side * 150 * s, G - 585 * s), (px, G - 540 * s)], fill=banner)
+def scene_lal_valley():   # dawn over the Kashmir valley: snow peaks, a crowned king on horseback on a ridge
+    img = sky((70, 80, 120), (220, 140, 90), stars=0); img = add_glow(img, 700, 900, 260, (140, 90, 40)); d = ImageDraw.Draw(img)
+    peaks(d, 1060, (60, 62, 90), seed=3); d.polygon([(0, 1120), (300, 1060), (700, 1110), (W, 1050), (W, H), (0, H)], fill=(40, 40, 52))
+    d.rectangle((0, 1140, W, 1175), fill=(110, 120, 150))   # lake in the valley
+    S = (10, 8, 12); G = 1360
+    d.polygon([(0, G - 40), (400, G - 120), (800, G - 80), (W, G - 30), (W, H), (0, H)], fill=S)
+    for x in (80, 990): tree(d, x, G - 60, 380, S)
+    rider(d, 520, G - 105, 1.15, 1, S, banner=(150, 40, 30))
+    return img
+def scene_lal_victory():   # dusk battlefield: the Kashmir king on horseback, a defeated king kneeling, banners
+    img = sky((150, 70, 32), (40, 16, 10), stars=0); img = add_glow(img, 540, 860, 300, (130, 70, 25)); d = ImageDraw.Draw(img)
+    d.ellipse((440, 760, 640, 960), fill=(240, 160, 80)); S = (12, 6, 4); G = 1320
+    d.rectangle((0, G, W, H), fill=S)
+    for x in range(40, W, 120): d.line((x, G, x + 10, G - 260 - (x % 3) * 40), fill=(30, 14, 8), width=6)   # spears of the far army
+    rider(d, 330, G, 1.3, 1, S, banner=(150, 40, 30))
+    kneeling(d, 760, G + 10, 1.25, S, bow=0.45)
+    d.line((640, G - 10, 860, G - 40), fill=S, width=10)   # a sword laid down
+    return img
+def scene_lal_envoy():   # 733: an envoy's caravan crossing a mountain pass towards a gate with curved roofs
+    img = sky((120, 90, 80), (230, 170, 110), stars=0); d = ImageDraw.Draw(img)
+    peaks(d, 1000, (90, 80, 96), seed=7); S = (16, 10, 10); G = 1330
+    d.polygon([(0, 1150), (W, 1000), (W, H), (0, H)], fill=(50, 34, 30))
+    d.rectangle((700, 700, 1000, 1010), fill=S)   # the gate tower
+    for k, (y, w) in enumerate(((700, 220), (600, 180))):   # two curved roofs
+        d.polygon([(850 - w, y + 20), (850 - w + 40, y - 10), (850 + w - 40, y - 10), (850 + w, y + 20), (850 + w - 20, y + 30), (850 - w + 20, y + 30)], fill=S)
+        if k == 1: d.rectangle((760, 630, 940, 700), fill=S)
+    d.rounded_rectangle((800, 880, 900, 1010), radius=50, fill=(240, 200, 130))
+    for k, x in enumerate((140, 330, 520)):
+        yy = 1150 - x * 150 / W + 30
+        (horse if k != 1 else camel)(d, x, yy, 0.5, 1, S)
+    person(d, 60, 1200, 0.6, 1, 0.5, S)
+    d.rectangle((0, G, W, H), fill=S)
+    return img
+def scene_martand():   # Martand today: the ruined sun temple on its plateau, colonnade walls, snow peaks behind, the sun
+    img = sky((90, 110, 160), (230, 180, 120), stars=0); img = add_glow(img, 540, 520, 220, (160, 120, 60)); d = ImageDraw.Draw(img)
+    d.ellipse((480, 460, 600, 580), fill=(255, 226, 150))
+    peaks(d, 980, (110, 116, 150), seed=11); S = (60, 46, 36); G = 1280
+    d.rectangle((0, 980, W, H), fill=(80, 90, 60)); d.rectangle((0, G, W, H), fill=(50, 56, 38))
+    for x in range(60, W - 40, 64):   # the courtyard colonnade, broken to different heights
+        h = 120 + (x * 37) % 90; d.rectangle((x, G - h, x + 40, G), fill=S); d.rectangle((x - 6, G - h - 14, x + 46, G - h), fill=S)
+    d.polygon([(380, G), (380, G - 340), (440, G - 400), (640, G - 400), (700, G - 340), (700, G)], fill=(70, 54, 42))   # central shrine, roof gone
+    d.polygon([(470, G), (470, G - 230), (540, G - 300), (610, G - 230), (610, G)], fill=(26, 20, 16))   # trefoil doorway
+    for x in (360, 720): d.rectangle((x - 10, G - 260, x + 30, G), fill=(64, 50, 40))
+    return img
+def scene_parihasapura():   # the new capital Parihasapura at golden hour: temples, palace, a tall pillar with Garuda on top
+    img = sky((200, 130, 60), (80, 40, 20), stars=0); img = add_glow(img, 540, 800, 360, (150, 100, 30)); d = ImageDraw.Draw(img)
+    S = (24, 12, 6); G = 1320
+    peaks(d, 1000, (110, 70, 50), cap=(240, 210, 170), seed=5)
+    d.rectangle((0, 1000, W, H), fill=(60, 32, 16))
+    for x, h in ((140, 360), (330, 460), (760, 420), (940, 320)):   # pyramid-roofed Kashmiri temples
+        d.rectangle((x - 70, G - h * 0.5, x + 70, G), fill=S); d.polygon([(x - 100, G - h * 0.5), (x, G - h), (x + 100, G - h * 0.5)], fill=S)
+        d.polygon([(x - 70, G - h * 0.72), (x, G - h * 1.12), (x + 70, G - h * 0.72)], fill=S)
+    d.rectangle((520, 560, 560, G), fill=(200, 150, 60))   # the pillar
+    d.ellipse((500, 470, 580, 560), fill=(230, 180, 70)); d.polygon([(540, 500), (430, 450), (500, 520)], fill=(230, 180, 70)); d.polygon([(540, 500), (650, 450), (580, 520)], fill=(230, 180, 70))   # Garuda, wings spread
+    img = add_glow(img, 540, 520, 110, (120, 90, 30)); d = ImageDraw.Draw(img)
+    d.rectangle((0, G, W, H), fill=S)
+    return img
+def scene_lal_messenger():   # a lone messenger rides back out of the snowy mountains; the army is gone
+    img = sky((60, 66, 86), (140, 140, 156), stars=0); d = ImageDraw.Draw(img)
+    peaks(d, 1050, (90, 96, 120), seed=13); S = (14, 14, 20); G = 1330
+    d.polygon([(0, 1100), (W, 1040), (W, H), (0, H)], fill=(190, 196, 210))   # snowfield
+    d.polygon([(560, 1060), (620, 1060), (900, G), (300, G)], fill=(160, 166, 184))   # the road down
+    rider(d, 600, G - 30, 0.9, -1, S, crown=False)
+    for k in range(60): x = (k * 173) % W; y = (k * 311) % 1300; d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=(230, 234, 240))
+    d.rectangle((0, G, W, H), fill=(170, 176, 192))
+    return img
+def scene_lal_three():   # the three accounts: a blizzard; a banner going on, a riderless horse in the snow, a far glow of fire
+    img = sky((40, 44, 60), (110, 112, 130), stars=0); d = ImageDraw.Draw(img)
+    peaks(d, 1050, (70, 74, 96), seed=17); G = 1330; S = (12, 12, 18)
+    d.rectangle((0, 1050, W, H), fill=(180, 184, 200))
+    img = add_glow(img, 880, 1060, 130, (170, 70, 20)); d = ImageDraw.Draw(img)
+    d.polygon([(840, 1100), (880, 990), (920, 1100)], fill=(240, 150, 60))   # a distant fire
+    d.line((200, G - 40, 200, G - 520), fill=S, width=10); d.polygon([(200, G - 520), (350, G - 480), (200, G - 440)], fill=(140, 40, 30))   # banner going on
+    person(d, 160, G - 40, 1.0, 1, 0.6, S)
+    horse(d, 560, G - 10, 0.85, -1, S)   # riderless horse
+    for k in range(140): x = (k * 197) % W; y = (k * 263) % H; r = 3 + k % 4; d.ellipse((x - r, y - r, x + r, y + r), fill=(236, 238, 244))
+    d.text((200, 900), "?", fill=(240, 240, 250), font=_font(110, "Noto Sans:bold"), anchor="mm")
+    d.text((560, 940), "?", fill=(240, 240, 250), font=_font(110, "Noto Sans:bold"), anchor="mm")
+    d.text((880, 880), "?", fill=(240, 240, 250), font=_font(110, "Noto Sans:bold"), anchor="mm")
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -2472,7 +2570,9 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "კ": scene_feed_empty, "ნ": scene_feed_figure, "ლ": scene_phone_call, "მ": scene_steel_door,   # camera number 6 (Dastak Series 7), Georgian keys
           "შ": scene_door_shadow, "ღ": scene_control_nocup, "ჩ": scene_feed_seated, "ც": scene_register, "ჯ": scene_handle,   # camera number 6 Part 2
           "ო": scene_sv_narada, "პ": scene_sv_vow, "ჟ": scene_sv_lap, "რ": scene_sv_yama, "ს": scene_sv_follow,
-          "ტ": scene_sv_boons, "უ": scene_sv_caught, "ფ": scene_sv_free, "ქ": scene_sv_wake}   # Savitri (Bharat reel 17); Georgian keys
+          "ტ": scene_sv_boons, "უ": scene_sv_caught, "ფ": scene_sv_free, "ქ": scene_sv_wake,   # Savitri (Bharat reel 17); Georgian keys
+          "ღ": scene_lal_valley, "ყ": scene_lal_victory, "შ": scene_lal_envoy, "ჩ": scene_martand, "ც": scene_parihasapura,
+          "ძ": scene_lal_messenger, "წ": scene_lal_three}   # Lalitaditya (Bharat reel 18); Georgian keys
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
