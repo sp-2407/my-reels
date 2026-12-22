@@ -172,10 +172,20 @@ Characters: Suraj (night guard, alone in a Noida office building, main), his sup
   floor, "კ" camera: empty chair, "ნ" camera: figure, "ლ" phone call + NO SIGNAL, "მ" steel door (shadow after the knock).
   cctv(cup_broken, guard, door_open, figure, clock) draws any camera 6 picture. New sfx "crash" (china cup breaking, at line end).
 
+- Part 2 (scheduled 22 Dec 2026, 8:30 PM via Buffer, reels/reel_20.mp4, stories/part20.json; intro on; 57.7 s, speed 1.1):
+  Knocking at the door; camera 6 (02:30) shows the dark figure sitting in Suraj's chair, writing in his register. The real register's
+  last line is wet ink: "दरवाज़ा मत खोलना — रमेश". Tiwari ji on the phone: 5 years ago night guard Ramesh vanished from here on this
+  same night. Then Tiwari ji's voice calls from outside the door, "सूरज, मैं हूँ, दरवाज़ा खोलो", but Tiwari ji is still on the phone.
+  The door handle starts turning by itself. Open threads for Part 3: the figure inside = Ramesh, warning Suraj (protector); the thing
+  outside copying voices = what took Ramesh; real time ~2:20, Ramesh vanished at 2:30 (camera shows 02:30); state the twist plainly.
+- Toolkit note: Part 2 scenes "შ" steel door with shadow + 02:20, "ღ" Suraj before monitors (cam 6: seated figure), "ჩ" cam 6 seated
+  figure writing (cctv(seated=True)), "ც" duty register with the wet line, "ჯ" door handle turning down by itself (per frame).
+- Voice note (Shubham, 22 Dec): खटखटा was mispronounced; write "खट्खटा" in the tts field.
+
 ## Monday 21 Dec note: no-intro reels 07-09 averaged 7.9 s watch time, intro reels 10-18 averaged 7.0 s (small gap, few reels).
 Best watch time so far: reel 15 (12.2 s). Asked Shubham whether Parts 2-3 of Series 7 should skip the intro; no answer yet.
 
-## Next run: Series 7 Part 2 (reel 20). Keep the intro on unless Shubham says otherwise.
+## Next run: Series 7 Part 3 FINAL (reel 21). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
