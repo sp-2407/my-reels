@@ -2195,7 +2195,7 @@ def scene_crown():   # today: a crown under glass in a dark room, the big diamon
     d.rectangle((0, 1330, W, H), fill=(4, 4, 8))
     return img
 # ---- Camera number 6 (Dastak Series 7): night guard Suraj in an office control room ----
-def cctv(cup_broken=False, guard=True, door_open=False, figure=False, clock="02:10", w=960, h=860):
+def cctv(cup_broken=False, guard=True, door_open=False, figure=False, clock="02:10", seated=False, w=960, h=860):
     """The picture of CCTV camera 6: the control room seen from a high corner, green-grey."""
     im = Image.new("RGB", (w, h), (58, 72, 66)); d = ImageDraw.Draw(im)
     d.polygon([(0, 560), (w, 470), (w, h), (0, h)], fill=(84, 98, 90))                               # floor
@@ -2220,6 +2220,13 @@ def cctv(cup_broken=False, guard=True, door_open=False, figure=False, clock="02:
         e.ellipse((560, 175, 632, 275), fill=255); e.polygon([(545, 280), (648, 280), (672, 690), (524, 690)], fill=255)
         e.line((552, 300, 510, 560), fill=255, width=20); e.line((642, 300, 684, 560), fill=255, width=20)
         im.paste(F, (0, 0), m.filter(ImageFilter.GaussianBlur(5))); d = ImageDraw.Draw(im)
+    if seated:   # the tall dark figure sits in Suraj's chair, bent over the register on the desk, writing
+        F = (0, 0, 0); m = Image.new("L", (w, h)); e = ImageDraw.Draw(m)
+        e.ellipse((330, 250, 402, 350), fill=255); e.polygon([(360, 340), (470, 330), (505, 610), (352, 610)], fill=255)
+        e.line((380, 380, 250, 450), fill=255, width=24); e.line((470, 400, 300, 470), fill=255, width=22)
+        e.line((372, 612, 320, 620, 312, 730), fill=255, width=34); e.line((470, 612, 430, 620, 425, 730), fill=255, width=30)
+        d.polygon([(180, 455), (300, 444), (300, 470), (180, 482)], fill=(214, 220, 206))   # open register on the desk
+        im.paste(F, (0, 0), m.filter(ImageFilter.GaussianBlur(5))); d = ImageDraw.Draw(im)
     a = np.asarray(im, np.float32); a[::4] *= 0.72; a += np.random.randn(h, w, 1) * 9                  # scan lines + noise
     im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
     f = _font(54, "Noto Sans:bold")
@@ -2232,6 +2239,7 @@ def feed_scene(**kw):   # camera 6 filling a monitor in the dark
 def scene_feed_cup(): return feed_scene(cup_broken=True)
 def scene_feed_empty(): return feed_scene(cup_broken=True, guard=False, door_open=True, clock="02:20")
 def scene_feed_figure(): return feed_scene(cup_broken=True, guard=False, door_open=True, figure=True, clock="02:20")
+def scene_feed_seated(): return feed_scene(cup_broken=True, guard=False, door_open=True, seated=True, clock="02:30")
 def scene_tower():   # glass office tower in Noida at night, everything dark but one ground-floor window
     img = sky((14, 16, 32), (6, 6, 12), 60); d = ImageDraw.Draw(img); rng = random.Random(5)
     for k in range(9):
@@ -2244,9 +2252,9 @@ def scene_tower():   # glass office tower in Noida at night, everything dark but
     img = add_glow(img, 430, 1240, 110, (110, 120, 84)); d = ImageDraw.Draw(img); d.rectangle((375, 1200, 485, 1285), fill=(196, 214, 168)); d.line((430, 1200, 430, 1285), fill=(20, 24, 30), width=6)
     d.ellipse((398, 1222, 420, 1246), fill=(8, 10, 10)); d.rectangle((390, 1246, 426, 1285), fill=(8, 10, 10))
     return img
-def monitor_wall(dead6=False):   # nine CCTV monitors, number 6 brighter (or dead)
+def monitor_wall(dead6=False, cam=None):   # nine CCTV monitors, number 6 brighter (or dead)
     img = Image.fromarray(np.full((H, W, 3), (9, 11, 15), np.uint8)); img = add_glow(img, 540, 720, 520, (22, 32, 34)); d = ImageDraw.Draw(img); rng = random.Random(3)
-    big = cctv(cup_broken=True).resize((296, 220))
+    big = cctv(**(cam or {"cup_broken": True})).resize((296, 220))
     for k in range(9):
         x = 60 + (k % 3) * 326; y = 420 + (k // 3) * 250; d.rounded_rectangle((x, y, x + 308, y + 232), radius=10, fill=(18, 20, 24))
         if k == 5:
@@ -2267,6 +2275,32 @@ def scene_control():   # Suraj from behind before the monitors, steel-white tea 
     d.line((520, 1150, 640, 1230, 690, 1130), fill=(1, 1, 2), width=44, joint="curve")
     d.rectangle((662, 1040, 736, 1130), fill=(226, 230, 224)); d.arc((722, 1056, 772, 1112), 270, 90, fill=(226, 230, 224), width=10); d.ellipse((662, 1030, 736, 1052), fill=(120, 74, 40))
     for k in range(2): d.line([(684 + k * 28 + 7 * math.sin(q / 2), 1022 - q * 9) for q in range(9)], fill=(110, 120, 118), width=4)   # steam
+    return img
+def scene_control_nocup():   # Suraj from behind, empty-handed, staring at monitor 6: someone sits in his chair
+    img = monitor_wall(cam={"cup_broken": True, "guard": False, "door_open": True, "seated": True, "clock": "02:30"}); d = ImageDraw.Draw(img); guard_back(d, 400, 1270, 1.15)
+    return img
+def scene_register():   # close-up of the duty register: old rows, and a fresh wet line in ink
+    img = Image.fromarray(np.full((H, W, 3), (10, 11, 14), np.uint8)); img = add_glow(img, 540, 860, 520, (60, 64, 58)); d = ImageDraw.Draw(img)
+    d.polygon([(90, 470), (1000, 440), (1040, 1290), (50, 1310)], fill=(206, 204, 186)); d.line((545, 455, 545, 1300), fill=(150, 146, 130), width=6)
+    for k in range(13): y = 540 + k * 56; d.line((110, y + 4, 1010, y - 10), fill=(160, 170, 190), width=2)
+    rng = random.Random(7); f = _font(34, "Noto Sans:bold")
+    for k in range(9):
+        y = 520 + k * 56; d.text((130, y), f"2{k % 2}/12  02:{10 + k:02d}", fill=(60, 70, 110), font=f)
+        x = 600
+        while x < 960: wl = rng.randint(30, 90); d.line((x, y + 26, x + wl, y + 22), fill=(60, 70, 110), width=4); x += wl + 20
+    d.text((540, 1080), "दरवाज़ा मत खोलना", fill=(20, 22, 40), font=_font(82, "Noto Sans Devanagari:bold"), anchor="mm")
+    d.text((780, 1180), "— रमेश", fill=(20, 22, 40), font=_font(64, "Noto Sans Devanagari:bold"), anchor="mm")
+    d.line((300, 1135, 300, 1240), fill=(20, 22, 40), width=8); d.ellipse((288, 1236, 312, 1262), fill=(20, 22, 40))   # a wet ink drip
+    return img
+def scene_handle():   # close-up of the steel door handle; it turns down by itself (animated in the frame loop)
+    img = Image.fromarray(np.full((H, W, 3), (40, 46, 52), np.uint8)); img = add_glow(img, 540, 760, 420, (66, 74, 78)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, 150, H), fill=(12, 14, 17)); d.rectangle((150, 0, 175, H), fill=(26, 30, 34))
+    d.rounded_rectangle((470, 560, 610, 1060), radius=30, fill=(120, 126, 130)); d.ellipse((510, 920, 570, 1000), fill=(20, 22, 26)); d.rectangle((530, 960, 550, 1020), fill=(20, 22, 26))
+    return img
+def draw_handle(img, ang):   # lever from the rose at (540, 720), ang degrees below horizontal
+    d = ImageDraw.Draw(img); a = math.radians(ang); x2, y2 = 540 + 330 * math.cos(a), 720 + 330 * math.sin(a)
+    d.line((540, 720, x2, y2), fill=(196, 202, 206), width=58); d.ellipse((x2 - 30, y2 - 30, x2 + 30, y2 + 30), fill=(196, 202, 206))
+    d.ellipse((480, 660, 600, 780), fill=(170, 176, 180)); d.ellipse((520, 700, 560, 740), fill=(90, 96, 100))
     return img
 def scene_two_clocks():   # the wall clock says 2:00, camera 6 says 02:10
     img = Image.fromarray(np.full((H, W, 3), (16, 19, 25), np.uint8)); img = add_glow(img, 540, 640, 380, (34, 36, 36)); d = ImageDraw.Draw(img)
@@ -2294,7 +2328,8 @@ def scene_phone_call():   # Suraj on the phone, monitor 6 is suddenly dead: NO S
     img = monitor_wall(dead6=True); d = ImageDraw.Draw(img); guard_back(d, 420, 1270, 1.15)
     d.line((540, 1240, 610, 1130, 520, 1000), fill=(1, 1, 2), width=44, joint="curve"); d.rounded_rectangle((486, 930, 522, 1040), radius=8, fill=(40, 50, 62))
     return add_glow(img, 506, 980, 60, (50, 80, 110))
-def scene_steel_door(shadow=False):   # inside the control room: the closed steel door with a frosted pane, digital clock 02:19 above
+def scene_door_shadow(): return scene_steel_door(True, "02:20")
+def scene_steel_door(shadow=False, clock="02:19"):   # inside the control room: the closed steel door with a frosted pane, digital clock 02:19 above
     img = Image.fromarray(np.full((H, W, 3), (17, 20, 25), np.uint8)); d = ImageDraw.Draw(img)
     d.rectangle((270, 560, 810, 1500), fill=(9, 11, 14)); d.rectangle((296, 584, 784, 1500), fill=(48, 55, 62)); d.rectangle((320, 1120, 760, 1420), outline=(38, 44, 50), width=8)
     img = add_glow(img, 540, 830, 190, (46, 54, 50)); d = ImageDraw.Draw(img); d.rectangle((400, 640, 680, 1040), fill=(120, 134, 128))
@@ -2302,7 +2337,7 @@ def scene_steel_door(shadow=False):   # inside the control room: the closed stee
         m = Image.new("L", (W, H)); e = ImageDraw.Draw(m); e.ellipse((484, 690, 596, 838), fill=255); e.polygon([(440, 850), (640, 850), (665, 1040), (415, 1040)], fill=255)
         mk = Image.new("L", (W, H)); ImageDraw.Draw(mk).rectangle((400, 640, 680, 1040), fill=255); m = Image.composite(m.filter(ImageFilter.GaussianBlur(9)), Image.new("L", (W, H)), mk); img.paste((6, 8, 9), (0, 0), m); d = ImageDraw.Draw(img)
     d.rectangle((392, 632, 688, 1048), outline=(20, 24, 28), width=14); d.rounded_rectangle((710, 1060, 750, 1210), radius=14, fill=(150, 156, 160))
-    d.rounded_rectangle((390, 420, 690, 530), radius=12, fill=(6, 4, 4)); d.text((540, 474), "02:19", fill=(255, 60, 44), font=_font(92, "Noto Sans:bold"), anchor="mm")
+    d.rounded_rectangle((390, 420, 690, 530), radius=12, fill=(6, 4, 4)); d.text((540, 474), clock, fill=(255, 60, 44), font=_font(92, "Noto Sans:bold"), anchor="mm")
     return add_glow(img, 540, 474, 110, (70, 10, 6))
 # ---------- सावित्री और यमराज (Bharat reel 17) ----------
 def lying(d, x, G, s, col):   # a figure lying on the ground, head to the right
@@ -2435,6 +2470,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "Ն": scene_exhibition, "Շ": scene_recut, "Ո": scene_crown,   # Kohinoor (Bharat reel 16)
           "ე": scene_tower, "ვ": scene_control, "ზ": scene_feed_cup, "თ": scene_two_clocks, "ი": scene_cup_floor,
           "კ": scene_feed_empty, "ნ": scene_feed_figure, "ლ": scene_phone_call, "მ": scene_steel_door,   # camera number 6 (Dastak Series 7), Georgian keys
+          "შ": scene_door_shadow, "ღ": scene_control_nocup, "ჩ": scene_feed_seated, "ც": scene_register, "ჯ": scene_handle,   # camera number 6 Part 2
           "ო": scene_sv_narada, "პ": scene_sv_vow, "ჟ": scene_sv_lap, "რ": scene_sv_yama, "ს": scene_sv_follow,
           "ტ": scene_sv_boons, "უ": scene_sv_caught, "ფ": scene_sv_free, "ქ": scene_sv_wake}   # Savitri (Bharat reel 17); Georgian keys
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
@@ -2580,7 +2616,11 @@ def draw_frame(tm, f):
     if key in "QZcexpΔΠԴԶ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
-    if key in "ზკნ":   # CCTV picture: blinking REC dot and a bright interference bar rolling down
+    if key == "შ":
+        for kt in KNOCK_TIMES:
+            if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
+    if key == "ჯ": img = draw_handle(img.copy(), 2 + 46 * min(1.0, local / 3.0))   # the handle slowly turns down by itself
+    if key in "ზკნჩ":   # CCTV picture: blinking REC dot and a bright interference bar rolling down
         d = ImageDraw.Draw(img)
         if int(tm * 1.6) % 2 == 0: d.ellipse((930, 470, 966, 506), fill=(230, 40, 34))
         by = 432 + int(local * 210) % 820; a = np.asarray(img.crop((60, by, 1020, by + 40)), np.float32)
