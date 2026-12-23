@@ -88,7 +88,13 @@ Next reel type: look at the last entry below and pick the other type.
   Parihasapura line cut for length (81 s -> 56 s). New scenes ღ (valley), ყ (victory), შ (Tang envoy), ჩ (Martand), ც (Parihasapura, unused), ძ (messenger), წ (three accounts);
   Georgian keys; new helpers peaks(), rider() (seated, crown optional).
 
-## Next mythology part: none in progress. Pick a new series from the ideas list (e.g. बर्बरीक का शीश or ऋषि दधीचि). Check the source first.
+- Reel 19 — पौराणिक कथा — ऋषि दधीचि और वज्र, भाग 1 (Mahabharata, Vana Parva, sections 100–101, Ganguli translation). Status: approved 23 Dec 2026,
+  scheduled in Buffer for 23 Dec 2026, 8:45 PM IST (7 PM slot had passed at approval; time chosen by Shubham). Vritra and the Kalakeyas rout the gods; Brahma
+  sends them to Dadhicha for his bones; at his ashram across the Saraswati he gives up his body by his own will; Tvashtri makes the six-sided, roaring vajra;
+  Indra kills Vritra; the Kalakeyas hide in the sea and plot against the rishis. Ends on a teaser: the rishi who drank the ocean (Agastya, Vana Parva 102–105).
+  New scenes ก (Vritra), ข (Brahma lotus), ค (Dadhichi's light), ง (forge + vajra), จ (strike), ฉ (Kalakeyas in the sea); Thai keys, Hebrew taken by Dastak reel 21.
+
+## Next mythology part: ऋषि दधीचि, भाग 2 — Agastya drinks the ocean to expose the Kalakeyas (Mahabharata, Vana Parva 102–105). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
@@ -100,7 +106,7 @@ Next reel type: look at the last entry below and pick the other type.
 7. ~~उलूपी और अर्जुन~~ — done (reel 07).
 8. शिखंडी का जन्म — Amba's vow against Bhishma across two lives.
 9. हनुमान और भीम — when Bhima could not lift an old monkey's tail.
-10. ऋषि दधीचि — the rishi who gave his bones to make the vajra.
+10. ~~ऋषि दधीचि~~ — part 1 done (reel 19); part 2 (Agastya) next.
 
 ## Ideas — history (verify facts by web search first)
 1. ~~भानगढ़ का किला~~ — done (reel 14).
