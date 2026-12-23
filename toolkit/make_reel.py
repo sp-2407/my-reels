@@ -43,9 +43,11 @@ NASAL_N = re.compile("([aeiouɪʊəɛɔʌ]̃)n(?=[ptkcɟbdɡʈɖ])")
 # Voice-text tip: write a halant where Hindi drops the inner "a" (कह्ते, पह्ले, चेह्रा, काँप्ते).
 
 k = Kokoro(os.path.join(TTS_DIR, "kokoro.onnx"), os.path.join(TTS_DIR, "voices.bin"))
+RETRO_R = re.compile(r"r\.(?=[^\s.])")
 def phonemes(text):
     ph = _nfd(k.tokenizer.phonemize(text, "hi"))
     for bad, good in PHONEME_FIXES.items(): ph = ph.replace(bad, good)
+    ph = RETRO_R.sub("ɽ", ph)   # ड़ comes out as "r." (a stop mid-word: "ghar. i"); say it as the flap ɽ (घड़ी, पकड़ा)
     return NASAL_N.sub("\\1ː", ph)
 
 # ================= VOICE =================
@@ -2195,7 +2197,7 @@ def scene_crown():   # today: a crown under glass in a dark room, the big diamon
     d.rectangle((0, 1330, W, H), fill=(4, 4, 8))
     return img
 # ---- Camera number 6 (Dastak Series 7): night guard Suraj in an office control room ----
-def cctv(cup_broken=False, guard=True, door_open=False, figure=False, clock="02:10", seated=False, w=960, h=860):
+def cctv(cup_broken=False, guard=True, door_open=False, figure=False, clock="02:10", seated=False, at_door=False, wave=False, w=960, h=860):
     """The picture of CCTV camera 6: the control room seen from a high corner, green-grey."""
     im = Image.new("RGB", (w, h), (58, 72, 66)); d = ImageDraw.Draw(im)
     d.polygon([(0, 560), (w, 470), (w, h), (0, h)], fill=(84, 98, 90))                               # floor
@@ -2209,6 +2211,19 @@ def cctv(cup_broken=False, guard=True, door_open=False, figure=False, clock="02:
     for k in range(3): d.polygon([(45 + k * 95, 350 - k * 9), (125 + k * 95, 342 - k * 9), (125 + k * 95, 440 - k * 9), (45 + k * 95, 450 - k * 9)], fill=(168, 190, 178), outline=(26, 32, 30), width=6)
     C = (22, 28, 25); d.rounded_rectangle((365, 430, 505, 610), radius=26, fill=C); d.rounded_rectangle((345, 595, 515, 640), radius=16, fill=C)   # chair
     d.rectangle((424, 640, 440, 720), fill=C); d.line((360, 740, 432, 712, 505, 740), fill=C, width=14)
+    if at_door:   # Part 3: Suraj at the door gripping the handle; the dark figure stands right behind him, both palms flat on the door
+        G = (12, 15, 14); d.ellipse((575, 250, 640, 330), fill=G); d.chord((568, 238, 646, 300), 180, 360, fill=(46, 58, 70))
+        d.polygon([(560, 335), (650, 335), (665, 560), (548, 560)], fill=G); d.line((560, 380, 640, 335), fill=G, width=20)
+        d.line((570, 560, 560, 700), fill=G, width=26); d.line((640, 560, 650, 700), fill=G, width=26)
+        F = (0, 0, 0); m = Image.new("L", (w, h)); e = ImageDraw.Draw(m)
+        e.ellipse((470, 170, 545, 275), fill=255); e.polygon([(455, 280), (560, 280), (585, 700), (430, 700)], fill=255)
+        e.line((540, 310, 690, 260), fill=255, width=20); e.line((540, 360, 700, 380), fill=255, width=20)
+        im.paste(F, (0, 0), m.filter(ImageFilter.GaussianBlur(5))); d = ImageDraw.Draw(im); guard = False
+    if wave:   # Part 3 ending: the dark figure stands alone by the desk, one hand raised, as if saying goodbye
+        F = (0, 0, 0); m = Image.new("L", (w, h)); e = ImageDraw.Draw(m)
+        e.ellipse((450, 200, 522, 300), fill=255); e.polygon([(435, 305), (538, 305), (562, 700), (412, 700)], fill=255)
+        e.line((442, 325, 400, 590), fill=255, width=20); e.line((532, 325, 610, 200), fill=255, width=20); e.ellipse((594, 160, 634, 205), fill=255)
+        im.paste(F, (0, 0), m.filter(ImageFilter.GaussianBlur(5))); d = ImageDraw.Draw(im)
     if guard:
         G = (12, 15, 14); d.ellipse((385, 320, 465, 415), fill=G); d.chord((378, 306, 472, 390), 180, 360, fill=(46, 58, 70)); d.rectangle((352, 345, 425, 356), fill=(46, 58, 70))   # cap
         d.polygon([(362, 425), (488, 425), (500, 610), (352, 610)], fill=G); d.line((372, 460, 300, 500), fill=G, width=30); d.line((370, 612, 320, 620, 312, 730), fill=G, width=34)
@@ -2279,7 +2294,7 @@ def scene_control():   # Suraj from behind before the monitors, steel-white tea 
 def scene_control_nocup():   # Suraj from behind, empty-handed, staring at monitor 6: someone sits in his chair
     img = monitor_wall(cam={"cup_broken": True, "guard": False, "door_open": True, "seated": True, "clock": "02:30"}); d = ImageDraw.Draw(img); guard_back(d, 400, 1270, 1.15)
     return img
-def scene_register():   # close-up of the duty register: old rows, and a fresh wet line in ink
+def scene_register(l1="दरवाज़ा मत खोलना", l2="— रमेश", morning=False):   # close-up of the duty register: old rows, and a fresh wet line in ink
     img = Image.fromarray(np.full((H, W, 3), (10, 11, 14), np.uint8)); img = add_glow(img, 540, 860, 520, (60, 64, 58)); d = ImageDraw.Draw(img)
     d.polygon([(90, 470), (1000, 440), (1040, 1290), (50, 1310)], fill=(206, 204, 186)); d.line((545, 455, 545, 1300), fill=(150, 146, 130), width=6)
     for k in range(13): y = 540 + k * 56; d.line((110, y + 4, 1010, y - 10), fill=(160, 170, 190), width=2)
@@ -2288,8 +2303,9 @@ def scene_register():   # close-up of the duty register: old rows, and a fresh w
         y = 520 + k * 56; d.text((130, y), f"2{k % 2}/12  02:{10 + k:02d}", fill=(60, 70, 110), font=f)
         x = 600
         while x < 960: wl = rng.randint(30, 90); d.line((x, y + 26, x + wl, y + 22), fill=(60, 70, 110), width=4); x += wl + 20
-    d.text((540, 1080), "दरवाज़ा मत खोलना", fill=(20, 22, 40), font=_font(82, "Noto Sans Devanagari:bold"), anchor="mm")
-    d.text((780, 1180), "— रमेश", fill=(20, 22, 40), font=_font(64, "Noto Sans Devanagari:bold"), anchor="mm")
+    if morning: img = add_glow(img, 900, 420, 360, (70, 60, 36)); d = ImageDraw.Draw(img)
+    d.text((540, 1080), l1, fill=(20, 22, 40), font=_font(82 if len(l1) < 18 else 64, "Noto Sans Devanagari:bold"), anchor="mm")
+    d.text((780, 1180), l2, fill=(20, 22, 40), font=_font(64, "Noto Sans Devanagari:bold"), anchor="mm")
     d.line((300, 1135, 300, 1240), fill=(20, 22, 40), width=8); d.ellipse((288, 1236, 312, 1262), fill=(20, 22, 40))   # a wet ink drip
     return img
 def scene_handle():   # close-up of the steel door handle; it turns down by itself (animated in the frame loop)
@@ -2339,6 +2355,18 @@ def scene_steel_door(shadow=False, clock="02:19"):   # inside the control room: 
     d.rectangle((392, 632, 688, 1048), outline=(20, 24, 28), width=14); d.rounded_rectangle((710, 1060, 750, 1210), radius=14, fill=(150, 156, 160))
     d.rounded_rectangle((390, 420, 690, 530), radius=12, fill=(6, 4, 4)); d.text((540, 474), clock, fill=(255, 60, 44), font=_font(92, "Noto Sans:bold"), anchor="mm")
     return add_glow(img, 540, 474, 110, (70, 10, 6))
+def scene_grip():   # Part 3: Suraj's two hands grip the turning handle from inside (handle shakes in the frame loop)
+    return scene_handle()
+def draw_grip(img, ang):
+    img = draw_handle(img, ang); d = ImageDraw.Draw(img); a = math.radians(ang)
+    for t, side in ((0.55, -1), (0.85, 1)):
+        x, y = 540 + 330 * t * math.cos(a), 720 + 330 * t * math.sin(a)
+        d.rounded_rectangle((x - 62, y - 46, x + 62, y + 50), radius=30, fill=(150, 110, 84)); d.line((x - 40, y - 46, x + 40, y - 46), fill=(120, 86, 64), width=8)
+        d.polygon([(x - 50, y + 40), (x + 50, y + 40), (x + 70 + 40 * side, y + 500), (x - 70 + 40 * side, y + 500)], fill=(22, 30, 44))   # khaki-blue sleeve
+    return img
+def scene_feed_atdoor(): return feed_scene(guard=False, at_door=True, clock="02:30")
+def scene_feed_wave(): return feed_scene(guard=False, wave=True, clock="02:31")
+def scene_register_morning(): return scene_register("वो अगले साल फिर आएगा", "— रमेश", morning=True)
 # ---------- सावित्री और यमराज (Bharat reel 17) ----------
 def lying(d, x, G, s, col):   # a figure lying on the ground, head to the right
     d.rounded_rectangle((x - 190 * s, G - 44 * s, x + 130 * s, G + 6 * s), radius=int(20 * s), fill=col)
@@ -2572,7 +2600,10 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ო": scene_sv_narada, "პ": scene_sv_vow, "ჟ": scene_sv_lap, "რ": scene_sv_yama, "ს": scene_sv_follow,
           "ტ": scene_sv_boons, "უ": scene_sv_caught, "ფ": scene_sv_free, "ქ": scene_sv_wake,   # Savitri (Bharat reel 17); Georgian keys
           "ღ": scene_lal_valley, "ყ": scene_lal_victory, "შ": scene_lal_envoy, "ჩ": scene_martand, "ც": scene_parihasapura,
-          "ძ": scene_lal_messenger, "წ": scene_lal_three}   # Lalitaditya (Bharat reel 18); Georgian keys
+          "ძ": scene_lal_messenger, "წ": scene_lal_three,   # Lalitaditya (Bharat reel 18); NOTE ღ შ ჩ ც clash with camera-6 Part 2, those now draw Lalitaditya
+          "א": scene_grip, "ב": lambda: scene_steel_door(True, "02:24"), "ג": lambda: scene_steel_door(True, "02:29"), "ד": lambda: scene_steel_door(False, "02:31"),
+          "ה": scene_feed_atdoor, "ו": scene_feed_wave, "ז": scene_register_morning,
+          "ח": lambda: monitor_wall(dead6=True)}   # camera number 6 Part 3 (Dastak reel 21); Hebrew keys, Georgian ones clash   # Lalitaditya (Bharat reel 18); Georgian keys
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -2719,6 +2750,7 @@ def draw_frame(tm, f):
     if key == "შ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
+    if key == "א": img = draw_grip(img.copy(), 24 + 16 * math.sin(local * 7) + 6 * math.sin(local * 23))   # the handle fights against Suraj's hands
     if key == "ჯ": img = draw_handle(img.copy(), 2 + 46 * min(1.0, local / 3.0))   # the handle slowly turns down by itself
     if key in "ზკნჩ":   # CCTV picture: blinking REC dot and a bright interference bar rolling down
         d = ImageDraw.Draw(img)
