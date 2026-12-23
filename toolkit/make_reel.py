@@ -2559,6 +2559,86 @@ def scene_lal_three():   # the three accounts: a blizzard; a banner going on, a 
     d.text((560, 940), "?", fill=(240, 240, 250), font=_font(110, "Noto Sans:bold"), anchor="mm")
     d.text((880, 880), "?", fill=(240, 240, 250), font=_font(110, "Noto Sans:bold"), anchor="mm")
     return img
+# ---------- ऋषि दधीचि और वज्र (Bharat reel 19) ----------
+def vajra(d, cx, cy, s, col=(255, 214, 120), core=(255, 245, 210)):   # the vajra: a central grip with two pronged heads, upright
+    d.rounded_rectangle((cx - 22 * s, cy - 70 * s, cx + 22 * s, cy + 70 * s), radius=int(14 * s), fill=col)
+    for sg in (-1, 1):
+        by = cy + sg * 70 * s; ty = cy + sg * 250 * s
+        d.ellipse((cx - 40 * s, by - 26 * s, cx + 40 * s, by + 26 * s), fill=col)
+        d.polygon([(cx - 26 * s, by), (cx, ty), (cx + 26 * s, by)], fill=core)   # central prong
+        for k in (-1, 1):
+            d.line([(cx + k * 30 * s, by), (cx + k * 92 * s, by + sg * 100 * s), (cx + k * 30 * s, ty - sg * 34 * s)], fill=col, width=int(16 * s) + 1, joint="curve")
+def scene_vritra():   # Vritra as a vast dark shape over the mountains, two red eyes; the small gods running away below
+    img = sky((70, 20, 18), (20, 6, 6), stars=0); img = add_glow(img, 540, 620, 380, (90, 20, 14)); d = ImageDraw.Draw(img)
+    S = (10, 3, 3); G = 1330
+    d.ellipse((140, 300, 940, 1300), fill=(18, 5, 5)); d.polygon([(60, 1330), (240, 700), (840, 700), (1020, 1330)], fill=(18, 5, 5))   # the huge form
+    for x in (420, 660): img = add_glow(img, x, 640, 60, (200, 40, 20))
+    d = ImageDraw.Draw(img)
+    for x in (420, 660): d.ellipse((x - 26, 626, x + 26, 654), fill=(255, 90, 50))   # eyes
+    peaks(d, 1200, (26, 8, 8), cap=(60, 20, 18), seed=5)
+    d.rectangle((0, G, W, H), fill=S)
+    img = add_glow(img, 540, G - 60, 420, (90, 40, 20)); d = ImageDraw.Draw(img)
+    for x, lg in ((200, 0.6), (330, -0.5), (720, 0.5), (860, -0.6)):
+        d.ellipse((x - 34, G - 268, x + 34, G - 200), outline=(220, 170, 80), width=4)   # a thin halo behind each god's head
+        person(d, x, G, 0.75, -1 if x < 540 else 1, lg, S)   # the gods running away
+    return img
+def scene_brahma():   # the gods kneel before a great lotus of light (Brahma shown only as radiance)
+    img = sky((40, 26, 50), (10, 6, 14), stars=80); img = add_glow(img, 540, 700, 330, (190, 140, 70)); d = ImageDraw.Draw(img)
+    for k in range(9):   # pointed lotus petals fanning upward from the heart
+        a = math.radians(-180 + k * 22.5); tx, ty = 540 + math.cos(a) * 300, 900 + math.sin(a) * 300
+        px, py = -math.sin(a) * 62, math.cos(a) * 62
+        d.polygon([(540 + px, 900 + py), (tx, ty), (540 - px, 900 - py)], fill=(240, 190, 120) if k % 2 else (250, 210, 140))
+    d.ellipse((440, 820, 640, 960), fill=(255, 226, 160))   # lotus heart
+    img = add_glow(img, 540, 700, 140, (120, 100, 60)); d = ImageDraw.Draw(img)
+    S = (8, 5, 10); G = 1330; d.rectangle((0, G, W, H), fill=S)
+    for x, b in ((160, 0.5), (330, 0.6), (760, 0.6), (930, 0.5)): kneeling(d, x, G, 1.05, S, bow=b)
+    return img
+def scene_dadhichi():   # night: the rishi seated in meditation by the river; a column of light rising from him
+    img = moon(sky((18, 14, 34), (6, 4, 10), stars=140), 820, 360, 54); d = ImageDraw.Draw(img)
+    G = 1300; S = (6, 4, 8)
+    d.rectangle((0, G - 70, W, G), fill=(30, 30, 52))   # the Saraswati
+    for k in range(5): d.line((200 + k * 40, G - 60 + k * 12, 880 - k * 40, G - 60 + k * 12), fill=(120, 120, 160), width=3)
+    img = add_glow(img, 540, 760, 260, (150, 120, 70)); d = ImageDraw.Draw(img)
+    for k in range(6): d.line((540 + (k - 2.5) * 22, 1080, 540 + (k - 2.5) * 50, 300), fill=(200, 170, 110), width=3)   # rays rising
+    d.rectangle((0, G, W, H), fill=S)
+    kneeling(d, 530, G + 10, 1.4, S, bow=0.0)
+    for x in (110, 970): tree(d, x, G, 700, S)
+    hut(d, 830, G, 200, S)
+    return img
+def scene_forge():   # Tvashtri's forge: a fire, an anvil, sparks, and the new glowing vajra held up
+    img = sky((50, 22, 12), (12, 6, 4), stars=0); d = ImageDraw.Draw(img); G = 1320; S = (8, 4, 3)
+    img, d = yagna_fire(img, d, 270, G, 0.8)
+    img = add_glow(img, 640, 720, 300, (180, 120, 40)); d = ImageDraw.Draw(img)
+    vajra(d, 640, 720, 1.0)
+    d.rectangle((0, G, W, H), fill=S)
+    d.polygon([(500, G), (540, G - 120), (760, G - 120), (800, G)], fill=S); d.rectangle((470, G - 170, 830, G - 120), fill=S)   # anvil
+    person(d, 900, G, 1.05, -1, 0, S, arm_up=True)   # the artificer raising it
+    for k in range(40): x = 640 + ((k * 97) % 400) - 200; y = 900 + ((k * 61) % 300) - 150; d.ellipse((x - 3, y - 3, x + 3, y + 3), fill=(255, 200, 100))
+    return img
+def scene_strike():   # storm: Indra on a ridge hurls the vajra, a bolt of light strikes the dark form
+    img = sky((30, 26, 48), (10, 8, 16), stars=0); d = ImageDraw.Draw(img); S = (6, 5, 10); G = 1340
+    img = add_glow(img, 600, 650, 300, (150, 140, 200)); d = ImageDraw.Draw(img)
+    d.ellipse((560, 300, 1080, 1060), fill=(16, 6, 8)); d.polygon([(480, 1250), (600, 800), (1040, 800), (1120, 1250)], fill=(16, 6, 8))   # Vritra
+    for x in (740, 900): d.ellipse((x - 22, 560, x + 22, 584), fill=(255, 90, 50))   # his red eyes
+    pts = [(300, 900), (420, 760), (390, 700), (560, 640), (530, 600), (700, 660)]
+    d.line(pts, fill=(230, 230, 255), width=16, joint="curve"); d.line(pts, fill=(255, 255, 255), width=6)
+    vajra(d, 700, 660, 0.4, (255, 230, 160), (255, 255, 240))
+    d.polygon([(0, G - 140), (420, G - 220), (620, G - 60), (W, G), (W, H), (0, H)], fill=S)
+    person(d, 280, G - 190, 1.1, 1, 0.3, S, arm_up=True)
+    ht = G - 190 - 363; d.polygon([(258, ht + 10), (262, ht - 14), (270, ht - 2), (280, ht - 30), (290, ht - 2), (298, ht - 14), (302, ht + 10)], fill=(200, 150, 60))   # Indra's golden crown
+    return img
+def scene_hide_sea():   # night: the Kalakeyas sink into a dark sea; on the shore, an ashram with small lamps
+    img = moon(sky((10, 14, 30), (4, 6, 12), stars=150), 260, 420, 46); d = ImageDraw.Draw(img)
+    hz = 900; S = (4, 5, 8)
+    d.rectangle((0, hz, W, H), fill=(12, 20, 36))
+    for k in range(16): yy = hz + 20 + k * 30; d.line((20 + (k * 71) % 200, yy, 1060 - (k * 43) % 200, yy), fill=(40, 60, 90), width=2)
+    for x, y in ((560, 1250), (720, 1190), (850, 1290)):
+        c = y - 194; d = person_in_water(img, x, y, 0.8, c, (8, 8, 14)); d.ellipse((x - 8, y - 252, x + 4, y - 242), fill=(200, 50, 30))   # dark heads going under, a red eye-glint
+        d.arc((x - 70, c - 8, x + 70, c + 18), 0, 180, fill=(90, 110, 140), width=3)
+    d.polygon([(0, 1360), (0, 1220), (380, 1260), (560, 1340), (W, 1420), (W, H), (0, H)], fill=S)
+    hut(d, 170, 1250, 180, S); kneeling(d, 330, 1290, 0.8, S, bow=0.2)
+    for x in (120, 230): img = add_glow(img, x, 1180, 40, (140, 90, 30))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -2603,7 +2683,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ძ": scene_lal_messenger, "წ": scene_lal_three,   # Lalitaditya (Bharat reel 18); NOTE ღ შ ჩ ც clash with camera-6 Part 2, those now draw Lalitaditya
           "א": scene_grip, "ב": lambda: scene_steel_door(True, "02:24"), "ג": lambda: scene_steel_door(True, "02:29"), "ד": lambda: scene_steel_door(False, "02:31"),
           "ה": scene_feed_atdoor, "ו": scene_feed_wave, "ז": scene_register_morning,
-          "ח": lambda: monitor_wall(dead6=True)}   # camera number 6 Part 3 (Dastak reel 21); Hebrew keys, Georgian ones clash   # Lalitaditya (Bharat reel 18); Georgian keys
+          "ח": lambda: monitor_wall(dead6=True),   # camera number 6 Part 3 (Dastak reel 21); Hebrew keys, Georgian ones clash
+          "ก": scene_vritra, "ข": scene_brahma, "ค": scene_dadhichi, "ง": scene_forge, "จ": scene_strike, "ฉ": scene_hide_sea}   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
