@@ -185,7 +185,19 @@ Characters: Suraj (night guard, alone in a Noida office building, main), his sup
 ## Monday 21 Dec note: no-intro reels 07-09 averaged 7.9 s watch time, intro reels 10-18 averaged 7.0 s (small gap, few reels).
 Best watch time so far: reel 15 (12.2 s). Asked Shubham whether Parts 2-3 of Series 7 should skip the intro; no answer yet.
 
-## Next run: Series 7 Part 3 FINAL (reel 21). Keep the intro on unless Shubham says otherwise.
+- Part 3 FINAL (scheduled 23 Dec 2026, 8:30 PM via Buffer, reels/reel_21.mp4, stories/part21.json; intro on; 59.7 s, speed 1.1)
+  — SERIES COMPLETE. The thing outside copies Tiwari ji's voice, then Suraj's mother's ("बेटा, दरवाज़ा खोल दे"); Suraj grips the
+  turning handle. Tiwari ji: 5 years ago Ramesh heard the same voices and opened the door at 2:30. At 2:29 camera 6 shows the dark
+  figure behind Suraj, pressing the door shut; a last knock, then silence. Twist: Ramesh never vanished, he has been inside camera 6
+  for 5 years, saving every new guard. Sting: the morning register reads "वो अगले साल फिर आएगा — रमेश".
+- Toolkit note: Bharat reel 18 (Lalitaditya) reused Georgian keys ღ შ ჩ ც, so part20.json no longer re-renders correctly.
+  Part 3 uses Hebrew keys: "א" hands gripping the shaking handle, "ב"/"ג"/"ד" steel door at 02:24 / 02:29 (shadow) / 02:31 (no shadow),
+  "ה" cam 6: figure behind Suraj at the door (cctv(at_door=True)), "ו" cam 6: figure waving (cctv(wave=True)), "ז" morning register,
+  "ח" monitor wall with NO SIGNAL (unused). scene_register(l1, l2, morning) now takes the text.
+- Voice notes (Shubham, 23 Dec): ड़ was read as "r" + a stop ("ghar-i" for घड़ी). make_reel.py now turns it into the proper flap
+  for every word (घड़ी, पकड़ा). Write "आखिरी" in the tts field so it says "aakhiri". Also use "बज्कर", "कस्कर" in tts.
+
+## Next run: start Series 8 (new story; pick from the ideas list or invent a better one). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
