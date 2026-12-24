@@ -94,6 +94,12 @@ Next reel type: look at the last entry below and pick the other type.
   Indra kills Vritra; the Kalakeyas hide in the sea and plot against the rishis. Ends on a teaser: the rishi who drank the ocean (Agastya, Vana Parva 102–105).
   New scenes ก (Vritra), ข (Brahma lotus), ค (Dadhichi's light), ง (forge + vajra), จ (strike), ฉ (Kalakeyas in the sea); Thai keys, Hebrew taken by Dastak reel 21.
 
+- Reel 20 — इतिहास — दिल्ली का लौह स्तंभ: 1600 साल, फिर भी जंग नहीं (Qutb complex, Mehrauli; 7.2 m, 6+ tonnes; Sanskrit inscription of King Chandra, a Vishnu
+  devotee, identified by most historians with Chandragupta II, c. 5th c.; a Vishnu dhvaja on the Vishnupada hill, original site and how it reached Delhi disputed;
+  cannonball dent c. 1739 told as "माना जाता है"; IIT Kanpur's R. Balasubramaniam (Corrosion Science 2000, Current Science 2002): high phosphorus forms a thin
+  protective film). Sources: Wikipedia "Iron pillar of Delhi". Status: approved 24 Dec 2026, scheduled in Buffer for 24 Dec 2026, 10:45 PM IST (7 PM slot had passed
+  at approval; time chosen by Shubham). Cut from 71.5 s to 54 s. Voice fix: कहता -> कह्ता. New scenes ช (pillar), ซ (inscription), ฌ (Vishnupada), ญ (cannon dent), ฎ (film); Thai keys.
+
 ## Next mythology part: ऋषि दधीचि, भाग 2 — Agastya drinks the ocean to expose the Kalakeyas (Mahabharata, Vana Parva 102–105). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
@@ -119,3 +125,4 @@ Next reel type: look at the last entry below and pick the other type.
 8. ~~लोथल का डॉकयार्ड~~ — done (reel 08).
 9. ~~कैलाश मंदिर, एलोरा~~ — done (reel 02).
 10. ~~रानी की वाव~~ — done (reel 06).
+11. ~~दिल्ली का लौह स्तंभ~~ — done (reel 20).
