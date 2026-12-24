@@ -2752,6 +2752,69 @@ def scene_shutter():   # inside the closed stall: the metal shutter down, a bulb
     d.ellipse((520, 190, 560, 240), fill=(255, 220, 140))
     return add_glow(add_glow(img, 540, 215, 300, (80, 60, 30)), 540, 1090, 200, (30, 30, 44))
 def scene_hand_coin(): return scene_shutter()
+def iron_pillar(d, cx, G, h, col=(34, 26, 22), hi=(70, 56, 44)):   # the Iron Pillar: tapering shaft, bell capital, square top block
+    top = G - h; d.polygon([(cx - 26, G), (cx - 20, top + 120), (cx + 20, top + 120), (cx + 26, G)], fill=col)
+    d.line((cx - 8, G - 10, cx - 6, top + 130), fill=hi, width=5)   # a soft highlight down the shaft
+    d.rounded_rectangle((cx - 30, top + 90, cx + 30, top + 124), radius=10, fill=col)   # bell capital
+    for k in range(4): d.rectangle((cx - 24 + k * 2, top + 50 - k * 12, cx + 24 - k * 2, top + 62 - k * 12), fill=col)   # stacked rings
+    d.rectangle((cx - 22, top, cx + 22, top + 16), fill=col)   # square top block
+def scene_pillar():   # dawn in the Qutb complex: the iron pillar in the courtyard, ruined arches and the Qutb Minar behind
+    img = sky((120, 120, 170), (240, 170, 110), stars=0); img = add_glow(img, 760, 900, 300, (170, 110, 50)); d = ImageDraw.Draw(img)
+    S = (40, 28, 26); G = 1400
+    d.polygon([(820, 1180), (846, 260), (894, 260), (920, 1180)], fill=(96, 70, 62))   # Qutb Minar, far
+    for y in range(420, 1100, 170): d.rectangle((832, y, 908, y + 14), fill=(110, 82, 70))
+    for x in range(-40, W, 230):   # ruined arches
+        d.rectangle((x, 980, x + 200, G), fill=(70, 48, 40)); d.rounded_rectangle((x + 40, 1060, x + 160, G + 80), radius=60, fill=(150, 104, 70))
+    d.rectangle((0, G, W, H), fill=(58, 40, 32))
+    iron_pillar(d, 420, G + 30, 1000, S)
+    d.rectangle((300, G - 10, 540, G + 40), fill=(80, 58, 46))   # its stone platform
+    return img
+def scene_inscription():   # close-up of the dark pillar: lines of old script cut into it, lit by a warm glow
+    img = sky((30, 20, 16), (10, 6, 5), stars=0); img = add_glow(img, 540, 900, 380, (120, 80, 40)); d = ImageDraw.Draw(img)
+    d.rectangle((260, 0, 820, H), fill=(44, 34, 28)); d.rectangle((300, 0, 340, H), fill=(64, 50, 40))
+    random.seed(7)
+    for r in range(7):   # six-seven rows of carved letter shapes (abstract, not real text)
+        y = 640 + r * 96; x = 330
+        d.line((330, y - 30, 760, y - 30), fill=(30, 22, 18), width=4)   # the headline stroke of each row
+        while x < 750:
+            wd = random.randint(26, 46); k = random.randint(0, 2)
+            if k == 0: d.arc((x, y - 30, x + wd, y + 30), 0, 300, fill=(200, 150, 80), width=5)
+            elif k == 1: d.line((x + wd // 2, y - 30, x + wd // 2, y + 34), fill=(200, 150, 80), width=5); d.arc((x, y - 10, x + wd, y + 30), 90, 270, fill=(200, 150, 80), width=5)
+            else: d.line((x, y + 26, x + wd // 2, y - 26, x + wd, y + 26), fill=(200, 150, 80), width=5)
+            x += wd + 14
+    return img
+def scene_vishnupada():   # the past: a king's silhouette on a hilltop beside the new pillar crowned by Garuda, sunrise
+    img = sky((230, 150, 70), (90, 40, 30), stars=0); img = add_glow(img, 540, 720, 260, (200, 130, 50)); d = ImageDraw.Draw(img)
+    d.ellipse((470, 640, 610, 780), fill=(255, 220, 150)); S = (20, 10, 8)
+    d.polygon([(0, 1500), (260, 1240), (440, 1180), (700, 1200), (900, 1300), (W, 1420), (W, H), (0, H)], fill=S)   # the hill
+    iron_pillar(d, 540, 1186, 620, S)
+    d.polygon([(520, 566), (540, 520), (560, 566)], fill=S); d.polygon([(470, 570), (540, 540), (610, 570), (540, 586)], fill=S)   # Garuda with spread wings on top
+    person(d, 700, 1200, 1.0, -1, 0, S, arm_up=True)
+    ht = 1200 - 330; d.polygon([(680, ht + 10), (684, ht - 14), (692, ht - 2), (700, ht - 30), (710, ht - 2), (718, ht - 14), (722, ht + 10)], fill=(220, 160, 60))   # the king's crown
+    kneeling(d, 330, 1250, 0.9, S, bow=0.3)
+    return img
+def scene_cannon():   # 1739: smoke drifts past the pillar, a glowing dent high up on the shaft
+    img = sky((70, 50, 50), (20, 14, 14), stars=0); d = ImageDraw.Draw(img); S = (30, 22, 20); G = 1440
+    for k in range(9): img = add_glow(img, 120 + k * 110, 1100 - (k % 3) * 120, 160, (60, 50, 48))   # gun smoke
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, G, W, H), fill=(36, 26, 22))
+    iron_pillar(d, 600, G + 20, 1150, S)
+    img = add_glow(img, 600, 760, 70, (230, 120, 40)); d = ImageDraw.Draw(img)
+    d.ellipse((582, 744, 618, 778), fill=(255, 170, 80)); d.ellipse((590, 752, 610, 770), fill=(60, 30, 20))   # the dent
+    for k in range(3): d.line((620, 740 + k * 18, 660, 736 + k * 18), fill=(90, 60, 40), width=3)   # hairline cracks opposite
+    d.rectangle((60, G - 110, 300, G - 40), fill=S); d.line((280, G - 80, 420, G - 140), fill=S, width=34)   # a cannon, left
+    d.ellipse((90, G - 70, 170, G + 10), fill=S); d.ellipse((200, G - 70, 280, G + 10), fill=S)
+    return img
+def scene_layer():   # science: a magnified cross-section, grey iron below, a thin glowing protective film on top, a drop of rain bouncing off
+    img = sky((10, 16, 30), (4, 6, 12), stars=0); d = ImageDraw.Draw(img)
+    d.ellipse((90, 460, 990, 1360), fill=(16, 22, 36)); d.ellipse((90, 460, 990, 1360), outline=(150, 170, 200), width=10)   # the microscope view
+    d.pieslice((100, 470, 980, 1350), 0, 180, fill=(80, 84, 92))   # iron
+    for k in range(30): x = 200 + (k * 131) % 680; y = 960 + (k * 53) % 300; d.ellipse((x - 9, y - 6, x + 9, y + 6), fill=(60, 50, 44))   # slag particles
+    img = add_glow(img, 540, 910, 200, (60, 140, 120)); d = ImageDraw.Draw(img)
+    d.rectangle((100, 896, 980, 916), fill=(110, 220, 190))   # the thin phosphate film
+    d.ellipse((520, 690, 560, 750), fill=(140, 190, 255)); d.polygon([(520, 712), (540, 650), (560, 712)], fill=(140, 190, 255))   # raindrop
+    d.arc((470, 820, 610, 880), 200, 340, fill=(140, 190, 255), width=4)
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -2799,7 +2862,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ח": lambda: monitor_wall(dead6=True),   # camera number 6 Part 3 (Dastak reel 21); Hebrew keys, Georgian ones clash
           "ก": scene_vritra, "ข": scene_brahma, "ค": scene_dadhichi, "ง": scene_forge, "จ": scene_strike, "ฉ": scene_hide_sea,
           "あ": scene_stall, "い": scene_old_man, "う": scene_coin, "え": scene_ash_steps, "お": scene_galla,
-          "か": scene_chacha, "き": scene_stall_1971, "く": scene_grip_hand, "け": scene_shutter, "こ": scene_hand_coin}   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
+          "か": scene_chacha, "き": scene_stall_1971, "く": scene_grip_hand, "け": scene_shutter, "こ": scene_hand_coin,   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
+          "ช": scene_pillar, "ซ": scene_inscription, "ฌ": scene_vishnupada, "ญ": scene_cannon, "ฎ": scene_layer}   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
