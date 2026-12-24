@@ -2639,6 +2639,119 @@ def scene_hide_sea():   # night: the Kalakeyas sink into a dark sea; on the shor
     hut(d, 170, 1250, 180, S); kneeling(d, 330, 1290, 0.8, S, bow=0.2)
     for x in (120, 230): img = add_glow(img, x, 1180, 40, (140, 90, 30))
     return img
+# ---- Dastak Series 8: श्मशान वाली चाय (Bhola's tea stall outside the cremation ground); hiragana keys ----
+def pyre(img, cx, base, s=1.0, glow=True):   # a burning pyre: stacked logs, flames, rising smoke
+    d = ImageDraw.Draw(img)
+    for k in range(4): d.rectangle((cx - 90 * s + k * 6 * s, base - 22 * s * (k + 1), cx + 90 * s - k * 6 * s, base - 22 * s * k), fill=(20, 10, 6))
+    if glow: img = add_glow(img, cx, base - 120 * s, 230 * s, (150, 70, 20)); d = ImageDraw.Draw(img)
+    for k in range(7):
+        fx = cx - 70 * s + k * 23 * s; fh = (90 + 60 * math.sin(k * 1.7)) * s
+        d.polygon([(fx - 16 * s, base - 88 * s), (fx + 16 * s, base - 88 * s), (fx + 3 * s, base - 88 * s - fh)], fill=(255, 150 + k * 10, 50))
+    for k in range(5): d.ellipse((cx - 50 * s + k * 18 * s, base - 300 * s - k * 70 * s, cx + 30 * s + k * 26 * s, base - 240 * s - k * 70 * s), fill=(34, 30, 32))
+    return img
+def stall_bg(sepia=False):   # night by the river: the tea stall in front, the cremation ghat with a pyre behind
+    img = sky((10, 12, 26), (4, 4, 8), stars=120)
+    img = moon(img, 820, 330, 60); d = ImageDraw.Draw(img)
+    d.rectangle((0, 820, W, 900), fill=(14, 18, 26))   # the river
+    for k in range(8): d.line((60 + k * 130, 850 + (k % 3) * 14, 120 + k * 130, 850 + (k % 3) * 14), fill=(40, 46, 60), width=3)
+    d.rectangle((0, 900, W, H), fill=(10, 8, 7))   # ghat steps / ground
+    for k in range(4): d.line((0, 910 + k * 26, W, 910 + k * 26), fill=(20, 16, 13), width=4)
+    img = pyre(img, 820, 960, 0.8); d = ImageDraw.Draw(img)
+    tree(d, 120, 960, 520, (4, 3, 3))
+    # the stall: tin roof on two bamboo poles, counter, a bulb, a stove with a kettle
+    S = (5, 4, 3)
+    d.polygon([(180, 760), (900, 760), (960, 840), (120, 840)], fill=(30, 28, 30))
+    d.line((200, 840, 200, 1300), fill=S, width=18); d.line((880, 840, 880, 1300), fill=S, width=18)
+    d.rectangle((230, 1060, 850, 1300), fill=(40, 26, 16)); d.rectangle((230, 1050, 850, 1075), fill=(60, 40, 22))
+    for k in range(5): d.ellipse((300 + k * 46, 1018, 334 + k * 46, 1052), fill=(150, 80, 40))   # kulhads on the counter
+    d.rectangle((640, 990, 760, 1050), fill=(20, 16, 14)); d.ellipse((660, 930, 740, 1000), fill=(70, 60, 50)); d.line((740, 955, 790, 935), fill=(70, 60, 50), width=10)   # stove + kettle
+    d.ellipse((560, 836, 580, 870), fill=(255, 220, 140)); d.line((570, 840, 570, 800), fill=S, width=3)   # bulb
+    d.ellipse((480, 880, 560, 960), fill=S); d.polygon([(450, 960), (590, 960), (610, 1060), (430, 1060)], fill=S)   # Bhola behind the counter
+    d.rectangle((40, 1240, 160, 1260), fill=S); d.line((55, 1260, 55, 1300), fill=S, width=10); d.line((145, 1260, 145, 1300), fill=S, width=10)   # bench
+    img = add_glow(img, 570, 860, 260, (110, 80, 36))
+    if sepia:
+        a = np.asarray(img, np.float32).mean(2, keepdims=True); img = Image.fromarray(np.clip(a * np.array([1.15, 0.95, 0.7]) + 10, 0, 255).astype(np.uint8))
+    return img
+def scene_stall(): return stall_bg()
+def scene_stall_1971():   # the same stall long ago, sepia: no bulb, an overturned kulhad on the counter, nobody there
+    img = Image.fromarray(np.full((H, W, 3), (8, 6, 4), np.uint8)); p = stall_bg(sepia=True).crop((60, 700, 1020, 1340))
+    d = ImageDraw.Draw(p); d.rectangle((370, 140, 520, 360), fill=(50, 40, 28))   # Bhola gone: wipe him out with the wall colour
+    d.ellipse((300, 330, 340, 360), fill=(90, 70, 44))
+    p = p.rotate(-2, expand=True, resample=Image.BICUBIC, fillcolor=(8, 6, 4))
+    img.paste(p, ((W - p.width) // 2, 560)); d = ImageDraw.Draw(img)
+    d.rectangle(((W - p.width) // 2, 560, (W + p.width) // 2, 560 + p.height), outline=(200, 186, 150), width=10)
+    d.text((540, 470), "1971", fill=(210, 190, 140), font=_font(96), anchor="mm")
+    return add_glow(img, 540, 880, 420, (40, 30, 16))
+def scene_old_man():   # the last bench: an old man in a white dhoti sits stiff, an untouched kulhad of tea beside him (steam per frame)
+    img = sky((14, 12, 20), (4, 3, 4), stars=40); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1180, W, H), fill=(10, 8, 7)); img = pyre(img, 930, 1000, 0.6); d = ImageDraw.Draw(img)
+    d.polygon([(0, 520), (W, 520), (W, 560), (0, 590)], fill=(30, 28, 30))   # edge of the tin roof
+    img = add_glow(img, 160, 560, 300, (100, 72, 34)); d = ImageDraw.Draw(img)
+    d.rectangle((180, 1120, 900, 1150), fill=(30, 20, 12)); d.line((210, 1150, 210, 1260), fill=(20, 14, 8), width=16); d.line((870, 1150, 870, 1260), fill=(20, 14, 8), width=16)
+    W2 = (176, 172, 160); cx = 450
+    d.ellipse((cx - 50, 640, cx + 50, 750), fill=(28, 24, 22)); d.ellipse((cx - 54, 630, cx + 54, 690), fill=(150, 146, 136))   # white hair
+    d.polygon([(cx - 85, 750), (cx + 85, 750), (cx + 95, 1000), (cx - 95, 1000)], fill=W2)   # white kurta/shawl
+    d.polygon([(cx - 95, 1000), (cx + 130, 1000), (cx + 140, 1125), (cx - 105, 1125)], fill=(160, 156, 146))   # lap / dhoti
+    d.line((cx + 120, 1125, cx + 125, 1250), fill=(160, 156, 146), width=34); d.line((cx + 40, 1125, cx + 40, 1250), fill=(160, 156, 146), width=34)
+    for ex in (cx - 18, cx + 18): d.ellipse((ex - 7, 690, ex + 7, 700), fill=(220, 220, 210))
+    d.polygon([(700, 1060), (760, 1060), (750, 1120), (710, 1120)], fill=(150, 80, 40))   # the kulhad
+    return add_glow(img, cx, 860, 230, (30, 30, 34))
+def scene_coin():   # close-up on the counter: a worn aluminium one-paisa coin dated 1971 under the bulb
+    img = Image.fromarray(np.full((H, W, 3), (34, 22, 12), np.uint8)); d = ImageDraw.Draw(img)
+    for k in range(0, H, 34): d.line((0, k, W, k + 18), fill=(44, 30, 17), width=6)   # wood grain
+    img = add_glow(img, 540, 820, 480, (70, 52, 26)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((300, 560, 780, 1040), radius=110, fill=(150, 150, 146), outline=(110, 110, 106), width=12)
+    d.rounded_rectangle((340, 600, 740, 1000), radius=80, outline=(175, 175, 170), width=5)
+    d.text((540, 740), "1", fill=(90, 90, 88), font=_font(230), anchor="mm")
+    d.text((540, 900), "1971", fill=(90, 90, 88), font=_font(92), anchor="mm")
+    d.ellipse((610, 620, 680, 650), fill=(200, 200, 196))   # shine
+    for k in range(9): x = 240 + (k * 83) % 600; y = 1080 + (k * 37) % 90; d.ellipse((x, y, x + 14, y + 8), fill=(90, 86, 84))   # ash flecks
+    return img
+def scene_ash_steps():   # night: grey ash footprints lead from the stall across the ground straight to a burning pyre
+    img = sky((12, 12, 24), (4, 4, 6), stars=80); d = ImageDraw.Draw(img)
+    d.rectangle((0, 820, W, H), fill=(12, 10, 9)); img = pyre(img, 560, 900, 0.9); d = ImageDraw.Draw(img)
+    for k in range(12):   # footprints get smaller towards the pyre
+        t = k / 11; y = 1330 - 400 * t; s = 1.0 - 0.6 * t; x = 540 + (34 if k % 2 else -34) * s
+        d.ellipse((x - 18 * s, y - 40 * s, x + 18 * s, y), fill=(120, 116, 110)); d.ellipse((x - 14 * s, y - 62 * s, x + 14 * s, y - 44 * s), fill=(120, 116, 110))
+    S = (3, 2, 2); d.ellipse((140, 960, 210, 1035), fill=S); d.polygon([(115, 1035), (235, 1035), (250, 1300), (100, 1300)], fill=S)   # Bhola watching
+    return img
+def scene_galla():   # the open tin cash box: a heap of identical old coins glinting
+    img = Image.fromarray(np.full((H, W, 3), (14, 10, 7), np.uint8)); img = add_glow(img, 540, 820, 500, (70, 50, 24)); d = ImageDraw.Draw(img)
+    d.polygon([(180, 620), (900, 620), (960, 1180), (120, 1180)], fill=(60, 56, 52)); d.polygon([(220, 660), (860, 660), (900, 1130), (180, 1130)], fill=(26, 24, 22))
+    d.polygon([(180, 620), (900, 620), (860, 420), (220, 420)], fill=(76, 72, 66))   # open lid
+    rnd = random.Random(29)
+    for k in range(29):
+        x = rnd.randint(240, 800); y = rnd.randint(760, 1080)
+        d.rounded_rectangle((x, y, x + 74, y + 74), radius=18, fill=(140 + rnd.randint(-10, 10),) * 3, outline=(100, 100, 96), width=4)
+    return img
+def scene_chacha():   # old uncle Girdhari by a lantern, coins in his trembling open palm; Bhola beside him
+    img = Image.fromarray(np.full((H, W, 3), (16, 11, 7), np.uint8)); img = add_glow(img, 300, 1000, 420, (90, 60, 26)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1250, W, H), fill=(8, 6, 4))
+    d.rectangle((270, 1150, 330, 1250), fill=(40, 30, 20)); d.ellipse((282, 1170, 318, 1210), fill=(255, 200, 110))   # lantern
+    S = (4, 3, 2); cx = 560
+    d.ellipse((cx - 55, 640, cx + 55, 760), fill=S); d.ellipse((cx - 60, 628, cx + 60, 690), fill=(120, 116, 108))   # chacha: white hair
+    d.polygon([(cx - 90, 760), (cx + 90, 760), (cx + 120, 1250), (cx - 120, 1250)], fill=S)
+    d.line((cx - 70, 820, cx - 160, 980), fill=S, width=30); d.ellipse((cx - 220, 960, cx - 120, 1010), fill=(150, 110, 76))   # open palm
+    for k in range(3): d.rounded_rectangle((cx - 210 + k * 26, 948 - k * 6, cx - 182 + k * 26, 976 - k * 6), radius=6, fill=(170, 170, 164))
+    d.ellipse((830, 760, 920, 860), fill=S); d.polygon([(800, 860), (950, 860), (980, 1250), (770, 1250)], fill=S)   # Bhola
+    return img
+def scene_grip_hand():   # Girdhari grips Bhola's wrist, faces close in the lantern light
+    img = Image.fromarray(np.full((H, W, 3), (14, 10, 6), np.uint8)); img = add_glow(img, 540, 950, 360, (100, 64, 28)); d = ImageDraw.Draw(img)
+    S = (4, 3, 2)
+    d.ellipse((190, 600, 320, 740), fill=S); d.ellipse((184, 586, 326, 660), fill=(120, 116, 108)); d.polygon([(150, 740), (360, 740), (400, 1300), (110, 1300)], fill=S)   # chacha (left)
+    d.ellipse((760, 620, 880, 750), fill=S); d.polygon([(720, 750), (920, 750), (960, 1300), (690, 1300)], fill=S)   # Bhola (right)
+    d.line((330, 860, 560, 950), fill=S, width=34); d.line((740, 880, 560, 960), fill=S, width=30)
+    d.ellipse((520, 915, 610, 995), fill=(10, 7, 5))   # the grip
+    return img
+def scene_shutter():   # inside the closed stall: the metal shutter down, a bulb, cold light from outside under it
+    img = Image.fromarray(np.full((H, W, 3), (14, 12, 10), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((120, 300, 960, 1080), fill=(56, 54, 52))
+    for k in range(300, 1080, 34): d.line((120, k, 960, k), fill=(36, 34, 32), width=8)
+    d.rectangle((120, 1072, 960, 1086), fill=(150, 150, 170))
+    d.polygon([(120, 1086), (960, 1086), (W, 1400), (0, 1400)], fill=(18, 15, 13)); d.rectangle((0, 1400, W, H), fill=(18, 15, 13))   # floor
+    d.ellipse((520, 190, 560, 240), fill=(255, 220, 140))
+    return add_glow(add_glow(img, 540, 215, 300, (80, 60, 30)), 540, 1090, 200, (30, 30, 44))
+def scene_hand_coin(): return scene_shutter()
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -2684,7 +2797,9 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "א": scene_grip, "ב": lambda: scene_steel_door(True, "02:24"), "ג": lambda: scene_steel_door(True, "02:29"), "ד": lambda: scene_steel_door(False, "02:31"),
           "ה": scene_feed_atdoor, "ו": scene_feed_wave, "ז": scene_register_morning,
           "ח": lambda: monitor_wall(dead6=True),   # camera number 6 Part 3 (Dastak reel 21); Hebrew keys, Georgian ones clash
-          "ก": scene_vritra, "ข": scene_brahma, "ค": scene_dadhichi, "ง": scene_forge, "จ": scene_strike, "ฉ": scene_hide_sea}   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
+          "ก": scene_vritra, "ข": scene_brahma, "ค": scene_dadhichi, "ง": scene_forge, "จ": scene_strike, "ฉ": scene_hide_sea,
+          "あ": scene_stall, "い": scene_old_man, "う": scene_coin, "え": scene_ash_steps, "お": scene_galla,
+          "か": scene_chacha, "き": scene_stall_1971, "く": scene_grip_hand, "け": scene_shutter, "こ": scene_hand_coin}   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -2825,7 +2940,20 @@ def draw_frame(tm, f):
     if key in ("δ", "η", "ν", "π"):
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
-    if key in "QZcexpΔΠԴԶ":
+    if key == "い":   # steam rises from the untouched kulhad
+        d = ImageDraw.Draw(img := img.copy())
+        for q in range(3):
+            pts = [(730 + q * 10 + 14 * math.sin(tm * 2 + j * 0.6 + q), 1050 - j * 18 - (tm * 40 + q * 30) % 40) for j in range(10)]
+            d.line(pts, fill=(120, 118, 116), width=5)
+    if key in "かく": lamp = (300, 1190, 260) if key == "か" else (540, 950, 220, False)
+    if key == "こ":   # a pale hand slides in under the shutter along the floor, the 30th coin on its open palm
+        first = next(i for i, l in enumerate(LINES) if l["scene"] == "こ"); a2 = min(1, max(0, (tm - timings[first][0]) / 1.8))
+        d = ImageDraw.Draw(img := img.copy()); c = (190, 190, 184); hx = 540; tip = 1086 + 30 + 90 * a2
+        d.polygon([(hx - 38, 1086), (hx + 38, 1086), (hx + 52, tip - 70), (hx - 52, tip - 70)], fill=c)   # wrist and forearm
+        d.ellipse((hx - 95, tip - 120, hx + 95, tip + 20), fill=c)   # open palm
+        for k2 in range(4): d.rounded_rectangle((hx - 92 + k2 * 48, tip - 10, hx - 60 + k2 * 48, tip + 50 - abs(k2 - 1.5) * 10), radius=14, fill=c)   # fingers towards us
+        if a2 > 0.45: d.rounded_rectangle((hx - 34, tip - 96, hx + 34, tip - 28), radius=14, fill=(150, 150, 146), outline=(105, 105, 100), width=5)
+    if key in "QZcexpΔΠԴԶけこ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "შ":
