@@ -48,7 +48,6 @@ def phonemes(text):
     ph = _nfd(k.tokenizer.phonemize(text, "hi"))
     for bad, good in PHONEME_FIXES.items(): ph = ph.replace(bad, good)
     ph = RETRO_R.sub("ɽ", ph)   # ड़ comes out as "r." (a stop mid-word: "ghar. i"); say it as the flap ɽ (घड़ी, पकड़ा)
-    ph = ph.replace("ɽh", "ɽʰ")   # ढ़ came out as flap + a separate "h" ("boor-haa" for बूढ़ा): make it one aspirated flap (बूढ़ा, पढ़ा, चढ़ा)
     return NASAL_N.sub("\\1ː", ph)
 
 # ================= VOICE =================
