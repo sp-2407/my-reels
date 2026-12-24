@@ -197,11 +197,26 @@ Best watch time so far: reel 15 (12.2 s). Asked Shubham whether Parts 2-3 of Ser
 - Voice notes (Shubham, 23 Dec): ड़ was read as "r" + a stop ("ghar-i" for घड़ी). make_reel.py now turns it into the proper flap
   for every word (घड़ी, पकड़ा). Write "आखिरी" in the tts field so it says "aakhiri". Also use "बज्कर", "कस्कर" in tts.
 
-## Next run: start Series 8 (new story; pick from the ideas list or invent a better one). Keep the intro on unless Shubham says otherwise.
+## Series 8: श्मशान वाली चाय (Cremation-ground Tea) — 3 parts
+Characters: Bhola (tea seller, stall just outside a cremation ground by the river, main), his old uncle Girdhari (चाचा), the silent old man in white.
+- Part 1 (scheduled 24 Dec 2026, 10:30 PM via Buffer — 8:30 PM had passed by approval time; reels/reel_22.mp4, stories/part22.json;
+  intro on; 59.8 s, speed 1.12): Every night at 1:11 an old man in a white dhoti takes tea, never drinks it, pays with a 1971 one-paisa
+  coin. His footprints are ash and lead to a burning pyre. 29 such coins in the galla. Chacha Girdhari: Bhola's Dadaji also took 30 coins
+  from him and never came home on the 30th night; "तीसवाँ सिक्का मत लेना". Bhola pulls the shutter down; at 1:11 a knock, and a cold
+  hand slides in under the shutter with the 30th coin on its palm.
+  Open threads for Parts 2-3: what happened to Dadaji in 1971, who the old man is, what taking the 30th coin means. Twist idea: the old
+  man died in 1971 and was never cremated; the 30 coins are the price of his own pyre wood, and Bhola breaks the curse by refusing payment
+  ("चाय का कोई पैसा नहीं") and giving him his last rites. Avoid another "protector ghost" twist (Series 1, 6, 7 used it).
+- Toolkit note: Series 8 uses hiragana keys: "あ" stall + ghat pyre, "い" old man on the bench (steam per frame), "う" 1971 coin, "え" ash
+  footprints to the pyre, "お" galla with 29 coins, "か" Girdhari with coins by a lantern, "き" the stall in 1971 (sepia photo), "く" chacha
+  grips Bhola's wrist, "け" closed shutter (knock shake), "こ" hand under the shutter with the coin (animated). pyre() and stall_bg() helpers.
+- Voice note (Shubham, 24 Dec): बूढ़ा must sound "boo-ddha": write "बूढा" / "बूढे" (no dot) in the tts field. A global ढ़ -> ɽʰ change
+  was tried and rejected.
+
+## Next run: Series 8 Part 2 (श्मशान वाली चाय). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
-7. श्मशान वाली चाय की दुकान — a tea stall near a cremation ground gets one silent customer every night who pays with old coins.
 8. बारिश वाली रात का कॉल — a call from a number that belonged to a friend who drowned last monsoon.
 9. मंदिर की घंटी — a temple bell rings by itself at midnight in a village with no priest; the reason is a promise from 100 years ago.
