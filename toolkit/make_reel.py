@@ -2752,6 +2752,67 @@ def scene_shutter():   # inside the closed stall: the metal shutter down, a bulb
     d.ellipse((520, 190, 560, 240), fill=(255, 220, 140))
     return add_glow(add_glow(img, 540, 215, 300, (80, 60, 30)), 540, 1090, 200, (30, 30, 44))
 def scene_hand_coin(): return scene_shutter()
+def scene_ash_words():   # dawn: shutter half up, on the ground outside grey ash letters "चाय ठंडी हो रही है"
+    img = sky((70, 70, 84), (24, 22, 24), stars=0); d = ImageDraw.Draw(img)
+    d.rectangle((0, 700, W, H), fill=(40, 36, 32))
+    d.rectangle((120, 300, 960, 560), fill=(70, 68, 66))
+    for k in range(300, 560, 34): d.line((120, k, 960, k), fill=(48, 46, 44), width=8)   # rolled-up shutter
+    d.rectangle((120, 560, 960, 700), fill=(14, 10, 8))   # dark stall inside
+    for k in range(40):
+        x = 160 + (k * 97) % 780; y = 880 + (k * 53) % 420; d.ellipse((x, y, x + 10, y + 6), fill=(110, 106, 100))   # ash flecks
+    d.text((540, 1010), "चाय ठंडी", fill=(150, 146, 140), font=_font(130, "Noto Sans Devanagari:bold"), anchor="mm")
+    d.text((540, 1170), "हो रही है", fill=(150, 146, 140), font=_font(130, "Noto Sans Devanagari:bold"), anchor="mm")
+    return add_glow(img, 540, 1080, 420, (24, 24, 26))
+def scene_flood_1971():   # sepia, 1971: the flooded river at the ghat; a body under a white cloth on the steps, nobody near
+    img = Image.fromarray(np.full((H, W, 3), (8, 6, 4), np.uint8)); p = sky((60, 56, 50), (30, 28, 24), stars=0).crop((60, 520, 1020, 1240)); d = ImageDraw.Draw(p)
+    d.rectangle((0, 160, 960, 380), fill=(54, 50, 42))   # swollen river
+    for k in range(14): d.arc((k * 80 - 40, 200 + (k % 3) * 40, k * 80 + 60, 240 + (k % 3) * 40), 200, 340, fill=(90, 84, 70), width=5)
+    for k in range(6): d.rectangle((0, 380 + k * 56, 960, 436 + k * 56), fill=(46 - k * 3, 40 - k * 3, 32 - k * 3)); d.line((0, 380 + k * 56, 960, 380 + k * 56), fill=(70, 64, 52), width=4)   # ghat steps
+    d.polygon([(330, 470), (640, 452), (660, 500), (320, 520)], fill=(200, 192, 170)); d.ellipse((300, 455, 370, 515), fill=(200, 192, 170))   # covered body
+    tree(d, 840, 420, 360, (20, 18, 14))
+    p = p.rotate(2, expand=True, resample=Image.BICUBIC, fillcolor=(8, 6, 4))
+    img.paste(p, ((W - p.width) // 2, 560)); d = ImageDraw.Draw(img)
+    d.rectangle(((W - p.width) // 2, 560, (W + p.width) // 2, 560 + p.height), outline=(200, 186, 150), width=10)
+    d.text((540, 470), "1971", fill=(210, 190, 140), font=_font(96), anchor="mm")
+    return add_glow(img, 540, 900, 420, (40, 30, 16))
+def scene_galla30():   # the cash box again: now 30 coins, the new one on top glinting cold
+    img = scene_galla(); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((500, 860, 590, 950), radius=22, fill=(205, 208, 214), outline=(150, 154, 160), width=5)
+    img = add_glow(img, 545, 905, 120, (40, 44, 60)); d = ImageDraw.Draw(img)
+    d.text((540, 300), "30", fill=(200, 200, 196), font=_font(150), anchor="mm")
+    return img
+def old_man_bench(drink=False, point=False):   # the old man on the stall bench; drinking the tea, or standing and pointing to the ghat
+    img = sky((14, 12, 20), (4, 3, 4), stars=40); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1180, W, H), fill=(10, 8, 7))
+    if point:   # far ghat: an unlit stack of pyre wood and a dark figure waiting beside it
+        for k in range(4): d.rectangle((790 + k * 6, 1060 - 18 * (k + 1), 950 - k * 6, 1060 - 18 * k), fill=(26, 16, 10))
+        img = add_glow(img, 900, 940, 230, (60, 62, 80)); d = ImageDraw.Draw(img)
+        d.ellipse((945, 840, 1005, 905), fill=(2, 2, 2)); d.polygon([(930, 905), (1020, 905), (1030, 1062), (920, 1062)], fill=(2, 2, 2))   # Dadaji?
+    else:
+        img = pyre(img, 930, 1000, 0.6); d = ImageDraw.Draw(img)
+    d.polygon([(0, 520), (W, 520), (W, 560), (0, 590)], fill=(30, 28, 30))
+    img = add_glow(img, 160, 560, 300, (100, 72, 34)); d = ImageDraw.Draw(img)
+    d.rectangle((180, 1120, 900, 1150), fill=(30, 20, 12)); d.line((210, 1150, 210, 1260), fill=(20, 14, 8), width=16); d.line((870, 1150, 870, 1260), fill=(20, 14, 8), width=16)
+    W2 = (176, 172, 160); cx = 450
+    if point:   # standing in front of the bench, arm stretched towards the ghat
+        top = 520
+        d.ellipse((cx - 50, top, cx + 50, top + 110), fill=(28, 24, 22)); d.ellipse((cx - 54, top - 10, cx + 54, top + 50), fill=(150, 146, 136))
+        d.polygon([(cx - 85, top + 110), (cx + 85, top + 110), (cx + 100, top + 480), (cx - 100, top + 480)], fill=W2)
+        d.polygon([(cx - 100, top + 480), (cx + 100, top + 480), (cx + 80, 1300), (cx - 80, 1300)], fill=(160, 156, 146))
+        d.line((cx + 70, top + 160, 730, top + 250), fill=W2, width=36)   # pointing arm
+        for ex in (cx - 18, cx + 18): d.ellipse((ex - 7, top + 50, ex + 7, top + 60), fill=(220, 220, 210))
+        d.polygon([(250, 1080), (310, 1080), (300, 1120), (260, 1120)], fill=(150, 80, 40))   # the empty kulhad left on the bench
+        return add_glow(img, cx, 800, 260, (30, 30, 34))
+    d.ellipse((cx - 50, 640, cx + 50, 750), fill=(28, 24, 22)); d.ellipse((cx - 54, 630, cx + 54, 690), fill=(150, 146, 136))
+    d.polygon([(cx - 85, 750), (cx + 85, 750), (cx + 95, 1000), (cx - 95, 1000)], fill=W2)
+    d.polygon([(cx - 95, 1000), (cx + 130, 1000), (cx + 140, 1125), (cx - 105, 1125)], fill=(160, 156, 146))
+    d.line((cx + 120, 1125, cx + 125, 1250), fill=(160, 156, 146), width=34); d.line((cx + 40, 1125, cx + 40, 1250), fill=(160, 156, 146), width=34)
+    for ex in (cx - 18, cx + 18): d.ellipse((ex - 7, 690, ex + 7, 700), fill=(220, 220, 210))
+    d.line((cx + 70, 800, cx + 60, 740), fill=W2, width=34)   # arm raised, kulhad at his lips
+    d.polygon([(cx + 30, 690), (cx + 100, 690), (cx + 90, 750), (cx + 40, 750)], fill=(150, 80, 40))
+    return add_glow(img, cx, 860, 230, (30, 30, 34))
+def scene_old_man_drink(): return old_man_bench(drink=True)
+def scene_old_man_point(): return old_man_bench(point=True)
 def iron_pillar(d, cx, G, h, col=(34, 26, 22), hi=(70, 56, 44)):   # the Iron Pillar: tapering shaft, bell capital, square top block
     top = G - h; d.polygon([(cx - 26, G), (cx - 20, top + 120), (cx + 20, top + 120), (cx + 26, G)], fill=col)
     d.line((cx - 8, G - 10, cx - 6, top + 130), fill=hi, width=5)   # a soft highlight down the shaft
@@ -2862,7 +2923,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ח": lambda: monitor_wall(dead6=True),   # camera number 6 Part 3 (Dastak reel 21); Hebrew keys, Georgian ones clash
           "ก": scene_vritra, "ข": scene_brahma, "ค": scene_dadhichi, "ง": scene_forge, "จ": scene_strike, "ฉ": scene_hide_sea,
           "あ": scene_stall, "い": scene_old_man, "う": scene_coin, "え": scene_ash_steps, "お": scene_galla,
-          "か": scene_chacha, "き": scene_stall_1971, "く": scene_grip_hand, "け": scene_shutter, "こ": scene_hand_coin,   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
+          "か": scene_chacha, "き": scene_stall_1971, "く": scene_grip_hand, "け": scene_shutter, "こ": scene_hand_coin,
+          "さ": scene_ash_words, "し": scene_flood_1971, "す": scene_galla30, "せ": scene_old_man_drink, "そ": scene_old_man_point,   # Series 8 Part 2   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
           "ช": scene_pillar, "ซ": scene_inscription, "ฌ": scene_vishnupada, "ญ": scene_cannon, "ฎ": scene_layer}   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
@@ -3017,7 +3079,7 @@ def draw_frame(tm, f):
         d.ellipse((hx - 95, tip - 120, hx + 95, tip + 20), fill=c)   # open palm
         for k2 in range(4): d.rounded_rectangle((hx - 92 + k2 * 48, tip - 10, hx - 60 + k2 * 48, tip + 50 - abs(k2 - 1.5) * 10), radius=14, fill=c)   # fingers towards us
         if a2 > 0.45: d.rounded_rectangle((hx - 34, tip - 96, hx + 34, tip - 28), radius=14, fill=(150, 150, 146), outline=(105, 105, 100), width=5)
-    if key in "QZcexpΔΠԴԶけこ":
+    if key in "QZcexpΔΠԴԶけこせ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "შ":
