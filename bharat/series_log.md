@@ -100,7 +100,13 @@ Next reel type: look at the last entry below and pick the other type.
   protective film). Sources: Wikipedia "Iron pillar of Delhi". Status: approved 24 Dec 2026, scheduled in Buffer for 24 Dec 2026, 10:45 PM IST (7 PM slot had passed
   at approval; time chosen by Shubham). Cut from 71.5 s to 54 s. Voice fix: कहता -> कह्ता. New scenes ช (pillar), ซ (inscription), ฌ (Vishnupada), ญ (cannon dent), ฎ (film); Thai keys.
 
-## Next mythology part: ऋषि दधीचि, भाग 2 — Agastya drinks the ocean to expose the Kalakeyas (Mahabharata, Vana Parva 102–105). Check the source first.
+- Reel 21 — पौराणिक कथा — ऋषि दधीचि, भाग 2: अगस्त्य ने समुद्र पिया (Mahabharata, Vana Parva, sections 102–106, Ganguli translation). Status: approved 25 Dec 2026,
+  scheduled in Buffer for 25 Dec 2026, 7:00 PM IST. Kalakeyas hide in the sea by day and kill rishis by night (100 at Chyavana's ashram, 20 at Bharadwaja's);
+  Narayana says only Agastya can dry the sea; recalls Vindhya stopping its growth at his word (104); Agastya drinks the ocean, the gods kill the Kalakeyas,
+  survivors flee to Patala; asked to refill it he says the water is digested; Brahma says Bhagiratha's kin will be the cause (106). Cut from 69.6 s to 54.6 s.
+  New scenes ฏ (ruined ashram), ฐ (Agastya at the shore), ฑ (Vindhya), ฒ (drinking the sea), ณ (dry seabed), ด (empty basin); Thai keys; reuses ฉ, V.
+
+## Next mythology part: ऋषि दधीचि, भाग 3 — how the ocean was refilled: King Sagara's sons and Bhagiratha bringing down the Ganga (Mahabharata, Vana Parva 106–109). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
@@ -112,7 +118,7 @@ Next reel type: look at the last entry below and pick the other type.
 7. ~~उलूपी और अर्जुन~~ — done (reel 07).
 8. शिखंडी का जन्म — Amba's vow against Bhishma across two lives.
 9. हनुमान और भीम — when Bhima could not lift an old monkey's tail.
-10. ~~ऋषि दधीचि~~ — part 1 done (reel 19); part 2 (Agastya) next.
+10. ~~ऋषि दधीचि~~ — parts 1–2 done (reels 19, 21); part 3 (Sagara and Bhagiratha) next.
 
 ## Ideas — history (verify facts by web search first)
 1. ~~भानगढ़ का किला~~ — done (reel 14).
