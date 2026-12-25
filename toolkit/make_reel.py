@@ -2876,6 +2876,76 @@ def scene_layer():   # science: a magnified cross-section, grey iron below, a th
     d.ellipse((520, 690, 560, 750), fill=(140, 190, 255)); d.polygon([(520, 712), (540, 650), (560, 712)], fill=(140, 190, 255))   # raindrop
     d.arc((470, 820, 610, 880), 200, 340, fill=(140, 190, 255), width=4)
     return img
+# ---------- अगस्त्य ने समुद्र पिया (Bharat reel 21, Dadhichi part 2); Thai keys ----------
+def scene_ruined_ashram():   # dawn after the night raid: an empty ashram, overturned vessels, a cold fire pit with a thin smoke thread
+    img = sky((110, 80, 90), (40, 26, 30), stars=0); img = add_glow(img, 820, 1000, 280, (170, 110, 60)); d = ImageDraw.Draw(img)
+    S = (14, 9, 9); G = 1320
+    d.rectangle((0, G, W, H), fill=S)
+    hut(d, 260, G, 260, S); d.polygon([(130, G - 140), (210, G - 280), (240, G - 140)], fill=(110, 80, 90))   # a hole torn in the roof
+    for x in (90, 980): tree(d, x, G, 650, S)
+    d.ellipse((560, G - 30, 760, G + 20), fill=(30, 20, 18))   # the cold fire pit
+    for k in range(4): d.line((610 + k * 30, G - 20, 600 + k * 34, G - 50), fill=(50, 34, 28), width=10)   # charred sticks
+    for k in range(12): d.ellipse((652 + 12 * math.sin(k * 0.8) - 4, G - 60 - k * 40, 652 + 12 * math.sin(k * 0.8) + 4, G - 52 - k * 40), fill=(120, 100, 104))   # smoke thread
+    for x, y, a in ((420, G + 40, 0), (860, G + 70, 1), (500, G + 120, 1)):   # overturned kalash pots
+        d.ellipse((x - 46, y - 40, x + 46, y + 40), fill=(60, 36, 22)); d.ellipse((x + (40 if a else -70), y - 16, x + (70 if a else -40), y + 16), fill=(40, 24, 14))
+    d.line((760, G + 150, 920, G + 110), fill=(70, 44, 26), width=12); d.ellipse((900, G + 92, 950, G + 130), fill=(70, 44, 26))   # a dropped ladle
+    return img
+def scene_vindhya():   # the Vindhya range lies low; Agastya and his wife walk south over it; the sun's path arcs above
+    img = sky((230, 160, 90), (110, 60, 50), stars=0); img = add_glow(img, 820, 520, 220, (220, 150, 60)); d = ImageDraw.Draw(img)
+    d.ellipse((760, 460, 880, 580), fill=(255, 225, 150))
+    d.arc((-200, 300, 1280, 1500), 200, 340, fill=(255, 210, 140), width=4)   # the sun's path
+    S = (30, 14, 12); G = 1340
+    d.polygon([(0, 1200), (180, 1060), (380, 1110), (560, 1000), (760, 1090), (940, 1030), (W, 1120), (W, H), (0, H)], fill=(60, 28, 24))   # the low Vindhya
+    d.polygon([(0, 1300), (300, 1240), (620, 1290), (W, 1250), (W, H), (0, H)], fill=S)
+    person(d, 520, 1290, 0.95, 1, 0.4, S); person(d, 640, 1300, 0.85, 1, -0.4, S)   # the rishi and Lopamudra walking
+    d.line((470, 1290, 500, 960), fill=S, width=8)   # his staff
+    return img
+def scene_agastya_shore():   # the rishi stands at the ocean's edge with the gods behind him; a vast dark sea
+    img = moon(sky((24, 20, 44), (8, 6, 14), stars=130), 830, 340, 50); d = ImageDraw.Draw(img)
+    hz = 860; S = (6, 5, 9)
+    d.rectangle((0, hz, W, 1360), fill=(14, 24, 44))
+    for k in range(15): yy = hz + 20 + k * 32; d.line((30 + (k * 67) % 220, yy, 1050 - (k * 41) % 220, yy), fill=(46, 66, 100), width=2)
+    img = add_glow(img, 540, 900, 240, (150, 120, 70)); d = ImageDraw.Draw(img)
+    d.polygon([(0, 1360), (W, 1330), (W, H), (0, H)], fill=S)
+    person(d, 540, 1350, 1.25, 1, 0, S, arm_up=True); d.line((600, 1350, 630, 920), fill=S, width=10)   # Agastya with staff
+    for x, b in ((150, 0.4), (290, 0.5), (800, 0.5), (940, 0.4)):
+        d.ellipse((x - 30, 1350 - 236, x + 30, 1350 - 176), outline=(220, 170, 80), width=4); kneeling(d, x, 1360, 0.95, S, bow=b)
+    return img
+def scene_drink():   # the ocean rises in a spiral of water into the rishi's cupped hands; the sea level drops
+    img = sky((30, 34, 70), (10, 10, 22), stars=90); d = ImageDraw.Draw(img); S = (6, 6, 12)
+    d.rectangle((0, 1180, W, H), fill=(16, 30, 54))
+    for k in range(8): d.line((0, 1180 + k * 6, W, 1180 + k * 6), fill=(60, 90, 130), width=2)   # old high-water marks on the shore
+    img = add_glow(img, 540, 780, 320, (90, 130, 200)); d = ImageDraw.Draw(img)
+    for k in range(90):   # the spiralling stream of water
+        t = k / 90; a = t * 6 * math.pi; r = 260 * (1 - t) + 30
+        x = 540 + math.cos(a) * r; y = 1260 - t * 520
+        d.ellipse((x - 18 * (1 - t) - 6, y - 10, x + 18 * (1 - t) + 6, y + 10), fill=(120 + int(100 * t), 180 + int(60 * t), 255))
+    d.polygon([(0, 1420), (W, 1400), (W, H), (0, H)], fill=S)
+    person(d, 540, 1420, 1.2, 1, 0, S, arm_up=True)
+    d.ellipse((500, 700, 580, 760), fill=(200, 230, 255))   # the cupped hands, glowing
+    return img
+def scene_seabed():   # the dry seabed: cracked mud, stranded fish, dark Kalakeyas exposed; the gods charge with weapons; a crack glows red
+    img = sky((70, 40, 40), (20, 10, 12), stars=0); d = ImageDraw.Draw(img); S = (10, 6, 6); G = 1340
+    d.rectangle((0, 1000, W, H), fill=(70, 50, 36))
+    random.seed(21)
+    for k in range(40): x = random.randint(0, W); y = random.randint(1020, H); d.line((x, y, x + random.randint(-80, 80), y + random.randint(20, 60)), fill=(44, 30, 22), width=3)
+    for x, y in ((140, 1500), (900, 1560), (330, 1650)): d.ellipse((x - 30, y - 10, x + 30, y + 10), fill=(150, 150, 160)); d.polygon([(x + 28, y), (x + 50, y - 14), (x + 50, y + 14)], fill=(150, 150, 160))
+    d.polygon([(560, 1060), (610, 1200), (590, 1340), (640, 1500)], fill=(255, 90, 40)); img = add_glow(img, 600, 1300, 120, (200, 60, 20)); d = ImageDraw.Draw(img)   # the crack to the nether world
+    for x in (640, 780, 900):
+        person(d, x, G, 1.0, 1, 0.3, S); d.ellipse((x - 8, G - 300, x + 6, G - 288), fill=(220, 60, 40))   # Kalakeyas
+    for x in (180, 330):
+        d.ellipse((x - 32, G - 300, x + 32, G - 236), outline=(220, 170, 80), width=4)
+        person(d, x, G, 1.05, 1, 0.6, S, arm_up=True); d.line((x + 20, G - 330, x + 120, G - 470), fill=(230, 200, 140), width=8)   # gods with spears
+    return img
+def scene_digested():   # moonlit night: a deep empty basin where the sea was; the rishi seated calmly on its rim, gods bowing to him
+    img = moon(sky((16, 16, 36), (6, 6, 12), stars=170), 260, 380, 56); d = ImageDraw.Draw(img); S = (6, 5, 8)
+    d.polygon([(0, 1000), (W, 1000), (W, 1500), (780, 1300), (300, 1300), (0, 1500)], fill=(40, 34, 32))   # the empty sea basin
+    d.polygon([(300, 1300), (780, 1300), (W, 1500), (0, 1500)], fill=(26, 22, 22))
+    d.rectangle((0, 1500, W, H), fill=S)
+    img = add_glow(img, 760, 1380, 160, (140, 110, 60)); d = ImageDraw.Draw(img)
+    kneeling(d, 760, 1520, 1.2, S, bow=0.0)   # Agastya at ease
+    for x in (220, 380): kneeling(d, x, 1530, 1.0, S, bow=0.6)
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -2925,7 +2995,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "あ": scene_stall, "い": scene_old_man, "う": scene_coin, "え": scene_ash_steps, "お": scene_galla,
           "か": scene_chacha, "き": scene_stall_1971, "く": scene_grip_hand, "け": scene_shutter, "こ": scene_hand_coin,
           "さ": scene_ash_words, "し": scene_flood_1971, "す": scene_galla30, "せ": scene_old_man_drink, "そ": scene_old_man_point,   # Series 8 Part 2   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
-          "ช": scene_pillar, "ซ": scene_inscription, "ฌ": scene_vishnupada, "ญ": scene_cannon, "ฎ": scene_layer}   # Iron Pillar of Delhi (Bharat reel 20)
+          "ช": scene_pillar, "ซ": scene_inscription, "ฌ": scene_vishnupada, "ญ": scene_cannon, "ฎ": scene_layer,   # Iron Pillar of Delhi (Bharat reel 20)
+          "ฏ": scene_ruined_ashram, "ฐ": scene_agastya_shore, "ฑ": scene_vindhya, "ฒ": scene_drink, "ณ": scene_seabed, "ด": scene_digested}   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
