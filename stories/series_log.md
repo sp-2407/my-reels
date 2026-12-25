@@ -213,7 +213,17 @@ Characters: Bhola (tea seller, stall just outside a cremation ground by the rive
 - Voice note (Shubham, 24 Dec): बूढ़ा must sound "boo-ddha": write "बूढा" / "बूढे" (no dot) in the tts field. A global ढ़ -> ɽʰ change
   was tried and rejected.
 
-## Next run: Series 8 Part 2 (श्मशान वाली चाय). Keep the intro on unless Shubham says otherwise.
+- Part 2 (scheduled 25 Dec 2026, 8:30 PM via Buffer, reels/reel_23.mp4, stories/part23.json; intro on; 59.4 s, speed 1.12):
+  Bhola refuses the 30th coin; at dawn ash letters outside read "चाय ठंडी हो रही है". Chacha Girdhari: in the 1971 flood an unclaimed
+  old man's body came to the ghat, nobody cremated it, and one night it vanished; the same week the old man in white began coming to
+  Dadaji's stall. That night the galla holds 30 coins; the old man drinks tea for the first time, knocks three times on the counter:
+  "हिसाब पूरा हुआ, भोला", points to the ghat: "चल, तेरे दादाजी कब से इंतज़ार कर रहे हैं।" (a dark figure waits by an unlit wood stack).
+  For Part 3: the unlit wood stack is the old man's own unbuilt pyre; Dadaji (the waiting figure) took the 30th coin in 1971 and went
+  with him. Resolve with Bhola refusing payment and giving the old man his last rites (see twist idea above).
+- Toolkit note: Part 2 hiragana keys: "さ" ash words at dawn, "し" 1971 flood ghat (sepia, covered body), "す" galla with 30 coins,
+  "せ" old man drinking (knock shake), "そ" old man pointing to the ghat with a figure by an unlit wood stack. Helper old_man_bench().
+
+## Next run: Series 8 Part 3 FINAL (श्मशान वाली चाय). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
