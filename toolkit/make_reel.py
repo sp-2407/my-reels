@@ -2813,6 +2813,82 @@ def old_man_bench(drink=False, point=False):   # the old man on the stall bench;
     return add_glow(img, cx, 860, 230, (30, 30, 34))
 def scene_old_man_drink(): return old_man_bench(drink=True)
 def scene_old_man_point(): return old_man_bench(point=True)
+# ---- Series 8 Part 3 (Dastak reel 24): the ghat, Dadaji by the unlit wood, the pyre, the new customer; hiragana keys ----
+def wood_stack(d, cx, base, s=1.0, col=(30, 18, 10)):   # an unlit stack of pyre logs
+    for k in range(5): d.rectangle((cx - 110 * s + k * 7 * s, base - 24 * s * (k + 1), cx + 110 * s - k * 7 * s, base - 24 * s * k), fill=col)
+    for k in range(5): d.line((cx - 104 * s + k * 7 * s, base - 24 * s * k - 12 * s, cx + 104 * s - k * 7 * s, base - 24 * s * k - 12 * s), fill=(44, 28, 16), width=max(2, int(3 * s)))
+def white_man(d, cx, top, s=1.0, W2=(176, 172, 160)):   # the old man in white, standing
+    d.ellipse((cx - 40 * s, top, cx + 40 * s, top + 88 * s), fill=(28, 24, 22)); d.ellipse((cx - 44 * s, top - 8 * s, cx + 44 * s, top + 40 * s), fill=(150, 146, 136))
+    d.polygon([(cx - 68 * s, top + 88 * s), (cx + 68 * s, top + 88 * s), (cx + 80 * s, top + 380 * s), (cx - 80 * s, top + 380 * s)], fill=W2)
+    d.polygon([(cx - 80 * s, top + 380 * s), (cx + 80 * s, top + 380 * s), (cx + 64 * s, top + 640 * s), (cx - 64 * s, top + 640 * s)], fill=(160, 156, 146))
+def scene_ghat_walk():   # night: ghat steps down to the river; the old man in white walks ahead, ash falling, Bhola follows with a lantern
+    img = sky((10, 12, 26), (4, 4, 8), stars=110); img = moon(img, 220, 300, 50); d = ImageDraw.Draw(img)
+    d.rectangle((0, 760, W, 880), fill=(14, 18, 26))
+    for k in range(7): d.line((80 + k * 140, 800 + (k % 3) * 18, 140 + k * 140, 800 + (k % 3) * 18), fill=(40, 46, 60), width=3)
+    for k in range(9): y = 880 + k * 60; d.rectangle((0, y, W, y + 60), fill=(18 - k, 15 - k, 13 - k)); d.line((0, y, W, y), fill=(34, 30, 26), width=4)   # steps
+    wood_stack(d, 820, 900, 0.6)
+    white_man(d, 560, 640, 0.55)
+    for k in range(16): x = 520 + (k * 37) % 90; y = 1000 + k * 22; d.ellipse((x, y, x + 9, y + 6), fill=(120, 116, 110))   # ash trail
+    S = (3, 2, 2); d.ellipse((150, 930, 230, 1015), fill=S); d.polygon([(120, 1015), (260, 1015), (280, 1300), (100, 1300)], fill=S)   # Bhola
+    d.line((260, 1060, 300, 1120), fill=S, width=14); d.rectangle((285, 1120, 325, 1180), fill=(40, 30, 20)); d.ellipse((293, 1132, 317, 1164), fill=(255, 200, 110))
+    return add_glow(add_glow(img, 305, 1150, 240, (100, 66, 28)), 560, 820, 160, (30, 30, 34))
+def scene_dadaji():   # the unlit wood stack; Dadaji's dark figure stands beside it, head bowed; the old man in white on the left
+    img = sky((12, 12, 24), (4, 4, 6), stars=70); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1100, W, H), fill=(12, 10, 9))
+    img = add_glow(img, 640, 1000, 300, (50, 52, 70)); d = ImageDraw.Draw(img)
+    wood_stack(d, 600, 1130, 1.2)
+    cx = 860; S = (6, 6, 8)   # Dadaji: round glasses glint, head bowed
+    d.ellipse((cx - 50, 640, cx + 50, 750), fill=S); d.polygon([(cx - 85, 745), (cx + 85, 745), (cx + 105, 1240), (cx - 105, 1240)], fill=S)
+    for ex in (cx - 22, cx + 14): d.ellipse((ex, 712, ex + 18, 726), outline=(120, 124, 140), width=3)
+    white_man(d, 230, 600, 0.95)
+    for ex in (212, 248): d.ellipse((ex - 6, 650, ex + 6, 659), fill=(220, 220, 210))
+    return add_glow(img, 230, 850, 220, (30, 30, 34))
+def scene_wood_coins():   # close-up: thirty old coins laid on the unlit pyre logs, glinting cold
+    img = Image.fromarray(np.full((H, W, 3), (10, 8, 8), np.uint8)); img = add_glow(img, 540, 900, 520, (54, 54, 70)); d = ImageDraw.Draw(img)
+    for k in range(6):
+        y = 1180 - k * 70; d.rounded_rectangle((90 + k * 20, y, 990 - k * 20, y + 62), radius=30, fill=(46 - k * 2, 30 - k, 18))
+        d.ellipse((90 + k * 20, y, 150 + k * 20, y + 62), fill=(70, 50, 30)); d.ellipse((70 + k * 20 + 30, y + 14, 110 + k * 20 + 10, y + 48), outline=(46, 30, 18), width=3)
+    rnd = random.Random(30)
+    for k in range(30):
+        x = rnd.randint(230, 790); y = rnd.randint(720, 830)
+        d.ellipse((x, y, x + 60, y + 30), fill=(150 + rnd.randint(-12, 12),) * 3, outline=(100, 100, 96), width=3)
+    d.text((540, 420), "30", fill=(200, 200, 196), font=_font(150), anchor="mm")
+    return img
+def scene_light_pyre():   # Bhola holds the lantern to the logs; the pyre catches fire, coins drop into it
+    img = sky((16, 10, 14), (6, 3, 3), stars=40); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1100, W, H), fill=(14, 9, 7)); img = pyre(img, 600, 1120, 1.3); d = ImageDraw.Draw(img)
+    S = (4, 2, 2); d.ellipse((170, 760, 260, 860), fill=S); d.polygon([(140, 860), (290, 860), (320, 1300), (110, 1300)], fill=S)   # Bhola
+    d.line((280, 920, 390, 980), fill=S, width=26); d.rectangle((380, 960, 420, 1020), fill=(40, 30, 20)); d.ellipse((388, 972, 412, 1004), fill=(255, 200, 110))
+    for k in range(6): x = 470 + k * 34; y = 720 + (k * 41) % 120; d.ellipse((x, y, x + 30, y + 16), fill=(200, 196, 180))   # falling coins
+    return img
+SMOKE_BASE = None
+def scene_smoke():   # the burning pyre, a tall column of smoke (the two figures are drawn per frame)
+    img = sky((16, 10, 14), (6, 3, 3), stars=30); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1160, W, H), fill=(14, 9, 7)); img = pyre(img, 540, 1200, 1.2); d = ImageDraw.Draw(img)
+    sm = Image.new("L", (W, H), 0); ds = ImageDraw.Draw(sm)   # soft, blurred smoke column
+    for k in range(10): ds.ellipse((400 - k * 14 + (k % 2) * 30, 900 - k * 75, 680 + k * 14 + (k % 2) * 30, 1020 - k * 75), fill=110 - k * 6)
+    sm = sm.filter(ImageFilter.GaussianBlur(45))
+    return Image.composite(Image.new("RGB", (W, H), (70, 64, 66)), img, sm)
+def smoke_figures(img, prog):   # the old man and Dadaji, hand in hand, rise into the smoke and fade
+    lay = img.copy(); d = ImageDraw.Draw(lay); up = int(260 * prog)
+    white_man(d, 470, 420 - up, 0.55, (190, 186, 176)); white_man(d, 610, 410 - up, 0.55, (130, 132, 140))
+    d.line((505, 560 - up, 575, 560 - up), fill=(170, 168, 162), width=12)   # holding hands
+    return Image.blend(img, lay, max(0.0, 0.75 - 0.65 * prog))
+def scene_new_customer():   # the next night under the stall roof: a stranger, a woman in a white saree, holds out an old coin on her palm
+    img = sky((14, 12, 20), (4, 3, 4), stars=40); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1180, W, H), fill=(10, 8, 7)); wood_stack(d, 900, 1060, 0.5, (24, 16, 10))
+    d.polygon([(0, 520), (W, 520), (W, 560), (0, 590)], fill=(30, 28, 30))
+    img = add_glow(img, 160, 560, 300, (100, 72, 34)); d = ImageDraw.Draw(img)
+    d.rectangle((180, 1120, 900, 1150), fill=(30, 20, 12)); d.line((210, 1150, 210, 1260), fill=(20, 14, 8), width=16); d.line((870, 1150, 870, 1260), fill=(20, 14, 8), width=16)
+    cx, top, Wc = 500, 600, (196, 194, 188)
+    d.ellipse((cx - 44, top, cx + 44, top + 100), fill=(28, 24, 22))
+    d.polygon([(cx - 60, top - 10), (cx + 60, top - 10), (cx + 110, top + 160), (cx - 110, top + 160)], fill=Wc)   # pallu over her head
+    d.ellipse((cx - 30, top + 20, cx + 30, top + 96), fill=(26, 22, 22))
+    d.polygon([(cx - 110, top + 150), (cx + 110, top + 150), (cx + 150, 1300), (cx - 150, 1300)], fill=Wc)
+    d.line((cx + 90, top + 220, cx + 250, top + 300), fill=Wc, width=30); d.ellipse((cx + 230, top + 280, cx + 300, top + 320), fill=(170, 160, 150))   # palm out
+    d.ellipse((cx + 248, top + 280, cx + 284, top + 298), fill=(150, 150, 146), outline=(105, 105, 100), width=3)
+    for ex in (cx - 14, cx + 14): d.ellipse((ex - 6, top + 52, ex + 6, top + 60), fill=(220, 220, 210))
+    return add_glow(add_glow(img, cx + 266, top + 290, 90, (40, 44, 60)), cx, 900, 240, (30, 30, 34))
 def iron_pillar(d, cx, G, h, col=(34, 26, 22), hi=(70, 56, 44)):   # the Iron Pillar: tapering shaft, bell capital, square top block
     top = G - h; d.polygon([(cx - 26, G), (cx - 20, top + 120), (cx + 20, top + 120), (cx + 26, G)], fill=col)
     d.line((cx - 8, G - 10, cx - 6, top + 130), fill=hi, width=5)   # a soft highlight down the shaft
@@ -2994,7 +3070,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ก": scene_vritra, "ข": scene_brahma, "ค": scene_dadhichi, "ง": scene_forge, "จ": scene_strike, "ฉ": scene_hide_sea,
           "あ": scene_stall, "い": scene_old_man, "う": scene_coin, "え": scene_ash_steps, "お": scene_galla,
           "か": scene_chacha, "き": scene_stall_1971, "く": scene_grip_hand, "け": scene_shutter, "こ": scene_hand_coin,
-          "さ": scene_ash_words, "し": scene_flood_1971, "す": scene_galla30, "せ": scene_old_man_drink, "そ": scene_old_man_point,   # Series 8 Part 2   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
+          "さ": scene_ash_words, "し": scene_flood_1971, "す": scene_galla30, "せ": scene_old_man_drink, "そ": scene_old_man_point,
+          "た": scene_ghat_walk, "ち": scene_dadaji, "つ": scene_wood_coins, "て": scene_light_pyre, "と": scene_smoke, "に": scene_new_customer,   # Series 8 Part 3   # Series 8 Part 2   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
           "ช": scene_pillar, "ซ": scene_inscription, "ฌ": scene_vishnupada, "ญ": scene_cannon, "ฎ": scene_layer,   # Iron Pillar of Delhi (Bharat reel 20)
           "ฏ": scene_ruined_ashram, "ฐ": scene_agastya_shore, "ฑ": scene_vindhya, "ฒ": scene_drink, "ณ": scene_seabed, "ด": scene_digested}   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
@@ -3150,6 +3227,7 @@ def draw_frame(tm, f):
         d.ellipse((hx - 95, tip - 120, hx + 95, tip + 20), fill=c)   # open palm
         for k2 in range(4): d.rounded_rectangle((hx - 92 + k2 * 48, tip - 10, hx - 60 + k2 * 48, tip + 50 - abs(k2 - 1.5) * 10), radius=14, fill=c)   # fingers towards us
         if a2 > 0.45: d.rounded_rectangle((hx - 34, tip - 96, hx + 34, tip - 28), radius=14, fill=(150, 150, 146), outline=(105, 105, 100), width=5)
+    if key == "と": img = smoke_figures(img, prog)   # the two figures rise into the smoke and fade
     if key in "QZcexpΔΠԴԶけこせ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
