@@ -3022,6 +3022,122 @@ def scene_digested():   # moonlit night: a deep empty basin where the sea was; t
     kneeling(d, 760, 1520, 1.2, S, bow=0.0)   # Agastya at ease
     for x in (220, 380): kneeling(d, x, 1530, 1.0, S, bow=0.6)
     return img
+# ---------- कोणार्क: रेत में बंद मंदिर (Bharat reel 22); Thai keys ----------
+def stone_wheel(d, cx, cy, r, col, hi, spokes=8, rim=None):   # a Konark chariot wheel: thick rim, hub, 8 spokes
+    d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=hi, width=max(4, r // 7))
+    d.ellipse((cx - r // 5, cy - r // 5, cx + r // 5, cy + r // 5), fill=hi)
+    for k in range(spokes):
+        a = k * 2 * math.pi / spokes; d.line((cx + math.cos(a) * r // 5, cy + math.sin(a) * r // 5, cx + math.cos(a) * r * 0.86, cy + math.sin(a) * r * 0.86), fill=hi, width=max(3, r // 12))
+def konark(d, cx, G, s, col, hi, deul=False, stump=True):   # the temple as a chariot: plinth with wheels, stepped jagamohana, horses; optional tall deul behind
+    pw = int(420 * s); ph = int(110 * s)
+    if deul:   # the lost tower, ~70 m: a tall curved shikhara behind
+        bx = cx + int(250 * s); top = G - int(1050 * s)
+        d.polygon([(bx - int(190 * s), G - ph), (bx - int(160 * s), top + int(200 * s)), (bx - int(70 * s), top + int(30 * s)), (bx, top), (bx + int(70 * s), top + int(30 * s)), (bx + int(160 * s), top + int(200 * s)), (bx + int(190 * s), G - ph)], fill=col)
+        d.ellipse((bx - int(60 * s), top - int(40 * s), bx + int(60 * s), top + int(10 * s)), fill=col)
+    elif stump:   # the broken base of the fallen tower
+        bx = cx + int(250 * s); d.polygon([(bx - int(190 * s), G - ph), (bx - int(170 * s), G - ph - int(120 * s)), (bx - int(40 * s), G - ph - int(160 * s)), (bx + int(60 * s), G - ph - int(90 * s)), (bx + int(190 * s), G - ph - int(130 * s)), (bx + int(190 * s), G - ph)], fill=col)
+    d.rectangle((cx - pw, G - ph, cx + pw, G), fill=col)   # the plinth
+    for k in range(5): stone_wheel(d, cx - pw + int(90 * s) + k * int(185 * s), G - ph // 2, int(46 * s), col, hi)
+    bw = int(280 * s); by = G - ph
+    d.rectangle((cx - bw, by - int(220 * s), cx + bw, by), fill=col)   # walls of the jagamohana
+    d.rectangle((cx - int(60 * s), by - int(170 * s), cx + int(60 * s), by), fill=hi)   # its doorway
+    y = by - int(220 * s)
+    for k in range(6):   # the stepped pidha roof in tiers
+        w = bw + int(20 * s) - k * int(42 * s); d.rectangle((cx - w, y - int(52 * s), cx + w, y), fill=col); d.line((cx - w, y - 2, cx + w, y - 2), fill=hi, width=max(2, int(5 * s))); y -= int(66 * s)
+    d.ellipse((cx - int(70 * s), y - int(40 * s), cx + int(70 * s), y + int(20 * s)), fill=col); d.rectangle((cx - 6, y - int(90 * s), cx + 6, y - int(30 * s)), fill=col)   # amalaka + finial
+    for k in range(3):   # horses rearing at the front (left)
+        hx = cx - pw - int(40 * s) - k * int(70 * s); hy = G
+        d.polygon([(hx, hy), (hx - int(20 * s), hy - int(120 * s)), (hx - int(80 * s), hy - int(170 * s)), (hx - int(110 * s), hy - int(150 * s)), (hx - int(60 * s), hy - int(110 * s)), (hx - int(60 * s), hy)], fill=col)
+def scene_konark():   # dawn on the Odisha coast: the surviving jagamohana on its wheeled plinth, the fallen tower's stump, the sea
+    img = sky((240, 170, 100), (120, 70, 60), stars=0); img = add_glow(img, 820, 760, 260, (230, 150, 70)); d = ImageDraw.Draw(img)
+    d.ellipse((760, 700, 880, 820), fill=(255, 225, 160)); G = 1300; S = (34, 20, 16)
+    d.rectangle((0, 1000, W, G), fill=(150, 100, 80))
+    for k in range(6): d.line((0, 1010 + k * 14, W, 1010 + k * 14), fill=(190, 130, 100), width=2)
+    d.rectangle((0, G, W, H), fill=S)
+    for x in (60, 1030): tree(d, x, G + 10, 520, S)
+    konark(d, 540, G + 10, 0.95, S, (90, 54, 40))
+    return img
+def scene_wheel():   # close-up of a carved stone wheel on the plinth wall; the sun throws a spoke's shadow across it
+    img = sky((90, 60, 44), (40, 26, 20), stars=0); img = add_glow(img, 900, 400, 300, (230, 170, 90)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 380, W, 1340), fill=(110, 74, 54))
+    for y in range(420, 1340, 90): d.line((0, y, W, y), fill=(92, 60, 44), width=3)   # stone courses
+    stone_wheel(d, 540, 860, 400, (70, 44, 32), (60, 38, 28))
+    stone_wheel(d, 540, 860, 386, (70, 44, 32), (176, 126, 92))
+    for k in range(8):   # small carved figures in the spoke medallions
+        a = (k + 0.5) * math.pi / 4; x = 540 + math.cos(a) * 240; y = 860 + math.sin(a) * 240; d.ellipse((x - 26, y - 26, x + 26, y + 26), outline=(150, 104, 76), width=5)
+    d.polygon([(540, 860), (300, 1160), (340, 1180)], fill=(40, 26, 20))   # the shadow of the axle pin, telling the hour
+    d.ellipse((520, 840, 560, 880), fill=(200, 150, 100))
+    return img
+def scene_black_pagoda():   # 1600s-1700s: the full temple with its tall tower seen from a sailing ship at sea, dusk
+    img = sky((200, 120, 80), (60, 36, 40), stars=0); img = add_glow(img, 300, 800, 220, (220, 140, 60)); d = ImageDraw.Draw(img)
+    S = (14, 9, 8); G = 1040
+    d.rectangle((0, G, W, H), fill=(40, 34, 46))
+    for k in range(14): yy = G + 24 + k * 30; d.line((20 + (k * 71) % 200, yy, 1060 - (k * 37) % 200, yy), fill=(80, 64, 74), width=2)
+    konark(d, 330, G, 0.55, S, (40, 28, 24), deul=True)
+    sx, sy = 780, 1240   # a sailing ship in the foreground
+    d.polygon([(sx - 200, sy), (sx + 200, sy), (sx + 150, sy + 70), (sx - 150, sy + 70)], fill=S)
+    d.line((sx - 40, sy, sx - 40, sy - 380), fill=S, width=10); d.line((sx + 80, sy, sx + 80, sy - 300), fill=S, width=8)
+    d.polygon([(sx - 34, sy - 360), (sx + 60, sy - 250), (sx - 34, sy - 140)], fill=(200, 170, 140)); d.polygon([(sx + 86, sy - 280), (sx + 170, sy - 190), (sx + 86, sy - 100)], fill=(190, 160, 130))
+    person(d, sx - 130, sy, 0.55, 1, 0, S, arm_up=True)   # a sailor pointing at the shore
+    return img
+def scene_magnet():   # the legend: the tower's top glows like a lodestone; on a ship, a compass needle spins
+    img = sky((20, 18, 40), (6, 6, 14), stars=120); d = ImageDraw.Draw(img); S = (6, 5, 10); G = 1000
+    d.rectangle((0, G, W, H), fill=(14, 20, 38))
+    konark(d, 300, G, 0.5, S, (30, 26, 40), deul=True)
+    img = add_glow(img, 425, G - 540, 120, (150, 120, 255)); d = ImageDraw.Draw(img)
+    for k in range(4): d.arc((425 - 60 - k * 50, G - 600 - k * 50, 425 + 60 + k * 50, G - 480 + k * 50), 200, 340, fill=(150, 130, 255), width=3)   # pull lines
+    cx, cy = 720, 1050   # the ship's compass in the foreground
+    d.ellipse((cx - 230, cy - 230, cx + 230, cy + 230), fill=(60, 44, 30)); d.ellipse((cx - 200, cy - 200, cx + 200, cy + 200), fill=(220, 206, 170))
+    for k in range(16): a = k * math.pi / 8; d.line((cx + math.cos(a) * 170, cy + math.sin(a) * 170, cx + math.cos(a) * 196, cy + math.sin(a) * 196), fill=(60, 44, 30), width=4)
+    a = -2.4; d.polygon([(cx + math.cos(a) * 160, cy + math.sin(a) * 160), (cx + math.cos(a + 1.6) * 16, cy + math.sin(a + 1.6) * 16), (cx - math.cos(a) * 160, cy - math.sin(a) * 160), (cx + math.cos(a - 1.6) * 16, cy + math.sin(a - 1.6) * 16)], fill=(180, 40, 30))
+    for k in range(3): d.arc((cx - 120 - k * 20, cy - 120 - k * 20, cx + 120 + k * 20, cy + 120 + k * 20), 220 + k * 30, 280 + k * 30, fill=(120, 90, 60), width=3)   # motion of the spinning needle
+    d.ellipse((cx - 16, cy - 16, cx + 16, cy + 16), fill=(60, 44, 30))
+    return img
+def scene_sand_1903():   # 1903: workers carry baskets of sand up a ramp into the jagamohana; masons wall up a doorway
+    img = sky((210, 180, 140), (150, 110, 80), stars=0); img = add_glow(img, 200, 600, 200, (240, 200, 140)); d = ImageDraw.Draw(img)
+    G = 1320; S = (50, 34, 26); hi = (110, 78, 58)
+    d.rectangle((0, G, W, H), fill=(190, 150, 100))
+    konark(d, 620, G, 0.9, S, hi)
+    d.rectangle((566, G - 99 - 153, 674, G - 99), fill=(130, 96, 70))   # the doorway being bricked up
+    for r in range(5):
+        for c in range(4): d.rectangle((570 + c * 26 + (r % 2) * 10, G - 99 - 30 - r * 30, 592 + c * 26 + (r % 2) * 10, G - 99 - 6 - r * 30), fill=(160, 120, 90))
+    d.polygon([(0, G), (360, G - 200), (380, G - 180), (40, G + 20)], fill=(120, 90, 66))   # the ramp
+    for k, x in enumerate((90, 190, 290)):   # porters with baskets of sand on their heads
+        y = G - int((x) * 200 / 360) + 10; person(d, x, y, 0.62, 1, 0.4 if k % 2 else -0.4, S)
+        d.ellipse((x - 34, y - 228, x + 34, y - 196), fill=(210, 176, 120))
+    for x in (120, 260): d.polygon([(x - 70, G + 160), (x, G + 60), (x + 70, G + 160)], fill=(214, 178, 124))   # heaps of sand
+    return img
+def scene_sand_inside():   # a cut-away of the jagamohana: the hall inside packed with sand to the roof, the door sealed
+    img = sky((20, 16, 14), (8, 6, 6), stars=0); d = ImageDraw.Draw(img); G = 1300; S = (60, 42, 32)
+    d.rectangle((0, G, W, H), fill=(26, 18, 14))
+    bw = 380; d.rectangle((540 - bw, G - 620, 540 + bw, G), fill=S)   # outer walls
+    y = G - 620
+    for k in range(5): w = bw + 20 - k * 60; d.rectangle((540 - w, y - 70, 540 + w, y), fill=S); y -= 86
+    random.seed(3)
+    d.polygon([(540 - bw + 50, G - 30), (540 - bw + 50, G - 580), (540 - 200, G - 900), (540 + 200, G - 900), (540 + bw - 50, G - 580), (540 + bw - 50, G - 30)], fill=(196, 160, 104))   # the sand fill
+    for k in range(260): x = random.randint(540 - bw + 60, 540 + bw - 60); yy = random.randint(G - 560, G - 40); d.point((x, yy), fill=(150, 118, 76)); d.point((x + 1, yy), fill=(150, 118, 76))
+    for k in range(5): d.line((540 - bw + 60, G - 120 - k * 100, 540 + bw - 60, G - 140 - k * 100), fill=(176, 140, 90), width=3)   # settled layers
+    d.rectangle((540 - 60, G - 200, 540 + 60, G), fill=(90, 66, 50))   # the sealed door
+    for r in range(7): d.line((480, G - 30 - r * 28, 600, G - 30 - r * 28), fill=(60, 42, 32), width=3)
+    for (x, y) in ((360, G - 640), (700, G - 700), (520, G - 760)): d.ellipse((x - 30, y - 18, x + 30, y + 18), fill=(40, 28, 22))   # voids where the sand has sunk
+    return img
+def scene_sand_now():   # 2026: a small passage opened high in the western wall, a work lamp, workers pulling sand out by hand on a trolley
+    img = sky((40, 40, 60), (14, 14, 22), stars=40); d = ImageDraw.Draw(img); G = 1320; S = (22, 16, 14)
+    d.rectangle((0, G, W, H), fill=S)
+    d.rectangle((60, 300, 1020, G), fill=(70, 50, 40))
+    for y in range(340, G, 80): d.line((60, y, 1020, y), fill=(56, 40, 32), width=4)
+    for x in (300, 720): d.line((x, 300, x, G), fill=(56, 40, 32), width=4)
+    for k in range(6): d.line((60 + k * 30, 300, 60 + k * 30, G), fill=(150, 150, 160), width=6)   # steel scaffold
+    for y in range(360, G, 160): d.line((60, y, 220, y), fill=(150, 150, 160), width=6)
+    img = add_glow(img, 600, 720, 260, (240, 190, 110)); d = ImageDraw.Draw(img)
+    d.rectangle((520, 650, 680, 790), fill=(240, 210, 140))   # the opened passage, lamp-lit from within
+    d.polygon([(520, 790), (680, 790), (640, 740), (560, 720)], fill=(200, 160, 100))   # sand spilling in the opening
+    d.rectangle((400, 790, 800, 810), fill=(150, 150, 160))   # work platform
+    person(d, 470, 790, 0.6, 1, 0.3, S); d.ellipse((450, 580, 490, 600), fill=(240, 200, 60))   # worker with helmet
+    person(d, 740, 790, 0.6, -1, -0.3, S, arm_up=True); d.ellipse((720, 580, 760, 600), fill=(240, 200, 60))
+    d.rectangle((760, G - 90, 960, G - 30), fill=(120, 120, 130)); d.ellipse((780, G - 40, 820, G), fill=S); d.ellipse((900, G - 40, 940, G), fill=S)   # trolley of sand
+    d.polygon([(770, G - 90), (860, G - 150), (950, G - 90)], fill=(200, 164, 108))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -3073,7 +3189,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "さ": scene_ash_words, "し": scene_flood_1971, "す": scene_galla30, "せ": scene_old_man_drink, "そ": scene_old_man_point,
           "た": scene_ghat_walk, "ち": scene_dadaji, "つ": scene_wood_coins, "て": scene_light_pyre, "と": scene_smoke, "に": scene_new_customer,   # Series 8 Part 3   # Series 8 Part 2   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
           "ช": scene_pillar, "ซ": scene_inscription, "ฌ": scene_vishnupada, "ญ": scene_cannon, "ฎ": scene_layer,   # Iron Pillar of Delhi (Bharat reel 20)
-          "ฏ": scene_ruined_ashram, "ฐ": scene_agastya_shore, "ฑ": scene_vindhya, "ฒ": scene_drink, "ณ": scene_seabed, "ด": scene_digested}   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
+          "ฏ": scene_ruined_ashram, "ฐ": scene_agastya_shore, "ฑ": scene_vindhya, "ฒ": scene_drink, "ณ": scene_seabed, "ด": scene_digested,
+          "ต": scene_konark, "ถ": scene_wheel, "ท": scene_black_pagoda, "ธ": scene_magnet, "น": scene_sand_1903, "บ": scene_sand_inside, "ป": scene_sand_now}   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
