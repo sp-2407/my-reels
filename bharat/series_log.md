@@ -106,6 +106,13 @@ Next reel type: look at the last entry below and pick the other type.
   survivors flee to Patala; asked to refill it he says the water is digested; Brahma says Bhagiratha's kin will be the cause (106). Cut from 69.6 s to 54.6 s.
   New scenes ฏ (ruined ashram), ฐ (Agastya at the shore), ฑ (Vindhya), ฒ (drinking the sea), ณ (dry seabed), ด (empty basin); Thai keys; reuses ฉ, V.
 
+- Reel 22 — इतिहास — कोणार्क: रेत में बंद मंदिर (Konark Sun Temple, Odisha; c. 1250 CE, Eastern Ganga king Narasimhadeva I; chariot of Surya with 24 stone wheels and
+  7 horses; main tower ~70 m, called "Black Pagoda" by European sailors; why and when it fell is disputed; lodestone/magnet story told as लोककथा with no proof;
+  1903 jagamohana sealed and filled with sand on Lt Governor J. A. Bourdillon's order; ASI began the work in 2022 and manual sand removal inside in April 2026).
+  Sources: Wikipedia "Konark Sun Temple", World History Encyclopedia, Organiser (25 Apr 2026). Status: approved 26 Dec 2026, scheduled in Buffer for 26 Dec 2026,
+  9:15 PM IST (7 PM slot had passed at approval; time chosen by Shubham). Cut from 74.3 s to 57 s (sundial line dropped). Voice fix: कहते -> कह्ते.
+  New scenes ต (temple), ถ (wheel), ท (Black Pagoda + ship), ธ (magnet legend), น (1903 sand), บ (sand-filled hall), ป (2026 removal); Thai keys; helpers stone_wheel(), konark().
+
 ## Next mythology part: ऋषि दधीचि, भाग 3 — how the ocean was refilled: King Sagara's sons and Bhagiratha bringing down the Ganga (Mahabharata, Vana Parva 106–109). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
@@ -127,6 +134,7 @@ Next reel type: look at the last entry below and pick the other type.
 4. ~~रूपकुंड झील के कंकाल~~ — done (reel 04).
 5. ~~गोलकोंडा का ध्वनि संकेत~~ — done (reel 10).
 6. नालंदा — the library said to have burned for months.
+12. ~~कोणार्क सूर्य मंदिर~~ — done (reel 22).
 7. ~~ललितादित्य मुक्तापीड~~ — done (reel 18).
 8. ~~लोथल का डॉकयार्ड~~ — done (reel 08).
 9. ~~कैलाश मंदिर, एलोरा~~ — done (reel 02).
