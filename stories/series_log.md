@@ -223,7 +223,17 @@ Characters: Bhola (tea seller, stall just outside a cremation ground by the rive
 - Toolkit note: Part 2 hiragana keys: "さ" ash words at dawn, "し" 1971 flood ghat (sepia, covered body), "す" galla with 30 coins,
   "せ" old man drinking (knock shake), "そ" old man pointing to the ghat with a figure by an unlit wood stack. Helper old_man_bench().
 
-## Next run: Series 8 Part 3 FINAL (श्मशान वाली चाय). Keep the intro on unless Shubham says otherwise.
+- Part 3 FINAL (scheduled 26 Dec 2026, 8:30 PM via Buffer, reels/reel_24.mp4, stories/part24.json; intro on; 59.9 s, speed 1.12)
+  — SERIES COMPLETE. Bhola follows the old man to the ghat; Dadaji stands by the unlit wood stack. Twist: the 30 coins were never for tea,
+  they were the price of the old man's own pyre wood; in 1971 Dadaji took them but ran before lighting it, and has been bound there for 55 years.
+  Bhola lights the pyre, throws in all 30 coins: "बाबा, चाय का कोई पैसा नहीं"; both spirits go hand in hand into the smoke. Sting: next night
+  at 1:11 a knock on the shutter; a stranger woman in a white saree holds out an old coin.
+- Toolkit note: Part 3 hiragana keys "た" ghat walk with lantern, "ち" Dadaji by the unlit wood, "つ" 30 coins on the logs, "て" Bhola lights
+  the pyre, "と" smoke with the two figures rising (smoke_figures per frame), "に" the new customer; "け" shutter reused for the knock.
+  Helpers wood_stack(), white_man(). Free hiragana keys start at "な".
+
+## Next run: start a new series (Series 9). Pick a fresh setting and ghost type (not cremation ground / protector ghost); see ideas below.
+Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
