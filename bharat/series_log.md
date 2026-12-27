@@ -113,7 +113,14 @@ Next reel type: look at the last entry below and pick the other type.
   9:15 PM IST (7 PM slot had passed at approval; time chosen by Shubham). Cut from 74.3 s to 57 s (sundial line dropped). Voice fix: कहते -> कह्ते.
   New scenes ต (temple), ถ (wheel), ท (Black Pagoda + ship), ธ (magnet legend), น (1903 sand), บ (sand-filled hall), ป (2026 removal); Thai keys; helpers stone_wheel(), konark().
 
-## Next mythology part: ऋषि दधीचि, भाग 3 — how the ocean was refilled: King Sagara's sons and Bhagiratha bringing down the Ganga (Mahabharata, Vana Parva 106–109). Check the source first.
+- Reel 23 — पौराणिक कथा — ऋषि दधीचि, भाग 3: भगीरथ और गंगा (Mahabharata, Vana Parva, sections 106–109, Ganguli translation). Status: approved 27 Dec 2026,
+  scheduled in Buffer for 27 Dec 2026, 10:50 PM IST (7 PM slot had passed at approval; time chosen by Shubham). Shiva's boon to Sagara; the gourd and the ghee jars,
+  60,000 sons; the ashvamedha horse vanishes by the dry sea; the sons dig to Patala, rush the horse and are burnt by Kapila's look; Amshuman's plea and Kapila's promise;
+  Bhagiratha's 1,000-year tapas; Ganga says only Shiva can bear her fall; she comes down in three streams, touches the ashes and fills the sea. Closes the Dadhichi series.
+  Jata detail left out (not in this text). Cut from 73.7 s to 59.8 s. New scenes ผ (gourd + ghee jars), ฝ (horse vanishing), พ (digging), ฟ (Kapila), ภ (ash),
+  ม (Amshuman), ย (tapas), ร (Ganga's fall), ล (sea refills); Thai keys.
+
+## Next mythology part: Dadhichi series done. Start a new series from the ideas list below (e.g. बर्बरीक, जरासंध, शिखंडी, हनुमान और भीम). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
@@ -125,7 +132,7 @@ Next reel type: look at the last entry below and pick the other type.
 7. ~~उलूपी और अर्जुन~~ — done (reel 07).
 8. शिखंडी का जन्म — Amba's vow against Bhishma across two lives.
 9. हनुमान और भीम — when Bhima could not lift an old monkey's tail.
-10. ~~ऋषि दधीचि~~ — parts 1–2 done (reels 19, 21); part 3 (Sagara and Bhagiratha) next.
+10. ~~ऋषि दधीचि~~ — done (reels 19, 21, 23).
 
 ## Ideas — history (verify facts by web search first)
 1. ~~भानगढ़ का किला~~ — done (reel 14).
