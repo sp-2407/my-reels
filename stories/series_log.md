@@ -232,11 +232,24 @@ Characters: Bhola (tea seller, stall just outside a cremation ground by the rive
   the pyre, "と" smoke with the two figures rising (smoke_figures per frame), "に" the new customer; "け" shutter reused for the knock.
   Helpers wood_stack(), white_man(). Free hiragana keys start at "な".
 
-## Next run: start a new series (Series 9). Pick a fresh setting and ghost type (not cremation ground / protector ghost); see ideas below.
-Keep the intro on unless Shubham says otherwise.
+## Series 9: हवेली की तीसरी मंज़िल (The Haveli's Third Floor) — 3 parts
+Characters: Sahil (moved into an old Jaipur haveli with his mother, main), Sahil's mother, the haveli's old watchman Raghu kaka (red turban, stick).
+- Part 1 (scheduled 27 Dec 2026, 11:00 PM via Buffer — 8:30 PM had passed by approval time; reels/reel_25.mp4, stories/part25.json;
+  intro on; 55.2 s, speed 1.08 default): The haveli's third floor has no stairs. Every night at 2:40 slow footsteps, one foot dragging,
+  walk up there. At dawn every third-floor window is bricked up; Raghu kaka: that floor has been shut for 100 years. Next night the
+  steps stop right above Sahil's bed, three knocks on the ceiling, plaster dust falls on his pillow with "साहिल" written in it by a finger.
+  Then a voice from above, Sahil's OWN voice: "साहिल... आज रात नीचे मत सोना।"
+  Planted clues / twist plan (time loop, not a protector ghost): the one walking upstairs is Sahil himself from a later night. The dragging
+  foot = Sahil gets hurt in Part 2 (e.g. while breaking into the third floor); 2:40 = the moment something happens downstairs. Part 2: Sahil
+  finds a way up (a hidden door / sealed staircase behind a wall), finds his own fresh footprints in the dust. Part 3: state the loop plainly.
+- Toolkit note: Series 9 uses katakana keys: "ア" haveli at night, "イ" bedroom with Sahil asleep + 2:40 clock, "ウ" haveli at dawn with
+  bricked third-floor windows, "エ" Raghu kaka + Sahil in the courtyard, "オ" ceiling crack with dust, "カ" pillow with "साहिल" in the dust,
+  "キ" Sahil sitting up, the ceiling crack glowing. Helpers haveli(d, dawn), bedroom(sit, glow_crack). Devanagari text in scenes needs
+  _font(size, "Noto Sans Devanagari:bold") (the default font shows boxes). Free katakana keys start at "ク".
+
+## Next run: Series 9 Part 2 (हवेली की तीसरी मंज़िल). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
-4. हवेली की तीसरी मंज़िल — a family moves into an old haveli; the third floor has no stairs, yet footsteps come from it every night.
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
 8. बारिश वाली रात का कॉल — a call from a number that belonged to a friend who drowned last monsoon.
 9. मंदिर की घंटी — a temple bell rings by itself at midnight in a village with no priest; the reason is a promise from 100 years ago.
