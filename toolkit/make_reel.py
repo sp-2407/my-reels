@@ -3251,6 +3251,81 @@ def scene_sea_fills():   # Bhagiratha walks ahead; the river follows him over th
     hh = 330 * 1.15; ht = 1300 - hh
     d.polygon([(238, ht + 10), (242, ht - 14), (250, ht - 2), (260, ht - 30), (270, ht - 2), (278, ht - 14), (282, ht + 10)], fill=(200, 150, 60))
     return img
+def haveli(d, dawn=False, bricks=None):   # a three-storey Rajasthani haveli front; third-floor windows are bricked up
+    B = (78, 62, 50) if dawn else (12, 10, 14)
+    d.rectangle((140, 380, 940, 1320), fill=B)
+    for cx in (230, 540, 850): d.rectangle((cx - 60, 330, cx + 60, 380), fill=B); d.pieslice((cx - 70, 250, cx + 70, 400), 180, 360, fill=B)   # chhatris
+    for y in (560, 780, 1000): d.rectangle((120, y - 14, 960, y + 6), fill=(60, 46, 36) if dawn else (6, 5, 7))   # floor ledges
+    rows = [(400, False), (600, True), (820, True)]
+    for top, lit in rows:
+        for k in range(4):
+            x = 210 + k * 200; bricked = top == 400
+            if bricked:
+                d.rectangle((x, top + 40, x + 120, top + 150), fill=(110, 84, 64) if dawn else (16, 13, 16))
+                d.pieslice((x, top - 10, x + 120, top + 90), 180, 360, fill=(110, 84, 64) if dawn else (16, 13, 16))
+                if dawn:
+                    for r in range(top + 44, top + 150, 22):
+                        off = 0 if (r // 22) % 2 else 20
+                        for xb in range(x + off, x + 120, 40): d.rectangle((xb, r, min(xb + 36, x + 120), r + 18), fill=(140, 104, 78))
+            else:
+                c = (230, 160, 70) if (lit and not dawn and (k + top // 100) % 2) else ((40, 30, 24) if dawn else (24, 18, 20))
+                d.rectangle((x, top + 40, x + 120, top + 150), fill=c); d.pieslice((x, top - 10, x + 120, top + 90), 180, 360, fill=c)
+    d.rectangle((470, 1100, 610, 1320), fill=(30, 20, 14) if dawn else (2, 2, 3)); d.pieslice((470, 1040, 610, 1160), 180, 360, fill=(30, 20, 14) if dawn else (2, 2, 3))   # main door
+def scene_haveli_night():   # night in Jaipur: the haveli, lower windows lit, the third floor dark with no way up
+    img = sky((12, 12, 30), (5, 4, 8), stars=140); img = moon(img, 860, 170, 55); d = ImageDraw.Draw(img)
+    haveli(d); d.rectangle((0, 1320, W, H), fill=(6, 5, 6))
+    img = add_glow(img, 540, 760, 360, (50, 32, 12)); return img
+def scene_haveli_dawn():   # grey dawn: the third-floor windows are filled with bricks; Sahil looks up from the lane
+    img = sky((120, 104, 110), (60, 50, 50), stars=0); d = ImageDraw.Draw(img)
+    haveli(d, dawn=True); d.rectangle((0, 1320, W, H), fill=(50, 40, 34))
+    person(d, 300, 1300, 0.55, 1, 0, col=(14, 10, 8)); return img
+def bedroom(sit=False, glow_crack=False):   # dark bedroom: wooden ceiling beams, Sahil in bed, a wall clock at 2:40
+    img = Image.fromarray(np.full((H, W, 3), (14, 12, 16), np.uint8)); d = ImageDraw.Draw(img)
+    d.polygon([(0, 0), (W, 0), (W, 300), (0, 300)], fill=(22, 18, 16))
+    for x in range(40, W, 150): d.rectangle((x, 0, x + 40, 300), fill=(32, 24, 18))   # beams
+    d.line((300, 300, 420, 200, 520, 250, 640, 120), fill=(80, 130, 160) if glow_crack else (8, 6, 6), width=6)   # crack in the ceiling
+    d.rectangle((760, 420, 960, 700), fill=(26, 30, 46)); d.line((860, 420, 860, 700), fill=(10, 8, 10), width=8)   # moonlit window
+    cx, cy = 300, 540; d.ellipse((cx - 80, cy - 80, cx + 80, cy + 80), fill=(150, 140, 120), outline=(40, 30, 20), width=10)
+    for k in range(12): a = k * math.pi / 6; d.line((cx + 62 * math.sin(a), cy - 62 * math.cos(a), cx + 70 * math.sin(a), cy - 70 * math.cos(a)), fill=(30, 24, 20), width=4)
+    d.line((cx, cy, cx + 50 * math.sin(2.67 * math.pi / 6), cy - 50 * math.cos(2.67 * math.pi / 6)), fill=(20, 16, 14), width=9)   # hour hand ~2:40
+    d.line((cx, cy, cx + 66 * math.sin(math.radians(240)), cy - 66 * math.cos(math.radians(240))), fill=(20, 16, 14), width=5)   # minute hand at 40
+    d.rectangle((120, 1050, 960, 1180), fill=(40, 30, 24)); d.rectangle((120, 1180, 150, 1300), fill=(30, 22, 18)); d.rectangle((930, 1180, 960, 1300), fill=(30, 22, 18))   # bed
+    d.rectangle((140, 1000, 340, 1060), fill=(120, 116, 110))   # pillow
+    S = (4, 3, 4)
+    if sit:
+        d.ellipse((290, 760, 380, 860), fill=S); d.polygon([(260, 860), (420, 860), (440, 1060), (240, 1060)], fill=S)   # Sahil sitting up, looking at the ceiling
+        d.polygon([(420, 1000), (900, 1010), (900, 1060), (420, 1060)], fill=(60, 50, 60))   # blanket over his legs
+    else:
+        d.ellipse((190, 950, 290, 1030), fill=S); d.polygon([(290, 980), (900, 990), (900, 1060), (290, 1060)], fill=(60, 50, 60))   # lying under a blanket
+    img = add_glow(img, 860, 560, 260, (24, 28, 44))
+    if glow_crack: img = add_glow(img, 470, 220, 260, (20, 40, 60))
+    return img
+def scene_bed_night(): return bedroom()
+def scene_bed_sit(): return bedroom(sit=True, glow_crack=True)
+def scene_raghu():   # the courtyard by day: old watchman Raghu kaka with turban and stick; Sahil beside him
+    img = Image.fromarray(np.full((H, W, 3), (70, 56, 46), np.uint8)); d = ImageDraw.Draw(img)
+    for k in range(3): x = 80 + k * 340; d.rectangle((x, 300, x + 240, 900), fill=(40, 30, 26)); d.pieslice((x, 180, x + 240, 420), 180, 360, fill=(40, 30, 26))   # arches
+    d.rectangle((0, 1000, W, H), fill=(54, 42, 34)); S = (16, 11, 8)
+    cx = 380; d.ellipse((cx - 55, 640, cx + 55, 750), fill=S); d.ellipse((cx - 72, 600, cx + 72, 680), fill=(160, 40, 30))   # red turban
+    d.ellipse((cx - 30, 722, cx + 30, 734), fill=(170, 166, 156))   # grey moustache
+    d.polygon([(cx - 95, 750), (cx + 95, 750), (cx + 120, 1300), (cx - 120, 1300)], fill=(150, 140, 120))
+    d.line((cx + 140, 820, cx + 170, 1300), fill=(30, 20, 12), width=16); d.line((cx + 80, 840, cx + 140, 900), fill=S, width=26)   # stick
+    person(d, 760, 1300, 1.7, 1, 0, col=S)
+    return img
+def scene_ceiling():   # looking up: the ceiling right above the bed, dust drifting from a crack
+    img = Image.fromarray(np.full((H, W, 3), (20, 17, 16), np.uint8)); d = ImageDraw.Draw(img)
+    for x in range(0, W, 220): d.rectangle((x, 0, x + 80, H), fill=(34, 26, 20))
+    d.line((200, 300, 380, 520, 330, 700, 560, 880, 520, 1060, 760, 1240), fill=(4, 3, 3), width=12)
+    rnd = random.Random(7)
+    for k in range(80): x = 300 + rnd.randint(-120, 420); y = rnd.randint(500, 1300); d.ellipse((x, y, x + 6, y + 6), fill=(150, 146, 136))
+    return add_glow(img, 540, 900, 420, (30, 26, 22))
+def scene_pillow():   # close-up: white plaster dust on the pillow, a name drawn in it by a finger
+    img = Image.fromarray(np.full((H, W, 3), (10, 8, 8), np.uint8)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((120, 520, 960, 1160), radius=90, fill=(120, 116, 112))
+    rnd = random.Random(3)
+    for k in range(900): x = rnd.randint(180, 900); y = rnd.randint(580, 1100); d.ellipse((x, y, x + 5, y + 5), fill=(190, 186, 178))
+    d.text((540, 830), "साहिल", fill=(60, 56, 54), font=_font(230, "Noto Sans Devanagari:bold"), anchor="mm")
+    return add_glow(img, 540, 840, 500, (30, 30, 34))
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -3305,7 +3380,9 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ฏ": scene_ruined_ashram, "ฐ": scene_agastya_shore, "ฑ": scene_vindhya, "ฒ": scene_drink, "ณ": scene_seabed, "ด": scene_digested,
           "ต": scene_konark, "ถ": scene_wheel, "ท": scene_black_pagoda, "ธ": scene_magnet, "น": scene_sand_1903, "บ": scene_sand_inside, "ป": scene_sand_now,
           "ผ": scene_gourd, "ฝ": scene_horse_gone, "พ": scene_digging, "ฟ": scene_kapila, "ภ": scene_ash,
-          "ม": scene_amshuman, "ย": scene_tapas, "ร": scene_ganga_fall, "ล": scene_sea_fills}   # Sagara and Bhagiratha (Bharat reel 23)   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
+          "ม": scene_amshuman, "ย": scene_tapas, "ร": scene_ganga_fall, "ล": scene_sea_fills,   # Sagara and Bhagiratha (Bharat reel 23)
+          "ア": scene_haveli_night, "イ": scene_bed_night, "ウ": scene_haveli_dawn, "エ": scene_raghu, "オ": scene_ceiling,
+          "カ": scene_pillow, "キ": scene_bed_sit}   # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
