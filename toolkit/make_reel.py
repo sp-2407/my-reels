@@ -3138,6 +3138,119 @@ def scene_sand_now():   # 2026: a small passage opened high in the western wall,
     d.rectangle((760, G - 90, 960, G - 30), fill=(120, 120, 130)); d.ellipse((780, G - 40, 820, G), fill=S); d.ellipse((900, G - 40, 940, G), fill=S)   # trolley of sand
     d.polygon([(770, G - 90), (860, G - 150), (950, G - 90)], fill=(200, 164, 108))
     return img
+# ---------- सगर के साठ हज़ार पुत्र और भगीरथ (Bharat reel 23, Dadhichi part 3); Thai keys ----------
+def scene_gourd():   # palace at dusk: the king kneels before a gourd; rows of ghee jars glow along the floor
+    img = sky((90, 50, 70), (30, 16, 22), stars=0); img = add_glow(img, 540, 1100, 300, (150, 100, 40)); d = ImageDraw.Draw(img)
+    S = (12, 7, 8); G = 1300
+    for x in (120, 960):   # palace pillars and an arch
+        d.rectangle((x - 40, 380, x + 40, G), fill=S)
+    d.arc((80, 160, 1000, 760), 180, 360, fill=S, width=60); d.rectangle((0, 0, W, 200), fill=S)
+    d.rectangle((0, G, W, H), fill=S)
+    d.ellipse((470, G - 150, 610, G - 10), fill=(80, 110, 40)); d.line((540, G - 150, 560, G - 190), fill=(60, 80, 30), width=8)   # the gourd
+    kneeling(d, 330, G + 10, 1.15, S, bow=0.3)
+    d.polygon([(318, G - 250), (322, G - 276), (332, G - 260), (342, G - 284), (352, G - 260), (362, G - 276), (366, G - 250)], fill=(200, 150, 60))   # Sagara's crown
+    for row in range(3):   # jars of ghee
+        for k in range(9):
+            x = 90 + k * 115 + (row % 2) * 50; y = G + 230 + row * 140
+            img = add_glow(img, x, y - 20, 38, (90, 60, 20)) if k % 3 == 0 else img; d = ImageDraw.Draw(img)
+            d.ellipse((x - 32, y - 50, x + 32, y + 10), fill=(110, 70, 30)); d.rectangle((x - 16, y - 66, x + 16, y - 44), fill=(110, 70, 30))
+            d.ellipse((x - 14, y - 72, x + 14, y - 60), fill=(240, 200, 110))
+    return img
+def scene_horse_gone():   # the dry sea basin: the sacrificial horse stands at its edge, fading into light
+    img = sky((120, 70, 50), (40, 20, 16), stars=0); d = ImageDraw.Draw(img); S = (14, 8, 6); G = 1240
+    d.polygon([(0, G), (W, G), (W, 1500), (700, 1400), (300, 1400), (0, 1500)], fill=(70, 50, 38))   # the waterless sea
+    random.seed(23)
+    for k in range(30): x = random.randint(0, W); y = random.randint(G + 20, 1480); d.line((x, y, x + random.randint(-60, 60), y + random.randint(10, 40)), fill=(44, 30, 22), width=3)
+    d.rectangle((0, 1500, W, H), fill=S)
+    img = add_glow(img, 560, 1060, 220, (200, 170, 110)); d = ImageDraw.Draw(img)
+    horse(d, 560, G, 1.3, 1, (170, 140, 100))   # pale, vanishing
+    for k in range(26): a = k * 0.6; r = 140 + (k * 37) % 160; d.ellipse((560 + math.cos(a) * r - 5, 1050 + math.sin(a) * r - 5, 560 + math.cos(a) * r + 5, 1050 + math.sin(a) * r + 5), fill=(255, 235, 180))
+    for x in (130, 950): person(d, x, 1520, 1.0, 1 if x < 500 else -1, 0, S, arm_up=True)   # the princes, startled
+    return img
+def scene_digging():   # cut-away: princes dig with spades down through layers of earth toward a glow far below
+    img = sky((60, 40, 50), (20, 12, 14), stars=0); d = ImageDraw.Draw(img); S = (10, 6, 6)
+    for k, c in enumerate(((80, 56, 40), (66, 44, 32), (52, 34, 26), (40, 26, 20), (30, 18, 16))):
+        d.rectangle((0, 560 + k * 270, W, 830 + k * 270), fill=c)
+    d.polygon([(200, 560), (880, 560), (640, 1900), (440, 1900)], fill=(16, 10, 10))   # the pit
+    img = add_glow(img, 540, 1880, 200, (200, 140, 60)); d = ImageDraw.Draw(img)
+    for i, (x, y) in enumerate(((260, 560), (820, 560), (330, 880), (750, 880), (400, 1200), (680, 1200), (450, 1520), (630, 1520))):
+        s = 0.9 - 0.08 * (i // 2); sd = 1 if x < 540 else -1
+        person(d, x, y, s, sd, 0.3, S, arm_up=True)
+        d.line((x + sd * 40 * s, y - 250 * s, x + sd * 110 * s, y - 20 * s), fill=S, width=8); d.polygon([(x + sd * 100 * s, y - 40 * s), (x + sd * 140 * s, y), (x + sd * 90 * s, y + 10 * s)], fill=S)   # spade
+    for x in range(0, W, 60): d.ellipse((x - 26, 520 - (x * 7) % 30, x + 26, 560), fill=(90, 64, 46))   # heaps of dug earth
+    return img
+def scene_kapila():   # Patala: a calm cave of light; Kapila seated, radiant; the horse grazing beside him
+    img = sky((20, 14, 24), (8, 5, 8), stars=0); d = ImageDraw.Draw(img); S = (8, 5, 6); G = 1360
+    d.polygon([(0, 0), (W, 0), (W, 500), (820, 380), (540, 330), (260, 380), (0, 500)], fill=(14, 9, 10))   # cave roof
+    img = add_glow(img, 420, 1080, 330, (190, 150, 80)); d = ImageDraw.Draw(img)
+    for k in range(10): a = math.pi * (0.1 + 0.08 * k); d.line((420, 1100, 420 + math.cos(a) * 460, 1100 - math.sin(a) * 460), fill=(220, 190, 120), width=3)
+    d.rectangle((0, G, W, H), fill=S)
+    kneeling(d, 410, G + 10, 1.4, S, bow=0.0)   # the rishi in meditation
+    horse(d, 820, G, 0.95, -1, S); d.polygon([(700, G - 120), (690, G - 40), (720, G - 40)], fill=S)   # horse with head lowered to graze
+    for x in range(560, W, 40): d.line((x, G, x + 6, G - 26), fill=(30, 50, 20), width=4)   # grass
+    return img
+def scene_ash():   # a wave of fire from the rishi's look; heaps of grey ash where the princes stood
+    img = sky((60, 20, 12), (16, 6, 4), stars=0); d = ImageDraw.Draw(img); S = (8, 4, 3); G = 1240
+    img = add_glow(img, 160, 900, 300, (220, 150, 60)); d = ImageDraw.Draw(img)
+    for k in range(7):   # flames sweeping right
+        y = 760 + k * 60; d.polygon([(200, y), (1080, y - 80 + (k % 3) * 40), (1080, y + 40), (200, y + 30)], fill=(220 - k * 10, 90 + k * 12, 30))
+    img = add_glow(img, 700, 1000, 300, (140, 60, 20)); d = ImageDraw.Draw(img)
+    d.rectangle((0, G, W, H), fill=S)
+    for x in (420, 560, 700, 840, 980, 490, 770):
+        y = G + (0 if x % 140 == 0 else 60); d.chord((x - 70, y - 60, x + 70, y + 40), 180, 360, fill=(110, 104, 100))   # ash heaps
+    for k in range(40): x = 380 + (k * 53) % 660; y = 640 + (k * 89) % 520; d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=(150, 140, 130))   # drifting ash
+    kneeling(d, 140, G + 10, 1.0, S, bow=0.0)
+    return img
+def scene_amshuman():   # the young prince bows with joined hands before the rishi's light; the horse behind him
+    img = sky((22, 16, 26), (8, 5, 8), stars=0); img = add_glow(img, 300, 980, 300, (180, 140, 80)); d = ImageDraw.Draw(img)
+    S = (8, 5, 6); G = 1250
+    d.rectangle((0, G, W, H), fill=S)
+    kneeling(d, 290, G + 10, 1.3, S, bow=0.0)
+    kneeling(d, 650, G + 10, 1.05, S, bow=0.7)   # Amshuman bowing
+    horse(d, 920, G, 0.8, -1, S)
+    for x in (480, 560, 860): d.chord((x - 50, G - 40, x + 50, G + 30), 180, 360, fill=(90, 86, 82))   # the ash heaps
+    return img
+def scene_tapas():   # snowy Himalaya under stars; the king stands in tapas, arms raised, seasons passing (a faint sun-moon arc)
+    img = sky((14, 18, 40), (40, 50, 80), stars=180); d = ImageDraw.Draw(img); S = (6, 6, 12); G = 1400
+    d.arc((-300, 200, 1380, 1500), 190, 350, fill=(120, 130, 170), width=3)
+    d.ellipse((140, 500, 200, 560), fill=(220, 220, 200)); d.ellipse((880, 460, 960, 540), fill=(255, 210, 140))   # moon and sun on the arc
+    peaks(d, 1180, (50, 56, 86), seed=7)
+    d.polygon([(0, 1240), (400, 1180), (700, 1230), (W, 1170), (W, H), (0, H)], fill=(30, 34, 52))
+    img = add_glow(img, 540, 1100, 200, (120, 110, 70)); d = ImageDraw.Draw(img)
+    d.polygon([(260, G), (540, G - 80), (820, G), (W, H), (0, H)], fill=S)
+    person(d, 540, G - 70, 1.25, 1, 0, S, arm_up=True); person(d, 540, G - 70, 1.25, -1, 0, S, arm_up=True)   # both arms raised
+    hh = 330 * 1.25; ht = G - 70 - hh
+    d.polygon([(518, ht + 10), (522, ht - 14), (530, ht - 2), (540, ht - 30), (550, ht - 2), (558, ht - 14), (562, ht + 10)], fill=(200, 150, 60))   # Bhagiratha's crown
+    for k in range(60): d.point((random.randrange(W), random.randrange(H)), fill=(220, 225, 240))   # falling snow
+    return img
+def scene_ganga_fall():   # Ganga descends from the sky in a vast white stream onto Shiva, a silhouette of light on a peak; three streams flow on
+    img = sky((20, 24, 50), (10, 10, 22), stars=140); d = ImageDraw.Draw(img); S = (6, 6, 12)
+    img = add_glow(img, 540, 300, 300, (120, 140, 200)); d = ImageDraw.Draw(img)
+    for k in range(9):   # the stream from the sky
+        w = 120 - k * 6; d.polygon([(540 - 260 + k * 30, 0), (540 + 260 - k * 30, 0), (540 + w, 860), (540 - w, 860)], fill=(150 + k * 10, 180 + k * 8, 230 + k * 2))
+    for k in range(40): x = 300 + (k * 61) % 480; y = 40 + (k * 97) % 800; d.ellipse((x - 10, y - 4, x + 10, y + 4), fill=(255, 255, 255))   # white froth, like ganders
+    peaks(d, 1260, (36, 40, 66), seed=11)
+    img = add_glow(img, 540, 960, 200, (200, 190, 140)); d = ImageDraw.Draw(img)
+    d.polygon([(320, 1260), (540, 1020), (760, 1260)], fill=S)
+    person(d, 540, 1040, 0.9, 1, 0, (30, 30, 50), arm_up=True); person(d, 540, 1040, 0.9, -1, 0, (30, 30, 50), arm_up=True)   # Shiva, a dark figure in the light, receiving her
+    d.rectangle((0, 1260, W, H), fill=S)
+    for x0, x1 in ((500, 120), (540, 540), (580, 960)):   # three streams flowing down and away
+        d.polygon([(x0 - 14, 1040), (x0 + 14, 1040), (x1 + 60, H), (x1 - 60, H)], fill=(130, 160, 220))
+    return img
+def scene_sea_fills():   # Bhagiratha walks ahead; the river follows him over the ash heaps into the empty sea basin, which fills with light
+    img = sky((200, 140, 110), (90, 70, 90), stars=0); img = add_glow(img, 800, 700, 260, (220, 170, 90)); d = ImageDraw.Draw(img)
+    d.ellipse((740, 640, 860, 760), fill=(255, 230, 170)); S = (14, 10, 14); G = 1340
+    d.rectangle((0, 960, W, 1100), fill=(120, 170, 210))   # the sea filling again
+    for k in range(6): d.line((60 + k * 40, 980 + k * 20, 1020 - k * 40, 980 + k * 20), fill=(220, 235, 250), width=3)
+    d.rectangle((0, 1100, W, H), fill=(60, 50, 52))
+    d.polygon([(540, 1100), (620, 1100), (1000, H), (300, H)], fill=(140, 180, 220))   # the river running toward the sea
+    for k in range(10): y = 1150 + k * 75; d.line((560 - k * 14, y, 640 + k * 30, y), fill=(230, 240, 255), width=3)
+    for x, y in ((470, 1420), (760, 1520), (620, 1700)): d.chord((x - 60, y - 40, x + 60, y + 30), 180, 360, fill=(190, 200, 210))   # ash heaps washed in light
+    img = add_glow(img, 600, 1550, 220, (130, 140, 160)); d = ImageDraw.Draw(img)
+    person(d, 260, 1300, 1.15, -1, 0.4, S, arm_up=True)   # the king leading the way
+    hh = 330 * 1.15; ht = 1300 - hh
+    d.polygon([(238, ht + 10), (242, ht - 14), (250, ht - 2), (260, ht - 30), (270, ht - 2), (278, ht - 14), (282, ht + 10)], fill=(200, 150, 60))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
@@ -3190,7 +3303,9 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "た": scene_ghat_walk, "ち": scene_dadaji, "つ": scene_wood_coins, "て": scene_light_pyre, "と": scene_smoke, "に": scene_new_customer,   # Series 8 Part 3   # Series 8 Part 2   # cremation-ground tea stall (Dastak Series 8); hiragana keys   # Dadhichi (Bharat reel 19); Thai keys, Hebrew taken by Dastak reel 21
           "ช": scene_pillar, "ซ": scene_inscription, "ฌ": scene_vishnupada, "ญ": scene_cannon, "ฎ": scene_layer,   # Iron Pillar of Delhi (Bharat reel 20)
           "ฏ": scene_ruined_ashram, "ฐ": scene_agastya_shore, "ฑ": scene_vindhya, "ฒ": scene_drink, "ณ": scene_seabed, "ด": scene_digested,
-          "ต": scene_konark, "ถ": scene_wheel, "ท": scene_black_pagoda, "ธ": scene_magnet, "น": scene_sand_1903, "บ": scene_sand_inside, "ป": scene_sand_now}   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
+          "ต": scene_konark, "ถ": scene_wheel, "ท": scene_black_pagoda, "ธ": scene_magnet, "น": scene_sand_1903, "บ": scene_sand_inside, "ป": scene_sand_now,
+          "ผ": scene_gourd, "ฝ": scene_horse_gone, "พ": scene_digging, "ฟ": scene_kapila, "ภ": scene_ash,
+          "ม": scene_amshuman, "ย": scene_tapas, "ร": scene_ganga_fall, "ล": scene_sea_fills}   # Sagara and Bhagiratha (Bharat reel 23)   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
