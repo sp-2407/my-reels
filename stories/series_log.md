@@ -247,7 +247,18 @@ Characters: Sahil (moved into an old Jaipur haveli with his mother, main), Sahil
   "キ" Sahil sitting up, the ceiling crack glowing. Helpers haveli(d, dawn), bedroom(sit, glow_crack). Devanagari text in scenes needs
   _font(size, "Noto Sans Devanagari:bold") (the default font shows boxes). Free katakana keys start at "ク".
 
-## Next run: Series 9 Part 2 (हवेली की तीसरी मंज़िल). Keep the intro on unless Shubham says otherwise.
+- Part 2 (scheduled 28 Dec 2026, 8:30 PM via Buffer, reels/reel_26.mp4, stories/part26.json; intro on; 60.0 s, speed 1.12):
+  Icy air from a bedroom wall crack; a knock sounds hollow; behind the bricks a hidden staircase climbs to the third floor. Fresh prints
+  in 100-year dust, one foot clean, one dragged. A step breaks, Sahil's right foot twists, and now he too drags one foot up the stairs.
+  Upstairs, through a glowing floor crack, he sees his own bed below with someone asleep who looks exactly like him; at 2:40 he hears
+  himself say "आज रात नीचे मत सोना". For Part 3: state the time loop plainly; decide what happens downstairs at 2:40 (why the warning).
+- Toolkit note: Part 2 katakana keys "ク" wall crack with cold air, "ケ" hidden stairs behind removed bricks, "コ" dust footprints (one dragged),
+  "サ" Sahil climbing with a dragging leg (lantern), "シ" sealed upper room with glowing floor crack, "ス" looking down at his bed
+  (reuses bedroom()). Free katakana keys start at "セ".
+- Monday 28 Dec note: watch time is the best yet (Series 8 Parts 1/3: 13.0 s / 11.5 s), but views fell from ~100-130 to 17-30 since
+  23 Dec and shares have been 0 for 2 weeks. Suggested adding a share line to captions ("उस दोस्त को भेजें जो रात में अकेले सोता है 👀"); waiting for Shubham.
+
+## Next run: Series 9 Part 3 FINAL (हवेली की तीसरी मंज़िल). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
