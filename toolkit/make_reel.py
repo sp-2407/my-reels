@@ -60,9 +60,33 @@ def trim(a, thr=0.01):
 NO_INTRO = STORY.get("intro", True) is False
 INTRO = 0.0 if NO_INTRO else 1.6
 lead = 0.15 if NO_INTRO else INTRO + 0.2
-chunks, timings, t = [np.zeros(int(lead * SR))], [], lead
-for ln in LINES:
+def kokoro_line(ln):
     s, sr = k.create(phonemes(ln.get("tts") or ln["text"]), voice=VOICE, speed=SPEED * ln.get("pace", 1.0), lang="hi", is_phonemes=True)
+    return s
+
+# Voice engine: toolkit/voice_config.json picks Sarvam AI per page; Kokoro is the free fallback.
+# A line's "tts_sarvam" field overrides its text for Sarvam (the "tts" field holds Kokoro-only spelling tricks).
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sarvam_tts
+VOICE_USED = f"kokoro {VOICE}"
+SARVAM = None if len(sys.argv) > 2 else sarvam_tts.load_config(STORY.get("page", "dastak"))
+line_audio = None
+if SARVAM:
+    try:
+        line_audio = [sarvam_tts.speak(ln.get("tts_sarvam") or ln["text"], SARVAM["model"], SARVAM["speaker"],
+                                       SARVAM["pace"] * ln.get("pace", 1.0), SR) for ln in LINES]
+        chars = sum(len(ln.get("tts_sarvam") or ln["text"]) for ln in LINES)
+        VOICE_USED = f"sarvam {SARVAM['model']} {SARVAM['speaker']} ({chars} characters)"
+    except sarvam_tts.SarvamError as e:
+        VOICE_USED = f"kokoro {VOICE} (FALLBACK: Sarvam failed: {e})"
+        line_audio = None
+if line_audio is None:
+    line_audio = [kokoro_line(ln) for ln in LINES]
+print("VOICE:", VOICE_USED)
+open(os.path.join(OUT_DIR, f".voice_{STORY['id']}.txt"), "w").write(VOICE_USED + "\n")
+
+chunks, timings, t = [np.zeros(int(lead * SR))], [], lead
+for ln, s in zip(LINES, line_audio):
     s = trim(s)
     timings.append((t, t + len(s) / SR))
     g = ln.get("gap", 0.38)

@@ -59,3 +59,16 @@ https://raw.githubusercontent.com/sp-2407/my-reels/main/bharat/reels/reel_NN.mp4
 Rahasya Bharat Ke = rahasya_bharat_ke (id 6b118dcd8541f09ecb3181b0; never post Bharat reels to dastak_e_darr), dueAt today 19:00 +05:30,
 same reel metadata (type reel, shouldShareToFeed true, isAiGenerated true). Update `bharat/series_log.md`.
 Buffer free plan allows 10 scheduled posts in total across both pages, so never queue far ahead.
+
+# Narration voice: Sarvam AI (both pages)
+- `toolkit/voice_config.json` picks the voice per page: {"engine": "sarvam", "pages": {"dastak": {"model", "speaker", "pace"},
+  "bharat": {...}}}. No file (or "engine": "kokoro") = the free Kokoro voice, as before.
+- The Sarvam key is a network secret on the **Default** Claude Code cloud environment (header api-subscription-key for
+  api.sarvam.ai). Never ask for the key, never put it in a file, the repo, a message or memory. It only works in sessions
+  and scheduled tasks that run in that environment; chat sessions cannot reach Sarvam.
+- make_reel.py prints a `VOICE:` line. If it says FALLBACK (no credit, network, Sarvam down), the reel was still made with
+  Kokoro: tell Shubham in the approval message, quote the reason in plain words, and if it mentions credits ask him to
+  top up at indus.sarvam.ai > Settings > Billing.
+- Sarvam reads the normal `text`; use a line's `tts_sarvam` field only to fix a word Sarvam says wrongly (the `tts` field
+  is for Kokoro only). Each reel uses about 650 characters (about Rs 1-2).
+- Test a voice: `python3 toolkit/sarvam_tts.py "<text>" out.wav --model <model> --speaker <speaker> --pace 0.95`.

@@ -4,3 +4,5 @@ reels/.audio_*
 reels/.subs_*
 bharat/reels/.audio_*
 bharat/reels/.subs_*
+.voice_*
+bharat/reels/.voice_*
