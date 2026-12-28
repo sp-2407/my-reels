@@ -3328,6 +3328,116 @@ def scene_pillow():   # close-up: white plaster dust on the pillow, a name drawn
     return add_glow(img, 540, 840, 500, (30, 30, 34))
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
+# ---------- नालंदा: जो एक रात में नहीं मिटा (Bharat reel 24); Thai keys ----------
+def brick_wall(d, x0, y0, x1, y1, col, line):   # red-brick wall with courses
+    d.rectangle((x0, y0, x1, y1), fill=col)
+    for k, y in enumerate(range(int(y0) + 22, int(y1), 22)):
+        d.line((x0, y, x1, y), fill=line, width=2)
+def nalanda_stupa(d, cx, G, s, col, line, broken=False):   # the great terraced brick stupa (Sariputra site): stepped tiers, stair on the front
+    w = int(300 * s); y = G
+    for k in range(5):
+        h = int(80 * s); brick_wall(d, cx - w, y - h, cx + w, y, col, line); y -= h; w -= int(48 * s)
+    if broken: d.polygon([(cx - w, y), (cx - w // 2, y - int(40 * s)), (cx + w // 3, y - int(15 * s)), (cx + w, y)], fill=col)
+    else: d.ellipse((cx - w, y - int(90 * s), cx + w, y + int(40 * s)), fill=col)
+    d.polygon([(cx - int(40 * s), G), (cx + int(40 * s), G), (cx + int(30 * s), G - int(330 * s)), (cx - int(30 * s), G - int(330 * s))], fill=line)   # the front stair
+def vihara_row(d, x0, x1, G, h, col, line, lit=None, ruined=False):   # a monastery block with a row of cell doorways
+    if ruined:
+        random.seed(int(x0))
+        pts = [(x0, G)] + [(x, G - h + random.randint(0, int(h * 0.6))) for x in range(int(x0), int(x1) + 1, 40)] + [(x1, G)]
+        d.polygon(pts, fill=col)
+    else: brick_wall(d, x0, G - h, x1, G, col, line)
+    for x in range(int(x0) + 30, int(x1) - 30, 70):
+        dc = lit if lit and not ruined else (line if not ruined else None)
+        if dc: d.rectangle((x, G - int(h * 0.5), x + 30, G - 4), fill=dc)
+def scene_nalanda():   # 5th-7th c. golden dusk: the living mahavihara, brick viharas with lit cells, the terraced stupa, monks walking
+    img = sky((240, 170, 100), (130, 70, 50), stars=0); img = add_glow(img, 820, 640, 240, (230, 150, 70)); d = ImageDraw.Draw(img)
+    d.ellipse((770, 590, 870, 690), fill=(255, 228, 170)); G = 1340; S = (60, 26, 18); ln = (40, 16, 12)
+    d.rectangle((0, G, W, H), fill=(36, 16, 12))
+    vihara_row(d, 0, 330, G, 260, S, ln, lit=(250, 190, 100)); vihara_row(d, 760, W, G, 300, S, ln, lit=(250, 190, 100))
+    nalanda_stupa(d, 545, G, 0.95, S, ln)
+    for k, x in enumerate((180, 260, 860)): person(d, x, G + 120, 0.5, 1, 0.3 if k % 2 else -0.3, (20, 8, 6))
+    return img
+def scene_xuanzang():   # 7th c.: the Chinese pilgrim with his frame-backpack walks up to the gate; a monk welcomes him
+    img = sky((230, 180, 120), (150, 90, 60), stars=0); img = add_glow(img, 300, 560, 220, (240, 180, 100)); d = ImageDraw.Draw(img)
+    G = 1360; S = (34, 16, 12); ln = (70, 34, 24)
+    d.rectangle((0, G, W, H), fill=(60, 34, 24))
+    brick_wall(d, 560, G - 620, W, G, (110, 52, 36), (80, 36, 26))   # the gateway wall
+    d.rectangle((700, G - 440, 900, G), fill=(30, 14, 10)); d.polygon([(680, G - 440), (800, G - 540), (920, G - 440)], fill=(90, 42, 30))
+    x = 360; person(d, x, G, 0.9, -1, 0.5, S)   # the traveller
+    d.rectangle((x + 20, G - 300, x + 110, G - 150), fill=S); d.line((x + 20, G - 330, x + 120, G - 330), fill=S, width=8)   # frame-backpack + canopy rod
+    d.arc((x + 10, G - 370, x + 130, G - 300), 180, 360, fill=S, width=8)
+    d.line((x - 40, G - 160, x - 70, G), fill=S, width=7)   # walking staff
+    person(d, 640, G, 0.85, -1, 0, S, arm_up=True)   # a monk at the gate
+    for k in range(3): d.ellipse((120 + k * 60, G + 60, 150 + k * 60, G + 80), fill=(80, 46, 32))   # footprints on the road
+    return img
+def scene_library():   # the Dharmaganja as told in Tibetan sources: three towers, the middle one nine storeys, lamps in every window, scrolls inside
+    img = sky((16, 18, 44), (6, 6, 16), stars=140); img = moon(img, 900, 260, 60); d = ImageDraw.Draw(img)
+    G = 1500; S = (50, 22, 16); ln = (34, 14, 10); lamp = (250, 190, 100)
+    d.rectangle((0, G, W, H), fill=(20, 10, 8))
+    for cx, floors in ((230, 6), (540, 9), (850, 5)):
+        fw = 150 if floors == 9 else 120; fh = 105
+        for f in range(floors):
+            y1 = G - f * fh; y0 = y1 - fh + 10; w = fw - f * 5
+            brick_wall(d, cx - w, y0, cx + w, y1, S, ln); d.line((cx - w - 14, y0, cx + w + 14, y0), fill=ln, width=10)
+            for wx in (cx - w // 2, cx + w // 2 - 30): d.rectangle((wx - 14, y0 + 26, wx + 14, y0 + 70), fill=lamp)
+        top = G - floors * fh; d.polygon([(cx - fw + 20, top), (cx, top - 90), (cx + fw - 20, top)], fill=S)
+    img = add_glow(img, 540, G - 500, 260, (60, 40, 10))
+    return img
+def scene_fire():   # c. 1200: the towers and viharas burning at night, smoke rising
+    img = sky((60, 20, 14), (10, 4, 4), stars=0); d = ImageDraw.Draw(img)
+    G = 1480; S = (14, 6, 4)
+    for cx, floors in ((230, 6), (540, 9), (850, 5)):
+        img = add_glow(img, cx, G - floors * 60, 230, (200, 80, 20)); d = ImageDraw.Draw(img)
+        fw = 150 if floors == 9 else 120
+        for f in range(floors): y1 = G - f * 105; d.rectangle((cx - fw + f * 5, y1 - 95, cx + fw - f * 5, y1), fill=S)
+    random.seed(11)
+    for k in range(70):   # flames
+        x = random.randint(60, W - 60); y = G - random.randint(80, 900); r = random.randint(14, 46)
+        d.polygon([(x - r, y), (x, y - r * 3), (x + r, y)], fill=random.choice([(250, 150, 40), (240, 90, 20), (255, 200, 80)]))
+    for k in range(10):   # smoke
+        x = 150 + k * 90; d.ellipse((x - 90, 120 + (k % 3) * 80, x + 90, 300 + (k % 3) * 80), fill=(40, 24, 20))
+    d.rectangle((0, G, W, H), fill=(10, 4, 3))
+    return img
+def scene_ash_layer():   # an excavation trench: soil layers in section, one thick black ash band; an archaeologist brushing it
+    img = sky((200, 180, 150), (170, 140, 110), stars=0); d = ImageDraw.Draw(img); top = 520
+    bands = [(150, 110, 80, 160), (120, 84, 60, 140), (40, 34, 32, 120), (140, 70, 50, 170), (110, 76, 56, 300), (90, 60, 44, 400)]
+    y = top
+    for r, g, b, h in bands: d.rectangle((0, y, W, y + h), fill=(r, g, b)); y += h
+    random.seed(5)
+    for k in range(300): x = random.randint(0, W); yy = random.randint(top + 300, top + 420); d.point((x, yy), fill=(90, 80, 74))   # charcoal flecks in the ash band
+    for x in range(0, W, 120): d.rectangle((x + 10, top + 420, x + 100, top + 452), fill=(170, 80, 56))   # the brick course below the ash
+    d.text((70, top + 330), "राख", fill=(230, 220, 200), font=_font(64, "Noto Sans Devanagari:bold"))
+    kneeling(d, 760, 1720, 1.4, (30, 20, 16), bow=0.5)
+    d.line((860, 1520, 960, 1440), fill=(30, 20, 16), width=12); d.rectangle((950, 1420, 990, 1450), fill=(30, 20, 16))   # arm + brush
+    return img
+def scene_dharmasvamin():   # c. 1235: a Tibetan monk walks among broken, empty viharas; only two still have a lamp
+    img = sky((120, 110, 140), (60, 50, 70), stars=0); d = ImageDraw.Draw(img)
+    G = 1380; S = (40, 26, 30); ln = (28, 18, 20)
+    d.rectangle((0, G, W, H), fill=(30, 22, 24))
+    vihara_row(d, 0, 300, G - 40, 260, S, ln, ruined=True); vihara_row(d, 700, W, G - 60, 300, S, ln, ruined=True)
+    nalanda_stupa(d, 520, G - 80, 0.6, S, ln, broken=True)
+    for x in (320, 620): brick_wall(d, x, G - 220, x + 120, G, (70, 40, 36), ln); img = add_glow(img, x + 60, G - 110, 70, (160, 110, 40)); d = ImageDraw.Draw(img); d.rectangle((x + 45, G - 120, x + 75, G - 4), fill=(250, 190, 100))
+    x = 500; person(d, x, G + 160, 0.95, 1, 0.4, (16, 10, 12))
+    d.polygon([(x - 46, G + 160 - 260), (x + 50, G + 160 - 250), (x + 60, G + 160 - 140), (x - 50, G + 160 - 150)], fill=(16, 10, 12))   # the robe over his shoulder
+    return img
+def scene_rahula():   # the 90-year-old teacher Rahula Shribhadra teaches a small group by lamplight, the forest edge behind
+    img = sky((30, 24, 40), (10, 8, 12), stars=60); d = ImageDraw.Draw(img); G = 1500; S = (10, 6, 6)
+    for x in (80, 260, 860, 1020): tree(d, x, G - 100, 640, (20, 14, 18))
+    d.rectangle((0, G - 100, W, H), fill=(16, 10, 10))
+    img = add_glow(img, 540, G - 260, 240, (180, 120, 50)); d = ImageDraw.Draw(img)
+    kneeling(d, 540, G - 120, 1.3, S, bow=0.25)   # the old teacher, slightly bent
+    d.line((620, G - 260, 700, G - 120), fill=S, width=10)   # his staff
+    d.polygon([(470, G + 20), (540, G - 10), (540, G + 40)], fill=(250, 190, 100)); d.ellipse((520, G - 40, 548, G - 2), fill=(255, 220, 140))   # diya, below the subtitle band
+    for k, (x, s) in enumerate(((190, 0.8), (330, 0.75), (760, 0.75), (900, 0.8))): kneeling(d, x, G + 120 + (k % 2) * 30, s, S, bow=0.4)
+    return img
+def scene_ruins_today():   # today: the excavated red-brick ruins in sunlight, visitors on the path (UNESCO 2016)
+    img = sky((150, 190, 230), (230, 220, 200), stars=0); img = add_glow(img, 900, 300, 200, (60, 50, 20)); d = ImageDraw.Draw(img)
+    G = 1360; S = (150, 70, 48); ln = (110, 48, 34)
+    d.rectangle((0, G, W, H), fill=(120, 140, 80)); d.rectangle((0, G + 140, W, G + 230), fill=(190, 170, 130))   # lawn + path
+    vihara_row(d, 0, 330, G, 240, S, ln, ruined=True); vihara_row(d, 760, W, G, 270, S, ln, ruined=True)
+    nalanda_stupa(d, 545, G, 0.9, S, ln, broken=True)
+    for k, x in enumerate((180, 300, 720, 900)): person(d, x, G + 210, 0.45, 1, 0.3 if k % 2 else -0.3, (40, 30, 30))
+    return img
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
           "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
@@ -3381,6 +3491,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ต": scene_konark, "ถ": scene_wheel, "ท": scene_black_pagoda, "ธ": scene_magnet, "น": scene_sand_1903, "บ": scene_sand_inside, "ป": scene_sand_now,
           "ผ": scene_gourd, "ฝ": scene_horse_gone, "พ": scene_digging, "ฟ": scene_kapila, "ภ": scene_ash,
           "ม": scene_amshuman, "ย": scene_tapas, "ร": scene_ganga_fall, "ล": scene_sea_fills,   # Sagara and Bhagiratha (Bharat reel 23)
+          "ว": scene_nalanda, "ส": scene_xuanzang, "ห": scene_library, "ศ": scene_fire, "ษ": scene_ash_layer,
+          "อ": scene_dharmasvamin, "ฮ": scene_rahula, "ฬ": scene_ruins_today,   # Nalanda (Bharat reel 24); Thai keys
           "ア": scene_haveli_night, "イ": scene_bed_night, "ウ": scene_haveli_dawn, "エ": scene_raghu, "オ": scene_ceiling,
           "カ": scene_pillow, "キ": scene_bed_sit}   # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
