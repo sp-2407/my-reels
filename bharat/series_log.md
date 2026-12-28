@@ -120,6 +120,13 @@ Next reel type: look at the last entry below and pick the other type.
   Jata detail left out (not in this text). Cut from 73.7 s to 59.8 s. New scenes ผ (gourd + ghee jars), ฝ (horse vanishing), พ (digging), ฟ (Kapila), ภ (ash),
   ม (Amshuman), ย (tapas), ร (Ganga's fall), ล (sea refills); Thai keys.
 
+- Reel 24 — इतिहास — नालंदा: जो एक रात में नहीं मिटा (Bihar; founded c. 427 CE under Gupta emperor Kumaragupta I; Xuanzang c. 637–642, ~2 years, 1,500+ teachers;
+  Dharmaganja library per Tibetan tradition: Ratnasagara, Ratnodadhi (nine storeys), Ratnaranjaka; destroyed c. 1200 in raids by Bakhtiyar Khalji's troops as historians hold;
+  excavated ash layer, but no contemporary proof of "burned for months" (told as कहा जाता है); Dharmasvamin c. 1235 found 90-year-old Rahula Shribhadra teaching 70 students;
+  UNESCO 2016 in the caption). Sources: Wikipedia "Nalanda mahavihara", "Dharmasvamin". Status: approved 28 Dec 2026, scheduled in Buffer for 28 Dec 2026, 7:00 PM IST.
+  Kokoro voice (made before the Sarvam switch). Cut from 77.3 s to 59.2 s. New scenes ว (living mahavihara), ส (Xuanzang), ห (library towers), ศ (fire), ษ (ash layer),
+  อ (Dharmasvamin), ฮ (Rahula Shribhadra), ฬ (ruins today); Thai keys; helpers brick_wall(), nalanda_stupa(), vihara_row().
+
 ## Next mythology part: Dadhichi series done. Start a new series from the ideas list below (e.g. बर्बरीक, जरासंध, शिखंडी, हनुमान और भीम). Check the source first.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
@@ -140,10 +147,11 @@ Next reel type: look at the last entry below and pick the other type.
 3. ~~कोहिनूर का सफ़र~~ — done (reel 16).
 4. ~~रूपकुंड झील के कंकाल~~ — done (reel 04).
 5. ~~गोलकोंडा का ध्वनि संकेत~~ — done (reel 10).
-6. नालंदा — the library said to have burned for months.
+6. ~~नालंदा~~ — done (reel 24).
 12. ~~कोणार्क सूर्य मंदिर~~ — done (reel 22).
 7. ~~ललितादित्य मुक्तापीड~~ — done (reel 18).
 8. ~~लोथल का डॉकयार्ड~~ — done (reel 08).
 9. ~~कैलाश मंदिर, एलोरा~~ — done (reel 02).
 10. ~~रानी की वाव~~ — done (reel 06).
 11. ~~दिल्ली का लौह स्तंभ~~ — done (reel 20).
+All history ideas are done: add new ones (e.g. चोल नौसेना, हम्पी के संगीत स्तंभ, ज़ावर की जस्ता खदानें, मुज़िरिस बंदरगाह) after checking facts.
