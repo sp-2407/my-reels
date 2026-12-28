@@ -256,7 +256,7 @@ Characters: Sahil (moved into an old Jaipur haveli with his mother, main), Sahil
   "サ" Sahil climbing with a dragging leg (lantern), "シ" sealed upper room with glowing floor crack, "ス" looking down at his bed
   (reuses bedroom()). Free katakana keys start at "セ".
 - Monday 28 Dec note: watch time is the best yet (Series 8 Parts 1/3: 13.0 s / 11.5 s), but views fell from ~100-130 to 17-30 since
-  23 Dec and shares have been 0 for 2 weeks. Suggested adding a share line to captions ("उस दोस्त को भेजें जो रात में अकेले सोता है 👀"); waiting for Shubham.
+  23 Dec and shares have been 0 for 2 weeks. Shubham approved adding a share line to every caption from reel 27 (see STORY_GUIDE.md rule 8). Check shares/views next Monday.
 
 ## Next run: Series 9 Part 3 FINAL (हवेली की तीसरी मंज़िल). Keep the intro on unless Shubham says otherwise.
 

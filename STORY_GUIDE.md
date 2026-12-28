@@ -23,7 +23,9 @@ Goal: every reel must feel worth watching to the end, and make the viewer want t
 7. **Vary the formula** across series: rotate settings (village, city, highway, train, hostel, office),
    protagonists (student, driver, newly married couple, security guard, grandmother), and ghost types
    (wronged bride, lost child, cursed object, time loop, someone who is already dead and doesn't know).
-8. Keep recurring brand motif: a **knock (दस्तक)** at a key moment whenever it fits naturally.
+8. **Share line in every caption** (approved by Shubham 28 Dec 2026, from reel 27): put one line asking people to share,
+   just before the follow line, e.g. "उस दोस्त को भेजें जो रात में अकेले सोता है 👀". Vary the wording to fit the story.
+9. Keep recurring brand motif: a **knock (दस्तक)** at a key moment whenever it fits naturally.
 
 ## Clarity first (viewer feedback: stories must be easy to follow on one watch)
 - **No surprise characters.** Every person must be introduced with their relation to the main character the
