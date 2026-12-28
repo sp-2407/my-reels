@@ -1,0 +1,7 @@
+{
+  "engine": "sarvam",
+  "pages": {
+    "bharat": {"model": "bulbul:v4-pro", "speaker": "mahesh_hi_documentary", "pace": 0.95},
+    "dastak": {"model": "bulbul:v4-pro", "speaker": "ratan_hi_latenight", "pace": 0.95}
+  }
+}
