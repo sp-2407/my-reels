@@ -3326,6 +3326,77 @@ def scene_pillow():   # close-up: white plaster dust on the pillow, a name drawn
     for k in range(900): x = rnd.randint(180, 900); y = rnd.randint(580, 1100); d.ellipse((x, y, x + 5, y + 5), fill=(190, 186, 178))
     d.text((540, 830), "साहिल", fill=(60, 56, 54), font=_font(230, "Noto Sans Devanagari:bold"), anchor="mm")
     return add_glow(img, 540, 840, 500, (30, 30, 34))
+def scene_wall_crack():   # Sahil stands at the bedroom wall, palm on it; icy blue air seeps from a crack
+    img = Image.fromarray(np.full((H, W, 3), (16, 14, 18), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, W, 260), fill=(22, 18, 16))
+    for x in range(40, W, 150): d.rectangle((x, 0, x + 40, 260), fill=(32, 24, 18))
+    d.rectangle((0, 1180, W, H), fill=(10, 8, 9))
+    d.line((640, 300, 690, 480, 650, 640, 710, 820, 670, 1000, 720, 1180), fill=(90, 150, 190), width=7)   # the crack
+    for k in range(7):   # cold air wisps
+        y = 380 + k * 110; d.arc((560 - k * 8, y, 760 + k * 6, y + 70), 200, 340, fill=(60, 100, 130), width=3)
+    S = (4, 3, 4); person(d, 380, 1260, 2.3, 1, 0, col=S, arm_up=True)
+    d.line((470, 700, 620, 640), fill=S, width=36)   # hand reaching to the wall
+    return add_glow(img, 690, 740, 300, (20, 44, 66))
+def scene_hidden_stairs():   # bricks pulled out of the wall: a narrow stone staircase climbs up into darkness
+    img = Image.fromarray(np.full((H, W, 3), (18, 15, 16), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((260, 180, 820, 1240), fill=(4, 3, 4))   # the opening
+    for i in range(9):   # steps rising away
+        t = i / 9; y = 1220 - i * 105; w = 260 - 120 * t
+        d.rectangle((540 - w, y - 26, 540 + w, y), fill=(int(70 - 50 * t), int(60 - 44 * t), int(54 - 40 * t)))
+    rnd = random.Random(11)
+    for k in range(40):   # loose bricks on the floor and the broken edge
+        x = rnd.randint(120, 960); y = rnd.randint(1240, 1300); d.rectangle((x, y, x + 60, y + 26), fill=(110, 80, 60))
+    for y in range(180, 1240, 44):
+        d.rectangle((200 + (y % 3) * 12, y, 262, y + 38), fill=(96, 72, 56)); d.rectangle((818, y, 880 - (y % 2) * 14, y + 38), fill=(96, 72, 56))
+    person(d, 900, 1300, 1.4, -1, 0, col=(4, 3, 4))
+    return add_glow(img, 540, 1080, 260, (40, 30, 20))
+def scene_dust_prints():   # close-up: thick grey dust on a stone step; fresh prints, one clean, one dragged into a long smear
+    img = Image.fromarray(np.full((H, W, 3), (92, 86, 80), np.uint8)); d = ImageDraw.Draw(img)
+    rnd = random.Random(5)
+    for k in range(2500): x = rnd.randint(0, W); y = rnd.randint(0, 1300); c = rnd.randint(78, 112); d.ellipse((x, y, x + 4, y + 4), fill=(c, c - 4, c - 8))
+    d.rectangle((0, 1300, W, H), fill=(20, 18, 17))
+    for fy in (1080, 600):   # clean left foot prints
+        d.ellipse((300, fy, 420, fy + 200), fill=(40, 36, 34))
+        for t in range(5): d.ellipse((300 + t * 24, fy - 40 + abs(t - 1) * 6, 324 + t * 24, fy - 12 + abs(t - 1) * 6), fill=(40, 36, 34))
+    for fy in (860, 360):   # the dragged right foot: a long smear behind each print
+        d.polygon([(620, fy + 40), (740, fy + 40), (760, fy + 420), (640, fy + 420)], fill=(58, 54, 50))
+        d.ellipse((620, fy, 740, fy + 160), fill=(40, 36, 34))
+    return add_glow(img, 540, 760, 520, (40, 34, 26))
+def scene_stair_climb():   # Sahil climbs the narrow stairs with a lantern, his right leg dragging; a broken step below
+    img = Image.fromarray(np.full((H, W, 3), (8, 7, 8), np.uint8)); d = ImageDraw.Draw(img)
+    for i in range(12):
+        y = 1300 - i * 95; x0 = 120 + i * 50
+        d.rectangle((x0, y - 30, x0 + 520, y), fill=(52, 44, 40)); d.rectangle((x0, y, x0 + 520, y + 65), fill=(30, 26, 24))
+    d.polygon([(220, 1180), (400, 1200), (380, 1240), (240, 1230)], fill=(8, 7, 8))   # broken step
+    S = (3, 2, 3); x, y, s = 560, 960, 1.6; hh = 330 * s
+    d.ellipse((x - 22 * s, y - hh, x + 22 * s, y - hh + 46 * s), fill=S)
+    d.polygon([(x - 34 * s, y - hh + 50 * s), (x + 34 * s, y - hh + 50 * s), (x + 40 * s, y - hh * 0.42), (x - 40 * s, y - hh * 0.42)], fill=S)
+    d.line((x - 14 * s, y - hh * 0.44, x - 30 * s, y - 40 * s), fill=S, width=40)   # left leg up on the next step
+    d.line((x + 14 * s, y - hh * 0.44, x + 70 * s, y + 70 * s), fill=S, width=40)   # right leg dragging behind
+    d.line((x + 30 * s, y - hh + 60 * s, x + 70 * s, y - hh * 0.5), fill=S, width=26)
+    return img
+def scene_upper_room():   # the sealed third-floor room: cobwebs, an old bed, a crack in the floor glowing from below
+    img = Image.fromarray(np.full((H, W, 3), (12, 11, 12), np.uint8)); d = ImageDraw.Draw(img)
+    for k in range(4):   # bricked windows
+        x = 120 + k * 230; d.rectangle((x, 300, x + 140, 560), fill=(46, 34, 28)); d.pieslice((x, 240, x + 140, 360), 180, 360, fill=(46, 34, 28))
+        for r in range(304, 560, 26): d.line((x, r, x + 140, r), fill=(28, 20, 16), width=3)
+    d.line((0, 120, 260, 360), fill=(80, 80, 84), width=2); d.line((60, 0, 200, 300), fill=(80, 80, 84), width=2); d.line((0, 260, 180, 120), fill=(70, 70, 74), width=2)   # cobwebs
+    d.rectangle((0, 900, W, H), fill=(34, 30, 28))
+    d.line((180, 1260, 360, 1110, 520, 1150, 700, 1000, 900, 1040), fill=(250, 200, 120), width=10)   # glowing floor crack
+    d.rectangle((640, 760, 960, 860), fill=(40, 32, 28)); d.rectangle((650, 860, 680, 940), fill=(28, 22, 18)); d.rectangle((920, 860, 950, 940), fill=(28, 22, 18))   # old bed
+    person(d, 300, 1080, 1.1, 1, 0, col=(4, 3, 4))
+    return add_glow(img, 540, 1110, 300, (70, 50, 24))
+def scene_look_down():   # looking down through the floor crack: Sahil's own bed below, someone asleep in it, the clock at 2:40
+    img = Image.fromarray(np.full((H, W, 3), (6, 5, 6), np.uint8))
+    inner = bedroom().resize((W // 2 + 160, int((W // 2 + 160) * H / W)))
+    m = Image.new("L", (W, H)); md = ImageDraw.Draw(m)
+    md.polygon([(160, 300), (520, 260), (900, 340), (960, 700), (880, 1180), (500, 1260), (140, 1150), (100, 700)], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(14))
+    bg = Image.new("RGB", (W, H), (6, 5, 6)); bg.paste(inner, ((W - inner.width) // 2, 60))
+    img = Image.composite(bg, img, m); d = ImageDraw.Draw(img)
+    rnd = random.Random(9)
+    for k in range(30): x = rnd.randint(0, W); d.line((x, 0, x + rnd.randint(-80, 80), rnd.randint(150, 400)), fill=(30, 26, 24), width=4)   # splintered boards
+    return add_glow(img, 540, 760, 360, (40, 34, 26))
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 # ---------- नालंदा: जो एक रात में नहीं मिटा (Bharat reel 24); Thai keys ----------
@@ -3494,7 +3565,9 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ว": scene_nalanda, "ส": scene_xuanzang, "ห": scene_library, "ศ": scene_fire, "ษ": scene_ash_layer,
           "อ": scene_dharmasvamin, "ฮ": scene_rahula, "ฬ": scene_ruins_today,   # Nalanda (Bharat reel 24); Thai keys
           "ア": scene_haveli_night, "イ": scene_bed_night, "ウ": scene_haveli_dawn, "エ": scene_raghu, "オ": scene_ceiling,
-          "カ": scene_pillow, "キ": scene_bed_sit}   # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
+          "カ": scene_pillow, "キ": scene_bed_sit,
+          "ク": scene_wall_crack, "ケ": scene_hidden_stairs, "コ": scene_dust_prints, "サ": scene_stair_climb, "シ": scene_upper_room,
+          "ス": scene_look_down}   # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -3629,6 +3702,7 @@ def draw_frame(tm, f):
             a3 = (u - 0.6) / 0.4; d.ellipse((bx - 55, by - hgt - 40 * a3, bx + 55, by - hgt + 18), fill=(int(40 * a3), int(30 * a3), int(20 * a3)))
             for k2 in range(3): d.ellipse((bx - 8, by - hgt + 60 + k2 * 80, bx + 8, by - hgt + 76 + k2 * 80), fill=(150, 120, 60))
     if key == "ζ": lamp = (660, 720, 160, False)
+    if key == "サ": lamp = (700, 600, 260)   # Sahil's lantern on the stairs (Dastak Series 9 Part 2)
     if key in "ΞΣԶ": lamp = (540, 840, 300, False)
     if key in "ΨΩ": lamp = (560, 800, 280, False)
     if key == "π": lamp = (560, 860, 260, False)
