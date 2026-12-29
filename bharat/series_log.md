@@ -127,7 +127,13 @@ Next reel type: look at the last entry below and pick the other type.
   Kokoro voice (made before the Sarvam switch). Cut from 77.3 s to 59.2 s. New scenes ว (living mahavihara), ส (Xuanzang), ห (library towers), ศ (fire), ษ (ash layer),
   อ (Dharmasvamin), ฮ (Rahula Shribhadra), ฬ (ruins today); Thai keys; helpers brick_wall(), nalanda_stupa(), vihara_row().
 
-## Next mythology part: Dadhichi series done. Start a new series from the ideas list below (e.g. बर्बरीक, जरासंध, शिखंडी, हनुमान और भीम). Check the source first.
+- Reel 25 — पौराणिक कथा — जरासंध का जन्म, भाग 1 (Mahabharata, Sabha Parva; checked through web search summaries only, scripture sites were blocked in this environment).
+  Status: approved 29 Dec 2026, scheduled in Buffer for 29 Dec 2026, 7:00 PM IST. Brihadratha of Magadha, Chandakaushika's mango shared by two queens, two half-children
+  joined by the rakshasi Jara at a crossroads; he later jails 86 kings (100 needed for the sacrifice); ends with Krishna, Arjuna and Bhima arriving in disguise.
+  First Bharat reel with the Sarvam voice (56 s at pace 1.08; Sarvam's length varies by ~2 s between renders, so aim for 57 s). Subtitle overlap at short gaps fixed.
+  New scenes அ (bundles), ஆ (court), இ (mango), ஈ (sharing), உ (back gate), ஊ (Jara), எ (joining), ஏ (return), ஐ (prison), ஒ (three guests); Tamil keys.
+
+## Next mythology part: जरासंध, भाग 2 — the duel with Bhima (Sabha Parva). Check how he dies: the Critical Edition and Ganguli differ from the popular "torn in two halves" story; say "लोकप्रिय कथा" for that version.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
@@ -135,7 +141,7 @@ Next reel type: look at the last entry below and pick the other type.
 3. ~~नचिकेता और यमराज~~ — done (reels 09, 11).
 4. ~~सावित्री का चौथा वरदान~~ — done (reel 17).
 5. रावण का शिव तांडव स्तोत्र — why Ravana lifted Kailash and what happened next (Uttara Kanda tradition).
-6. जरासंध के दो टुकड़े — born in two halves, joined by the rakshasi Jara.
+6. जरासंध के दो टुकड़े — part 1 done (reel 25), part 2 next.
 7. ~~उलूपी और अर्जुन~~ — done (reel 07).
 8. शिखंडी का जन्म — Amba's vow against Bhishma across two lives.
 9. हनुमान और भीम — when Bhima could not lift an old monkey's tail.
