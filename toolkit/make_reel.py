@@ -3533,6 +3533,115 @@ def scene_ruins_today():   # today: the excavated red-brick ruins in sunlight, v
     nalanda_stupa(d, 545, G, 0.9, S, ln, broken=True)
     for k, x in enumerate((180, 300, 720, 900)): person(d, x, G + 210, 0.45, 1, 0.3 if k % 2 else -0.3, (40, 30, 30))
     return img
+# ---------- जरासंध का जन्म (Bharat reel 25, Jarasandha part 1); Tamil keys ----------
+def bundle(img, x, y, s=1.0, glow=(110, 80, 34), flip=1):   # a cloth tied into a round bundle, knot on top, with a soft glow
+    img = add_glow(img, int(x), int(y - 50 * s), int(125 * s), glow); d = ImageDraw.Draw(img); c, dk = (188, 148, 96), (132, 94, 56)
+    d.ellipse((x - 72 * s, y - 100 * s, x + 72 * s, y), fill=c); d.polygon([(x - 46 * s, y - 82 * s), (x + 46 * s, y - 82 * s), (x + 9 * s, y - 126 * s), (x - 9 * s, y - 126 * s)], fill=c)
+    for k in (-1, 1):
+        d.polygon([(x, y - 122 * s), (x + k * 50 * s, y - 166 * s), (x + k * 60 * s, y - 128 * s)], fill=c)   # knot ends
+        d.arc((x + k * 30 * s - 34 * s, y - 118 * s, x + k * 30 * s + 34 * s, y - 14 * s), 100 if k < 0 else 300, 240 if k < 0 else 440, fill=dk, width=int(5 * s) + 1)
+    d.line((x, y - 112 * s, x, y - 40 * s), fill=dk, width=int(5 * s) + 1); d.ellipse((x - 14 * s, y - 136 * s, x + 14 * s, y - 108 * s), fill=dk)
+    return img
+def swaddled(img, x, y, s=1.0, glow=(200, 140, 50)):   # a baby wrapped in cloth, lying, head to the left
+    img = add_glow(img, int(x), int(y - 40 * s), int(125 * s), glow); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((x - 70 * s, y - 74 * s, x + 100 * s, y), radius=int(37 * s), fill=(206, 168, 112))
+    d.ellipse((x - 112 * s, y - 86 * s, x - 22 * s, y + 4 * s), fill=(206, 168, 112)); d.ellipse((x - 100 * s, y - 72 * s, x - 38 * s, y - 10 * s), fill=(112, 62, 34))
+    for k in (0, 45): d.line((x + (k - 6) * s, y - 72 * s, x + (k + 26) * s, y - 2 * s), fill=(150, 108, 62), width=int(6 * s) + 1)
+    return img
+def crown(d, x, top, s=1.0, col=(220, 170, 70)):
+    d.polygon([(x - 26 * s, top + 12 * s), (x - 30 * s, top - 26 * s), (x - 13 * s, top - 8 * s), (x, top - 38 * s), (x + 13 * s, top - 8 * s), (x + 30 * s, top - 26 * s), (x + 26 * s, top + 12 * s)], fill=col)
+def crossroads(img, G):   # two pale paths crossing on dark ground
+    d = ImageDraw.Draw(img); d.rectangle((0, G, W, H), fill=(14, 13, 22)); c = (50, 45, 58)
+    d.polygon([(500, G), (580, G), (900, H), (180, H)], fill=c); d.polygon([(0, G + 90), (W, G + 90), (W, G + 230), (0, G + 230)], fill=c)
+    return d
+def scene_js_bundles():   # moonlit crossroads outside the palace: two small bundles lying apart
+    img = moon(sky((38, 40, 84), (16, 14, 30)), 800, 560, 74); d = ImageDraw.Draw(img); G = 1080
+    for x, h in ((90, 200), (210, 300), (330, 230)):   # the sleeping palace far off
+        d.rectangle((x - 50, G - h, x + 50, G), fill=(12, 11, 24)); d.pieslice((x - 50, G - h - 50, x + 50, G - h + 50), 180, 360, fill=(12, 11, 24))
+        d.rectangle((x - 9, G - h + 50, x + 9, G - h + 86), fill=(210, 150, 60))
+    tree(d, 960, G + 20, 620, (9, 8, 18)); crossroads(img, G)
+    img = bundle(img, 330, G + 180, 1.25, flip=-1); return bundle(img, 750, G + 180, 1.25)
+def js_hall(glow=(130, 76, 26)):
+    img = Image.fromarray(np.full((H, W, 3), (58, 27, 18), np.uint8)); img = add_glow(img, 540, 900, 470, glow); d = ImageDraw.Draw(img); S = (14, 7, 6)
+    d.rectangle((0, 300, W, 372), fill=S)
+    for x in (70, 1010):
+        d.rectangle((x - 36, 372, x + 36, 1300), fill=S)
+        for y in (400, 1240): d.rectangle((x - 54, y, x + 54, y + 34), fill=S)
+    for x in (300, 780): d.line((x, 372, x, 520), fill=S, width=5); d.ellipse((x - 22, 510, x + 22, 546), fill=S)
+    for x in (300, 780): img = add_glow(img, x, 505, 46, (230, 150, 50))
+    d = ImageDraw.Draw(img); d.rectangle((0, 1300, W, H), fill=S); return img
+def scene_js_court():   # the king of Magadha between his two queens
+    img = js_hall(); d = ImageDraw.Draw(img); S = (14, 7, 6)
+    person(d, 540, 1300, 1.45, 1, 0, S); crown(d, 540, 1300 - 330 * 1.45, 1.4)
+    for x in (270, 810): woman(d, x, 1300, 1.25, S); d.arc((x - 30, 1300 - 408, x + 30, 1300 - 360), 180, 360, fill=(220, 170, 70), width=7)
+    return img
+def scene_js_mango():   # golden dusk: the rishi under a mango tree, a glowing mango above his palm, the king kneeling
+    img = sky((214, 128, 58), (90, 40, 22), stars=0); img = add_glow(img, 640, 900, 330, (110, 70, 20)); d = ImageDraw.Draw(img); G = 1300; S = (24, 12, 7)
+    d.rectangle((0, G, W, H), fill=S); d.polygon([(820, G), (850, 700), (930, 700), (980, G)], fill=S)
+    for x, y, r in ((880, 560, 210), (700, 620, 150), (1020, 640, 170), (780, 470, 160), (980, 470, 170)): d.ellipse((x - r, y - r * 0.75, x + r, y + r * 0.75), fill=(34, 32, 12))
+    for x, y in ((620, 730), (740, 740), (800, 690), (960, 740), (700, 640)): d.ellipse((x - 17, y - 22, x + 17, y + 24), fill=(214, 140, 34))
+    kneeling(d, 700, G, 1.5, S); d.polygon([(690, G - 235), (740, G - 235), (712, G - 150)], fill=S)   # rishi, beard
+    d.line((680, G - 210, 560, G - 250), fill=S, width=22)   # the giving arm
+    kneeling(d, 300, G, 1.3, S, bow=0.4); crown(d, 344, G - 250, 1.1)
+    img = add_glow(img, 545, G - 295, 80, (240, 170, 40)); d = ImageDraw.Draw(img)
+    d.ellipse((515, G - 335, 575, G - 260), fill=(255, 196, 60)); d.line((545, G - 335, 556, G - 356), fill=(70, 90, 30), width=7)
+    return img
+def scene_js_share():   # the two queens face each other, each holding one glowing half of the mango
+    img = js_hall((150, 84, 26)); d = ImageDraw.Draw(img); S = (14, 7, 6); G = 1300
+    for x, k in ((260, 1), (820, -1)):
+        woman(d, x, G, 1.7, S); d.line((x + k * 40, G - 420, x + k * 190, G - 400), fill=S, width=30)
+    img = add_glow(img, 540, G - 440, 170, (80, 44, 10)); d = ImageDraw.Draw(img)
+    for x, a in ((480, 90), (600, 270)):
+        d.pieslice((x - 54, G - 505, x + 54, G - 375), a, a + 180, fill=(255, 190, 56)); c = x - 12 if a == 90 else x + 12
+        d.ellipse((c - 11, G - 470, c + 11, G - 410), fill=(186, 116, 34))
+    return img
+def scene_js_gate():   # night: two midwives leave by the palace's back gate, each with a bundle
+    img = sky((36, 36, 74), (15, 13, 28)); d = ImageDraw.Draw(img); G = 1300; S = (9, 7, 15)
+    d.rectangle((560, 520, W, G), fill=(20, 17, 34))
+    for x in range(560, W, 90): d.rectangle((x, 470, x + 54, 522), fill=(20, 17, 34))
+    d.rectangle((730, 840, 950, G), fill=(190, 116, 44)); d.pieslice((730, 730, 950, 950), 180, 360, fill=(190, 116, 44))
+    img = add_glow(img, 840, 1060, 230, (110, 64, 20)); d = ImageDraw.Draw(img); d.rectangle((0, G, W, H), fill=S)
+    for x in (250, 560): woman(d, x, G, 1.35, S, step=1)
+    for x in (190, 500): img = bundle(img, x, G - 200, 0.85)
+    return img
+def jara(d, x, G, s, col):   # Jara: a tall silhouette with long loose hair
+    woman(d, x, G, s, col); t = G - 320 * s
+    for k in range(-5, 6): d.line((x + k * 4 * s, t + 8 * s, x + k * 11 * s, t + 60 * s, x + k * 15 * s, t + (150 - abs(k) * 6) * s), fill=col, width=int(9 * s))
+def scene_js_jara():   # Jara stands at the moonlit crossroads over the two bundles
+    img = moon(sky((44, 42, 88), (18, 15, 32)), 540, 640, 170); d = crossroads(img, 1080); tree(d, 70, 1100, 640, (9, 8, 18)); tree(d, 1020, 1100, 600, (9, 8, 18))
+    jara(d, 540, 1270, 2.0, (8, 6, 14))
+    img = bundle(img, 270, 1290, 1.1, flip=-1); return bundle(img, 810, 1290, 1.1)
+def scene_js_join():   # the halves meet: a burst of light, a whole child inside it
+    img = moon(sky((44, 42, 88), (18, 15, 32)), 860, 480, 60); crossroads(img, 1080)
+    img = add_glow(img, 540, 960, 420, (150, 96, 30)); img = add_glow(img, 540, 960, 200, (120, 100, 60)); d = ImageDraw.Draw(img)
+    for k in range(24):
+        a = k * math.pi / 12; r = 330 if k % 2 else 420
+        d.line((540 + 215 * math.cos(a), 960 + 215 * math.sin(a), 540 + r * math.cos(a), 960 + r * math.sin(a)), fill=(255, 214, 120), width=6)
+    return swaddled(img, 548, 1010, 1.5, (120, 80, 30))
+def scene_js_return():   # Jara, now in human form, holds out the child to the king at the palace door
+    img = js_hall((150, 92, 34)); d = ImageDraw.Draw(img); S = (14, 7, 6); G = 1300
+    woman(d, 290, G, 1.6, S); d.line((330, G - 400, 490, G - 380), fill=S, width=28)
+    person(d, 780, G, 1.6, -1, 0, S, arm_up=True); crown(d, 780, G - 528, 1.5); d.line((730, G - 420, 610, G - 370), fill=S, width=28)
+    return swaddled(img, 550, G - 366, 1.05)
+def scene_js_prison():   # the hill fort of Girivraja: rows of captive kings behind bars
+    img = Image.fromarray(np.full((H, W, 3), (34, 26, 30), np.uint8)); img = add_glow(img, 540, 900, 460, (90, 46, 20)); d = ImageDraw.Draw(img); S = (10, 7, 9)
+    for y, s, n in ((900, 0.75, 7), (1090, 0.95, 6), (1300, 1.2, 5)):
+        for k in range(n):
+            x = W * (k + 0.5) / n; person(d, x, y, s, 1, 0, tuple(int(c * (1.9 - s)) for c in (34, 22, 22))); crown(d, x, y - 330 * s, s, (190, 140, 56))
+    d.rectangle((0, 1300, W, H), fill=S); d.rectangle((0, 300, W, 470), fill=S)
+    for x in range(40, W, 125): d.rectangle((x - 11, 470, x + 11, 1330), fill=S)
+    for y in (560, 1230): d.rectangle((0, y, W, y + 22), fill=S)
+    return img
+def scene_js_guests():   # dusk: three disguised guests before the great gate of Magadha
+    img = sky((190, 92, 50), (60, 24, 20), stars=0); img = add_glow(img, 540, 900, 330, (130, 70, 24)); d = ImageDraw.Draw(img); G = 1300; S = (18, 9, 8); B = (44, 20, 16)
+    for x in (130, 950):
+        d.rectangle((x - 130, 560, x + 130, G), fill=B)
+        for k in range(3): d.rectangle((x - 130 + k * 100, 500, x - 70 + k * 100, 562), fill=B)
+    d.rectangle((0, 660, W, 760), fill=B); d.rectangle((0, G, W, H), fill=S)
+    for x, s in ((330, 1.25), (540, 1.3), (780, 1.6)):   # Krishna, Arjuna, mighty Bhima
+        person(d, x, G, s, 1, 0, S); d.ellipse((x - 13 * s, G - 352 * s, x + 13 * s, G - 322 * s), fill=S)
+    d.polygon([(780 - 92, G - 440), (780 + 92, G - 440), (780 + 62, G - 210), (780 - 62, G - 210)], fill=S)   # broad shoulders
+    return img
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
           "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
@@ -3588,6 +3697,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ม": scene_amshuman, "ย": scene_tapas, "ร": scene_ganga_fall, "ล": scene_sea_fills,   # Sagara and Bhagiratha (Bharat reel 23)
           "ว": scene_nalanda, "ส": scene_xuanzang, "ห": scene_library, "ศ": scene_fire, "ษ": scene_ash_layer,
           "อ": scene_dharmasvamin, "ฮ": scene_rahula, "ฬ": scene_ruins_today,   # Nalanda (Bharat reel 24); Thai keys
+          "அ": scene_js_bundles, "ஆ": scene_js_court, "இ": scene_js_mango, "ஈ": scene_js_share, "உ": scene_js_gate,
+          "ஊ": scene_js_jara, "எ": scene_js_join, "ஏ": scene_js_return, "ஐ": scene_js_prison, "ஒ": scene_js_guests,   # Jarasandha (Bharat reel 25); Tamil keys
           "ア": scene_haveli_night, "イ": scene_bed_night, "ウ": scene_haveli_dawn, "エ": scene_raghu, "オ": scene_ceiling,
           "カ": scene_pillow, "キ": scene_bed_sit,
           "ク": scene_wall_crack, "ケ": scene_hidden_stairs, "コ": scene_dust_prints, "サ": scene_stair_climb, "シ": scene_upper_room,
@@ -3849,7 +3960,7 @@ for i, ln in enumerate(LINES):
     if len(chunks) > 1 and len(chunks[-1]) == 1 and len(chunks[-2]) <= 3 and not re.search(r"[,।?!]|\.\.\.$", chunks[-2][-1][0]):
         chunks[-2] += chunks.pop()   # never leave the last word (e.g. "नहीं।") alone on screen (Shubham, 17 Dec)
     for c, ch in enumerate(chunks):
-        st0 = ch[0][1]; en0 = chunks[c + 1][0][1] if c + 1 < len(chunks) else b + 0.3
+        st0 = ch[0][1]; en0 = chunks[c + 1][0][1] if c + 1 < len(chunks) else min(b + 0.3, timings[i + 1][0] if i + 1 < len(LINES) else dur)   # never overlap the next line
         parts = "".join(f"{{\\k{max(1, round(d * 100))}}}{w} " for w, _, d in ch)
         ass.append(f"Dialogue: 0,{ts(st0)},{ts(en0)},Chunk,,0,0,0,,{{\\fscx112\\fscy112\\t(0,120,\\fscx100\\fscy100)}}{parts.strip()}")
 ass += BRAND_LINE
