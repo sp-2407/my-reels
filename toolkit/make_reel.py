@@ -3421,6 +3421,69 @@ def scene_look_down():   # looking down through the floor crack: Sahil's own bed
     rnd = random.Random(9)
     for k in range(30): x = rnd.randint(0, W); d.line((x, 0, x + rnd.randint(-80, 80), rnd.randint(150, 400)), fill=(30, 26, 24), width=4)   # splintered boards
     return add_glow(img, 540, 760, 360, (40, 34, 26))
+def scene_stairs_gone():   # the way back down is gone: a solid brick wall, Sahil with both hands on it, his lantern on the floor
+    img = Image.fromarray(np.full((H, W, 3), (14, 12, 13), np.uint8)); d = ImageDraw.Draw(img)
+    for r, y in enumerate(range(0, 1240, 62)):
+        for x in range(-60 if r % 2 else 0, W, 124):
+            c = 44 + (r * 7 + x // 124 * 13) % 14; d.rectangle((x + 3, y + 3, x + 121, y + 59), fill=(c + 18, c - 2, c - 12))
+    d.rectangle((0, 1240, W, H), fill=(18, 15, 14)); S = (4, 3, 4)
+    person(d, 540, 1290, 2.3, 1, 0, col=S)
+    for sx in (-1, 1): d.line((540 + sx * 60, 700, 540 + sx * 190, 640, 540 + sx * 200, 500), fill=S, width=38, joint="curve"); d.ellipse((540 + sx * 200 - 30, 450, 540 + sx * 200 + 30, 520), fill=S)
+    return img
+def scene_tally():   # close-up of the brick wall: hundreds of nail-scratched tally marks, and the name below them
+    img = Image.fromarray(np.full((H, W, 3), (30, 20, 17), np.uint8)); d = ImageDraw.Draw(img); rnd = random.Random(21)
+    for r, y in enumerate(range(0, H, 110)):
+        for x in range(-110 if r % 2 else 0, W, 220):
+            c = rnd.randint(50, 64); d.rectangle((x + 5, y + 5, x + 215, y + 105), fill=(c + 20, c - 8, c - 20))
+    for row in range(5):
+        for g in range(6):
+            x = 90 + g * 155; y = 400 + row * 105
+            for k in range(4): d.line((x + k * 24 + rnd.randint(-4, 4), y, x + k * 24 + rnd.randint(-4, 4), y + 72), fill=(205, 196, 180), width=5)
+            d.line((x - 12, y + 60, x + 88, y + 12), fill=(205, 196, 180), width=5)
+    d.text((540, 1080), "साहिल", fill=(222, 212, 196), font=_font(190, "Noto Sans Devanagari:bold"), anchor="mm")
+    return add_glow(img, 540, 800, 520, (34, 24, 10))
+def scene_many_sahils():   # the loop: the sealed room with a line of fading Sahils, one for every night, all dragging one foot
+    img = Image.fromarray(np.full((H, W, 3), (14, 14, 20), np.uint8)); d = ImageDraw.Draw(img)
+    for k in range(4):
+        x = 100 + k * 240; d.rectangle((x, 330, x + 150, 590), fill=(46, 34, 28)); d.pieslice((x, 270, x + 150, 390), 180, 360, fill=(46, 34, 28))
+        for r in range(334, 590, 26): d.line((x, r, x + 150, r), fill=(28, 20, 16), width=3)
+    d.rectangle((0, 900, W, H), fill=(36, 32, 32))
+    for k in range(6):   # far and pale first, near and black last
+        t = k / 5; c = int(88 * (1 - t)); col = (c + 3, c + 5, int(c * 1.25) + 6); x = 940 - 690 * t; s = 0.8 + 1.15 * t; y = 960 + 320 * t
+        hh = 330 * s; d.ellipse((x - 24 * s, y - hh, x + 24 * s, y - hh + 50 * s), fill=col)
+        d.polygon([(x - 36 * s, y - hh + 54 * s), (x + 36 * s, y - hh + 54 * s), (x + 34 * s, y - hh * 0.42), (x - 34 * s, y - hh * 0.42)], fill=col)
+        d.line((x - 12 * s, y - hh * 0.44, x - 24 * s, y), fill=col, width=int(26 * s))
+        d.line((x + 12 * s, y - hh * 0.44, x + 72 * s, y - 4 * s), fill=col, width=int(26 * s))   # the dragged leg trails behind
+        for sx in (-1, 1): d.line((x + sx * 34 * s, y - hh + 62 * s, x + sx * 46 * s, y - hh * 0.42), fill=col, width=int(15 * s))
+    return add_glow(img, 780, 860, 330, (22, 30, 46))
+def scene_mouth_shut():   # close-up: Sahil in the light from the floor crack, wide eyes, both hands clamped over his mouth
+    img = Image.fromarray(np.full((H, W, 3), (9, 8, 10), np.uint8)); d = ImageDraw.Draw(img)
+    skin, dark = (112, 80, 58), (74, 50, 36)
+    d.polygon([(180, 1420), (320, 1150), (760, 1150), (900, 1420), (900, H), (180, H)], fill=(24, 26, 34))
+    d.rectangle((460, 1010, 620, 1190), fill=dark)
+    d.ellipse((330, 440, 750, 1100), fill=skin); d.pieslice((305, 390, 775, 920), 180, 360, fill=(6, 5, 6)); d.ellipse((345, 580, 735, 760), fill=skin)   # face and hair
+    for sx in (-1, 1):
+        ex = 540 + sx * 95
+        d.line((ex - 55, 672 - sx * 12, ex + 55, 672 + sx * 12), fill=(10, 8, 8), width=13)
+        d.ellipse((ex - 50, 700, ex + 50, 768), fill=(226, 220, 208)); d.ellipse((ex - 17, 716, ex + 17, 750), fill=(8, 6, 6))
+    d.polygon([(540, 760), (512, 850), (568, 850)], fill=dark)
+    for sx, base in ((-1, (134, 98, 72)), (1, (124, 90, 66))):   # palms from both sides, fingers across the mouth
+        d.line((540 + sx * 330, 1330, 540 + sx * 185, 985), fill=(24, 26, 34), width=120)
+        d.ellipse((540 + sx * 175 - 85, 870, 540 + sx * 175 + 85, 1060), fill=base)
+        for k in range(4):
+            y = 876 + k * 44; x0, x1 = sorted((540 + sx * 170, 540 - sx * (40 - k * 8)))
+            d.rounded_rectangle((x0, y, x1, y + 40), radius=20, fill=base, outline=dark, width=3)
+    return add_glow(img, 540, 1000, 420, (50, 32, 10))
+def scene_bed_after(): return bedroom(sit=True)   # back in his own bed, the crack gone dark
+def scene_mother_door():   # the bedroom door open on a dim lit corridor: Sahil's mother in a saree in the doorway, Sahil in front
+    img = Image.fromarray(np.full((H, W, 3), (13, 11, 15), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, W, 260), fill=(22, 18, 16)); d.rectangle((0, 1240, W, H), fill=(10, 8, 9))
+    for x in range(40, W, 150): d.rectangle((x, 0, x + 40, 260), fill=(32, 24, 18))
+    d.rectangle((460, 420, 900, 1240), fill=(44, 30, 20)); d.rectangle((490, 450, 870, 1240), fill=(150, 104, 54))   # frame, lit corridor
+    d.polygon([(870, 450), (1010, 400), (1010, 1300), (870, 1240)], fill=(34, 24, 17)); d.ellipse((980, 850, 1000, 872), fill=(120, 96, 50))   # open door leaf
+    d.polygon([(490, 1240), (870, 1240), (980, 1420), (300, 1420)], fill=(40, 28, 18))
+    woman(d, 680, 1240, 1.75, (40, 14, 20)); person(d, 240, 1320, 1.9, 1, 0, col=(3, 3, 4))
+    return add_glow(img, 680, 800, 300, (50, 32, 12))
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 # ---------- नालंदा: जो एक रात में नहीं मिटा (Bharat reel 24); Thai keys ----------
@@ -3591,7 +3654,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ア": scene_haveli_night, "イ": scene_bed_night, "ウ": scene_haveli_dawn, "エ": scene_raghu, "オ": scene_ceiling,
           "カ": scene_pillow, "キ": scene_bed_sit,
           "ク": scene_wall_crack, "ケ": scene_hidden_stairs, "コ": scene_dust_prints, "サ": scene_stair_climb, "シ": scene_upper_room,
-          "ス": scene_look_down}   # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
+          "ス": scene_look_down,
+          "セ": scene_stairs_gone, "ソ": scene_tally, "タ": scene_many_sahils, "チ": scene_mouth_shut, "ツ": scene_bed_after, "テ": scene_mother_door}   # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -3727,6 +3791,7 @@ def draw_frame(tm, f):
             for k2 in range(3): d.ellipse((bx - 8, by - hgt + 60 + k2 * 80, bx + 8, by - hgt + 76 + k2 * 80), fill=(150, 120, 60))
     if key == "ζ": lamp = (660, 720, 160, False)
     if key == "サ": lamp = (700, 600, 260)   # Sahil's lantern on the stairs (Dastak Series 9 Part 2)
+    if key == "セ": lamp = (880, 1190, 330)   # lantern on the floor (Series 9 Part 3)
     if key in "ΞΣԶ": lamp = (540, 840, 300, False)
     if key in "ΨΩ": lamp = (560, 800, 280, False)
     if key == "π": lamp = (560, 860, 260, False)
@@ -3747,7 +3812,7 @@ def draw_frame(tm, f):
         for k2 in range(4): d.rounded_rectangle((hx - 92 + k2 * 48, tip - 10, hx - 60 + k2 * 48, tip + 50 - abs(k2 - 1.5) * 10), radius=14, fill=c)   # fingers towards us
         if a2 > 0.45: d.rounded_rectangle((hx - 34, tip - 96, hx + 34, tip - 28), radius=14, fill=(150, 150, 146), outline=(105, 105, 100), width=5)
     if key == "と": img = smoke_figures(img, prog)   # the two figures rise into the smoke and fade
-    if key in "QZcexpΔΠԴԶけこせ":
+    if key in "QZcexpΔΠԴԶけこせテ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "შ":
