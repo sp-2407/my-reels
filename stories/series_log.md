@@ -258,7 +258,14 @@ Characters: Sahil (moved into an old Jaipur haveli with his mother, main), Sahil
 - Monday 28 Dec note: watch time is the best yet (Series 8 Parts 1/3: 13.0 s / 11.5 s), but views fell from ~100-130 to 17-30 since
   23 Dec and shares have been 0 for 2 weeks. Shubham approved adding a share line to every caption from reel 27 (see STORY_GUIDE.md rule 8). Check shares/views next Monday.
 
-## Next run: Series 9 Part 3 FINAL (हवेली की तीसरी मंज़िल). Keep the intro on unless Shubham says otherwise.
+- Part 3 FINAL (scheduled 29 Dec 2026, 8:30 PM via Buffer, reels/reel_27.mp4, stories/part27.json; intro on; 57.4 s; first Dastak reel
+  with the Sarvam voice, Ratan v4-pro): the stairs are gone, a brick wall has hundreds of tally marks and "साहिल" in his own handwriting.
+  The night walker was Sahil himself; the voice was the trap that lured the sleeping Sahil up each night. At 2:40 he covers his mouth, stays
+  silent, and wakes in bed. Twist: his mother knocks, because someone upstairs is calling her in her own voice. SERIES 9 COMPLETE.
+- Toolkit note: Part 3 katakana keys "セ" stairs gone / brick wall, "ソ" tally marks, "タ" line of Sahils, "チ" hands over mouth, "ツ" bed after,
+  "テ" mother at the door. Free katakana keys start at "ト". Sarvam takes vary in length: aim for about 650 characters.
+
+## Next run: start a NEW series (Series 10) from the ideas below or a better original idea. Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
