@@ -133,6 +133,12 @@ Next reel type: look at the last entry below and pick the other type.
   First Bharat reel with the Sarvam voice (56 s at pace 1.08; Sarvam's length varies by ~2 s between renders, so aim for 57 s). Subtitle overlap at short gaps fixed.
   New scenes அ (bundles), ஆ (court), இ (mango), ஈ (sharing), உ (back gate), ஊ (Jara), எ (joining), ஏ (return), ஐ (prison), ஒ (three guests); Tamil keys.
 
+- Reel 26 — इतिहास — ज़ावर का रहस्य: ज़िंक की भट्टियाँ (Zawar, near Udaipur; old walls built of used clay retorts; downward distillation of zinc vapour; excavated
+  blocks of seven furnaces x 36 = 252 retorts, c. 14th century; British patent 1738 (William Champion; Chemistry World says 1742); mines shut by 1812 per The Week, amid
+  famine and unrest; ASM International landmark 1988 in the caption). Checked through web search summaries only (Craddock's work, Chemistry World, The Week), sites were blocked.
+  Status: approved 30 Dec 2026, scheduled in Buffer for 30 Dec 2026, 7:00 PM IST. Sarvam voice, 57.6 s at pace 1.07 (702 characters).
+  New scenes అ (retort wall), ఆ (valley), ఇ (retort), ఈ (vapour), ఉ (furnace cut-away; "drip": true starts the metal), ఊ (seven furnaces), ఎ (1738), ఏ (cold furnaces), ఐ (today); Telugu keys.
+
 ## Next mythology part: जरासंध, भाग 2 — the duel with Bhima (Sabha Parva). Check how he dies: the Critical Edition and Ganguli differ from the popular "torn in two halves" story; say "लोकप्रिय कथा" for that version.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
@@ -160,4 +166,4 @@ Next reel type: look at the last entry below and pick the other type.
 9. ~~कैलाश मंदिर, एलोरा~~ — done (reel 02).
 10. ~~रानी की वाव~~ — done (reel 06).
 11. ~~दिल्ली का लौह स्तंभ~~ — done (reel 20).
-All history ideas are done: add new ones (e.g. चोल नौसेना, हम्पी के संगीत स्तंभ, ज़ावर की जस्ता खदानें, मुज़िरिस बंदरगाह) after checking facts.
+All history ideas are done: add new ones (e.g. चोल नौसेना, हम्पी के संगीत स्तंभ, मुज़िरिस बंदरगाह) after checking facts.
