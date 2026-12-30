@@ -267,7 +267,7 @@ Characters: Sahil (moved into an old Jaipur haveli with his mother, main), Sahil
 
 ## Series 10: पाँचवीं थाली (The Fifth Plate) — 3 parts
 Characters: Deepak (food delivery boy, red jacket, main), Kishor ji (owner of the dhaba he delivers for), the four boys in red jackets.
-- Part 1 (AWAITING APPROVAL 30 Dec 2026, reels/reel_28.mp4, stories/part28.json; intro on; 58.8 s; Sarvam Ratan, line pace 1.1):
+- Part 1 (scheduled 30 Dec 2026, 8:30 PM via Buffer, reels/reel_28.mp4, stories/part28.json; intro on; 58.8 s; Sarvam Ratan, line pace 1.1):
   A house locked for 8 years orders food every night at 12. The slip: knock 3 times, never look back. Deepak leaves four thalis; behind him
   the lock opens. Morning: plates washed, same rusty lock. Kishor ji: take double money, don't ask questions. Through the keyhole Deepak sees
   four boys in red jackets just like his, and an empty fifth plate. On 30 Dec the order is for five; the fifth slip says "दीपक".
@@ -277,7 +277,7 @@ Characters: Deepak (food delivery boy, red jacket, main), Kishor ji (owner of th
   "ノ" Kishor ji with money, "ハ" keyhole peek, "ヒ" four boys, "フ" empty fifth plate, "ヘ" five thalis on the counter, "ホ" name slip.
   Helpers courier(), thali(), padlock(), old_door(), dhaba_counter(). Free katakana keys start at "マ".
 
-## Next run: Series 10 Part 2 (if Part 1 was approved). Keep the intro on unless Shubham says otherwise.
+## Next run: Series 10 Part 2 (31 Dec midnight). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
