@@ -265,7 +265,19 @@ Characters: Sahil (moved into an old Jaipur haveli with his mother, main), Sahil
 - Toolkit note: Part 3 katakana keys "セ" stairs gone / brick wall, "ソ" tally marks, "タ" line of Sahils, "チ" hands over mouth, "ツ" bed after,
   "テ" mother at the door. Free katakana keys start at "ト". Sarvam takes vary in length: aim for about 650 characters.
 
-## Next run: start a NEW series (Series 10) from the ideas below or a better original idea. Keep the intro on unless Shubham says otherwise.
+## Series 10: पाँचवीं थाली (The Fifth Plate) — 3 parts
+Characters: Deepak (food delivery boy, red jacket, main), Kishor ji (owner of the dhaba he delivers for), the four boys in red jackets.
+- Part 1 (AWAITING APPROVAL 30 Dec 2026, reels/reel_28.mp4, stories/part28.json; intro on; 58.8 s; Sarvam Ratan, line pace 1.1):
+  A house locked for 8 years orders food every night at 12. The slip: knock 3 times, never look back. Deepak leaves four thalis; behind him
+  the lock opens. Morning: plates washed, same rusty lock. Kishor ji: take double money, don't ask questions. Through the keyhole Deepak sees
+  four boys in red jackets just like his, and an empty fifth plate. On 30 Dec the order is for five; the fifth slip says "दीपक".
+  Twist plan (no protector ghost): the four are earlier delivery boys; Kishor ji himself sends one boy each time to keep his dhaba running.
+  Clues: double money, "don't ask", 8 years. Part 2 = 31 Dec midnight; Part 3 = Deepak turns it back on Kishor ji, state the twist plainly.
+- Toolkit note: katakana keys "ト" locked house, "ナ" at the door (knock shake), "ニ" order slip, "ヌ" door ajar behind Deepak, "ネ" washed plates,
+  "ノ" Kishor ji with money, "ハ" keyhole peek, "ヒ" four boys, "フ" empty fifth plate, "ヘ" five thalis on the counter, "ホ" name slip.
+  Helpers courier(), thali(), padlock(), old_door(), dhaba_counter(). Free katakana keys start at "マ".
+
+## Next run: Series 10 Part 2 (if Part 1 was approved). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
