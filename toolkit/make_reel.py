@@ -3843,6 +3843,88 @@ def scene_js_guests():   # dusk: three disguised guests before the great gate of
         person(d, x, G, s, 1, 0, S); d.ellipse((x - 13 * s, G - 352 * s, x + 13 * s, G - 322 * s), fill=S)
     d.polygon([(780 - 92, G - 440), (780 + 92, G - 440), (780 + 62, G - 210), (780 - 62, G - 210)], fill=S)   # broad shoulders
     return img
+# ---------- ज़ावर की जस्ता भट्टियाँ (Bharat reel 26); Telugu keys ----------
+def retort(d, x, y, s=1.0, col=(176, 96, 58), dk=(110, 54, 32), up=False, hole=True):   # clay retort: fat body, thin neck; (x, y) = body centre, neck points down (or up)
+    k = -1 if up else 1
+    ys = sorted((y + k * 80 * s, y + k * 250 * s)); d.rectangle((x - 13 * s, ys[0], x + 13 * s, ys[1]), fill=dk)   # neck
+    ys = sorted((y + k * 60 * s, y + k * 130 * s)); d.polygon([(x - 50 * s, y + k * 60 * s), (x + 50 * s, y + k * 60 * s), (x + 13 * s, y + k * 135 * s), (x - 13 * s, y + k * 135 * s)], fill=col)
+    d.rounded_rectangle((x - 58 * s, y - 130 * s, x + 58 * s, y + 95 * s), radius=int(52 * s), fill=col)
+    d.line((x - 32 * s, y - 80 * s, x - 32 * s, y + 50 * s), fill=tuple(min(255, c + 34) for c in col), width=int(9 * s) + 1)
+def retort_wall(d, x0, y0, x1, y1, r=44, mud=(92, 58, 40)):   # a wall of used retorts laid on their sides, round ends facing out
+    d.rectangle((x0, y0, x1, y1), fill=mud); rng = random.Random(7); row = 0; y = y0 + r + 6
+    while y < y1 - r * 0.5:
+        x = x0 + r + 6 + (r if row % 2 else 0)
+        while x < x1 - r * 0.6:
+            q = rng.randint(-14, 14); c = (168 + q, 94 + q, 60 + q // 2)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=c, outline=(66, 36, 24), width=5)
+            d.ellipse((x - r * 0.45, y - r * 0.45, x + r * 0.45, y + r * 0.45), fill=(36, 20, 14)); x += 2 * r + 8
+        y += 2 * r - 2; row += 1
+def aravalli(d, G, col, h=300, seed=3):   # old rounded hills
+    rng = random.Random(seed); ph = [rng.random() * 6 for _ in range(3)]
+    d.polygon([(0, H)] + [(x, G - h * (0.55 + 0.28 * math.sin(x / 170 + ph[0]) + 0.17 * math.sin(x / 71 + ph[1]))) for x in range(0, W + 20, 20)] + [(W, H)], fill=col)
+def scene_zw_wall():   # golden light on an old village wall made of clay retorts, a woman walking past
+    img = sky((236, 160, 88), (120, 60, 40), stars=0); d = ImageDraw.Draw(img); aravalli(d, 800, (130, 70, 50), 260)
+    G = 1290; d.rectangle((0, G, W, H), fill=(58, 34, 26)); retort_wall(d, 0, 560, 780, G); d.rectangle((0, 536, 800, 572), fill=(66, 38, 26))
+    woman(d, 910, G + 50, 1.25, (24, 12, 10)); return add_glow(img, 900, 560, 200, (90, 56, 20))
+def scene_zw_valley():   # Zawar: a small settlement and river in the Aravalli hills
+    img = sky((240, 176, 110), (190, 110, 70), stars=0); img = add_glow(img, 780, 620, 170, (100, 70, 30)); d = ImageDraw.Draw(img)
+    d.ellipse((725, 565, 835, 675), fill=(255, 232, 180)); aravalli(d, 1000, (160, 92, 66), 330, 3); aravalli(d, 1130, (112, 62, 46), 300, 8); aravalli(d, 1230, (70, 40, 30), 200, 5)
+    d.rectangle((0, 1230, W, H), fill=(44, 26, 20)); d.polygon([(600, 1200), (660, 1200), (860, 1500), (700, H), (200, H), (560, 1500)], fill=(190, 140, 100))   # the river Tiri
+    for x, w in ((120, 150), (300, 120), (880, 150), (1010, 120)): hut(d, x, 1270, w, (22, 12, 10))
+    tree(d, 440, 1280, 380, (22, 12, 10)); return img
+def scene_zw_retort():   # close-up: one retort standing in lamplight, others behind it
+    img = sky((56, 34, 26), (18, 10, 8), stars=0); img = add_glow(img, 540, 860, 330, (110, 66, 26)); d = ImageDraw.Draw(img)
+    for x in (170, 910): retort(d, x, 850, 1.25, (112, 60, 38), (70, 36, 24))
+    retort(d, 540, 780, 1.95); d.rectangle((0, 1270, W, H), fill=(26, 14, 10)); return img
+def scene_zw_vapour():   # an open pot on a roaring fire: the metal escapes as bluish-white smoke (drawn per frame)
+    img = sky((40, 22, 20), (14, 6, 6), stars=0); img = add_glow(img, 540, 1150, 330, (170, 74, 20)); d = ImageDraw.Draw(img)
+    d.rectangle((0, 1290, W, H), fill=(18, 8, 6)); rng = random.Random(4)
+    for k in range(34):
+        x = 300 + k * 15; h = rng.randint(90, 230); d.polygon([(x - 26, 1290), (x + rng.randint(-14, 14), 1290 - h), (x + 26, 1290)], fill=rng.choice([(250, 150, 40), (236, 92, 24), (255, 206, 90)]))
+    d.polygon([(390, 930), (690, 930), (640, 1160), (440, 1160)], fill=(120, 62, 40)); d.ellipse((390, 895, 690, 965), fill=(255, 170, 80)); d.ellipse((390, 895, 690, 965), outline=(80, 40, 26), width=10)
+    return img
+ZW_X = (250, 540, 830)
+def scene_zw_furnace():   # cut-away furnace: fire chamber above, perforated plate, cool chamber with collecting pots below
+    img = sky((50, 30, 26), (22, 14, 12), stars=0); d = ImageDraw.Draw(img); B = (124, 66, 44)
+    d.polygon([(90, 1310), (90, 560), (200, 450), (880, 450), (990, 560), (990, 1310)], fill=B); d.rectangle((140, 540, 940, 900), fill=(150, 48, 14)); d.rectangle((140, 950, 940, 1290), fill=(26, 40, 58))
+    rng = random.Random(9)
+    for k in range(46):
+        x = rng.randint(165, 915); h = rng.randint(90, 280); d.polygon([(x - 24, 900), (x, 900 - h), (x + 24, 900)], fill=rng.choice([(250, 140, 36), (228, 84, 20), (255, 196, 80)]))
+    d.rectangle((140, 900, 940, 950), fill=(84, 44, 30))   # perforated plate
+    for x in ZW_X:
+        retort(d, x, 760, 1.25, (190, 106, 66), (140, 76, 50))
+        d.polygon([(x - 62, 1200), (x + 62, 1200), (x + 44, 1286), (x - 44, 1286)], fill=(150, 84, 54))
+    return img
+def scene_zw_block():   # a bank of seven furnaces glowing at night, smelters at work, smoke over the hills
+    img = sky((22, 20, 44), (30, 16, 18), stars=150); d = ImageDraw.Draw(img); aravalli(d, 940, (18, 14, 26), 300, 8); G = 1240
+    d.rectangle((0, G, W, H), fill=(18, 10, 10))
+    for k in range(7):
+        x = 85 + k * 152; img = add_glow(img, x, G - 190, 90, (190, 84, 24)); d = ImageDraw.Draw(img)
+        d.polygon([(x - 70, G), (x - 62, G - 230), (x + 62, G - 230), (x + 70, G)], fill=(92, 48, 34))
+        for r in range(3):
+            for c in range(3): cx, cy = x - 36 + c * 36, G - 196 + r * 38; d.ellipse((cx - 13, cy - 13, cx + 13, cy + 13), fill=(255, 176, 70))
+        d.rectangle((x - 40, G - 70, x + 40, G - 6), fill=(24, 14, 14))
+    for x, a in ((210, 1), (560, 0), (880, 1)): person(d, x, G + 60, 0.72, 1 if x < 600 else -1, 0.2, (6, 4, 4), arm_up=bool(a))
+    return img
+def scene_zw_patent():   # 18th-c. Britain: a sealed document dated 1738 on a desk, a window on brick cones and grey sky
+    img = sky((70, 78, 92), (40, 36, 36), stars=0); d = ImageDraw.Draw(img); d.rectangle((0, 0, W, 1060), fill=(44, 34, 32)); d.rectangle((590, 470, 970, 900), fill=(140, 152, 166))
+    for x, h in ((690, 250), (850, 320)): d.polygon([(x - 80, 900), (x - 22, 900 - h), (x + 22, 900 - h), (x + 80, 900)], fill=(84, 66, 64))
+    d.line((780, 470, 780, 900), fill=(30, 22, 20), width=14); d.line((590, 680, 970, 680), fill=(30, 22, 20), width=14); d.rectangle((590, 470, 970, 900), outline=(30, 22, 20), width=20)
+    d.rectangle((0, 1060, W, H), fill=(74, 44, 30)); d.polygon([(130, 640), (540, 610), (570, 1230), (150, 1260)], fill=(232, 212, 170))
+    d.text((345, 770), "1738", fill=(70, 40, 24), font=_font(120), anchor="mm")
+    for k in range(6): d.line((200, 880 + k * 40, 500 - (k % 3) * 40, 872 + k * 40), fill=(150, 120, 86), width=6)
+    d.ellipse((430, 1110, 520, 1200), fill=(160, 34, 28)); d.ellipse((450, 1130, 500, 1180), outline=(110, 18, 16), width=6); return img
+def scene_zw_cold():   # c. 1812: cold broken furnaces under a pale sky, a few people walking away
+    img = sky((150, 130, 122), (92, 72, 66), stars=0); d = ImageDraw.Draw(img); aravalli(d, 940, (112, 92, 86), 300, 8); G = 1250; d.rectangle((0, G, W, H), fill=(62, 46, 40))
+    for k, x in enumerate((90, 260, 430)):
+        h = (230, 150, 190)[k]; d.polygon([(x - 74, G), (x - 62, G - h), (x - 10, G - h + 50), (x + 30, G - h - 10), (x + 62, G - h + 40), (x + 74, G)], fill=(82, 54, 44)); d.rectangle((x - 40, G - 70, x + 40, G - 6), fill=(30, 22, 20))
+    branch(d, 950, G, math.pi / 2, 170, 26, 6, (40, 28, 26))
+    for x, s in ((600, 0.85), (710, 0.75), (800, 0.62)): person(d, x, G + 50, s, 1, 0.4, (28, 20, 18)); d.ellipse((x - 34 * s, G + 50 - 385 * s, x + 34 * s, G + 50 - 325 * s), fill=(28, 20, 18))
+    return img
+def scene_zw_today():   # today: morning light, a visitor lays a hand on the retort wall
+    img = sky((150, 196, 226), (236, 214, 176), stars=0); d = ImageDraw.Draw(img); aravalli(d, 860, (136, 122, 92), 280, 5); G = 1290; d.rectangle((0, G, W, H), fill=(84, 58, 40))
+    retort_wall(d, 360, 480, W, G, 54, (128, 84, 58)); person(d, 230, G + 50, 1.75, 1, 0, (34, 24, 24)); d.line((285, G - 400, 400, G - 440), fill=(34, 24, 24), width=28)
+    return img
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
           "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
@@ -3900,6 +3982,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "อ": scene_dharmasvamin, "ฮ": scene_rahula, "ฬ": scene_ruins_today,   # Nalanda (Bharat reel 24); Thai keys
           "அ": scene_js_bundles, "ஆ": scene_js_court, "இ": scene_js_mango, "ஈ": scene_js_share, "உ": scene_js_gate,
           "ஊ": scene_js_jara, "எ": scene_js_join, "ஏ": scene_js_return, "ஐ": scene_js_prison, "ஒ": scene_js_guests,   # Jarasandha (Bharat reel 25); Tamil keys
+          "అ": scene_zw_wall, "ఆ": scene_zw_valley, "ఇ": scene_zw_retort, "ఈ": scene_zw_vapour, "ఉ": scene_zw_furnace,
+          "ఊ": scene_zw_block, "ఎ": scene_zw_patent, "ఏ": scene_zw_cold, "ఐ": scene_zw_today,   # Zawar zinc (Bharat reel 26); Telugu keys
           "ア": scene_haveli_night, "イ": scene_bed_night, "ウ": scene_haveli_dawn, "エ": scene_raghu, "オ": scene_ceiling,
           "カ": scene_pillow, "キ": scene_bed_sit,
           "ク": scene_wall_crack, "ケ": scene_hidden_stairs, "コ": scene_dust_prints, "サ": scene_stair_climb, "シ": scene_upper_room,
@@ -3957,6 +4041,24 @@ def draw_frame(tm, f):
     if key == "W":   # Ramu with his lantern on the left; the bride glows faintly red on the right
         lx, ly = person(ImageDraw.Draw(img := img.copy()), 230, 1520, 1.25, 1, 0); lamp = (lx, ly, 300)
     if key == "E": lamp = (655, 1340, 330)
+    if key == "ఈ":   # zinc vapour streams up out of the open pot and is lost
+        m = Image.new("L", (W, H)); dm = ImageDraw.Draw(m)
+        for q in range(14):
+            u = (q / 14 + local * 0.28) % 1; x = 540 + math.sin(q * 2.1 + u * 5) * (40 + 170 * u); r = 34 + 80 * u
+            dm.ellipse((x - r, 910 - 480 * u - r, x + r, 910 - 480 * u + r), fill=int(190 * (1 - u)))
+        mm = np.asarray(m.filter(ImageFilter.GaussianBlur(20)), np.float32)[..., None] / 255
+        img = Image.fromarray((np.asarray(img, np.float32) * (1 - mm) + np.array([190, 214, 240]) * mm).astype(np.uint8)); lamp = (540, 1180, 330, False)
+    if key == "ఉ":   # vapour travels down the neck; in the cool chamber it drips as bright metal and fills the pots
+        d = ImageDraw.Draw(img := img.copy()); later = any(l["scene"] == "ఉ" and l.get("drip") and tm >= timings[i][0] for i, l in enumerate(LINES))
+        if later:
+            t0 = next(timings[i][0] for i, l in enumerate(LINES) if l.get("drip")); lv = min(1, (tm - t0) / 5)
+            for x in ZW_X:
+                for q in range(4):
+                    u = (q / 4 + tm * 0.55) % 1; d.ellipse((x - 9, 850 + 220 * u - 9, x + 9, 850 + 220 * u + 9), fill=(200, 222, 246))
+                    y = 1075 + 125 * u ** 1.6; d.ellipse((x - 9, y - 15, x + 9, y + 11), fill=(236, 242, 250))
+                yy = 1280 - 74 * lv; hw = 46 + 14 * lv; d.polygon([(x - hw, yy), (x + hw, yy), (x + 42, 1280), (x - 42, 1280)], fill=(208, 218, 230))
+        lamp = (540, 740, 300, False)
+    if key == "ఊ": lamp = (540, 1060, 300, False)
     if key == "w": lamp = (600, 990, 300)
     if key == "T": lamp = (860, 1160, 300)
     if key == "J": lamp = (510, 1290, 160)
