@@ -277,7 +277,16 @@ Characters: Deepak (food delivery boy, red jacket, main), Kishor ji (owner of th
   "ノ" Kishor ji with money, "ハ" keyhole peek, "ヒ" four boys, "フ" empty fifth plate, "ヘ" five thalis on the counter, "ホ" name slip.
   Helpers courier(), thali(), padlock(), old_door(), dhaba_counter(). Free katakana keys start at "マ".
 
-## Next run: Series 10 Part 2 (31 Dec midnight). Keep the intro on unless Shubham says otherwise.
+- Part 2 (made 31 Dec 2026, AWAITING APPROVAL, reels/reel_29.mp4, stories/part29.json; intro on; 56.1 s; Sarvam Ratan, line pace 1.15):
+  31 Dec, 11:45 pm: Deepak leaves five thalis and knocks; three knocks answer from inside, the lock falls, the door opens. Four red jackets
+  hang on the wall, each dated 31 Dec (2018, 2020, 2022, 2024); the empty fifth nail has today's date. A photo shows the same four boys with
+  Kishor ji. At 12 the door shuts; Deepak calls Kishor ji and the phone rings right outside: "हर दो साल में एक थाली बढ़ानी पड़ती है।"
+  Four figures stand behind Deepak. Part 3: why a plate every two years, the four boys turn on Kishor ji, state the twist plainly.
+- Toolkit note: katakana keys "マ" New Year scooter ride, "ミ" door with five thalis, "ム" knock from inside, "メ" jackets, "モ" jacket dates,
+  "ヤ" photo, "ユ" midnight, "ヨ" phone call, "ラ" Kishor ji locks the door, "リ" four behind Deepak. Free katakana keys: "ル" onwards.
+  RENDER_JOBS=3 before make_reel.py draws frames in parallel; DURATION is printed before the render starts.
+
+## Next run: Series 10 Part 3 FINAL (if Part 2 was approved). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
