@@ -3925,6 +3925,105 @@ def scene_zw_today():   # today: morning light, a visitor lays a hand on the ret
     img = sky((150, 196, 226), (236, 214, 176), stars=0); d = ImageDraw.Draw(img); aravalli(d, 860, (136, 122, 92), 280, 5); G = 1290; d.rectangle((0, G, W, H), fill=(84, 58, 40))
     retort_wall(d, 360, 480, W, G, 54, (128, 84, 58)); person(d, 230, G + 50, 1.75, 1, 0, (34, 24, 24)); d.line((285, G - 400, 400, G - 440), fill=(34, 24, 24), width=28)
     return img
+# ---------- जरासंध, भाग 2 (Bharat reel 27); Tamil keys ----------
+def fighter(d, P, s, col, w=46):   # jointed figure: P = dict of points head, neck, hip, and limb chains (lists of points)
+    d.ellipse((P["head"][0] - 34 * s, P["head"][1] - 40 * s, P["head"][0] + 34 * s, P["head"][1] + 40 * s), fill=col)
+    (nx, ny), (hx, hy) = P["neck"], P["hip"]; L = max(1, math.hypot(hx - nx, hy - ny)); ux, uy = -(hy - ny) / L, (hx - nx) / L
+    d.polygon([(nx + ux * 72 * s, ny + uy * 72 * s), (nx - ux * 72 * s, ny - uy * 72 * s), (hx - ux * 44 * s, hy - uy * 44 * s), (hx + ux * 44 * s, hy + uy * 44 * s)], fill=col)
+    d.line((*P["head"], nx, ny), fill=col, width=int(38 * s))
+    for ch in P["limbs"]:
+        d.line(ch, fill=col, width=int(w * s), joint="curve")
+        for (x, y) in ch: r = w * s / 2; d.ellipse((x - r, y - r, x + r, y + r), fill=col)
+def scene_jd_seam():   # Jarasandha, a giant silhouette with a glowing seam where Jara joined the two halves
+    img = sky((70, 34, 40), (20, 10, 16), stars=60); img = add_glow(img, 540, 850, 430, (130, 62, 26)); d = ImageDraw.Draw(img); G = 1330; S = (12, 6, 9)
+    d.rectangle((0, G, W, H), fill=S)
+    fighter(d, {"head": (540, 560), "neck": (540, 650), "hip": (540, 960), "limbs": [[(425, 670), (350, 830), (400, 970)], [(655, 670), (730, 830), (680, 970)],
+        [(490, 960), (460, 1140), (440, G)], [(590, 960), (620, 1140), (640, G)]]}, 1.7, S)
+    crown(d, 540, 500, 2.0)
+    pts = [(540 + (7 if k % 2 else -7), 520 + k * 30) for k in range(17)]
+    g = Image.new("RGB", (W, H)); ImageDraw.Draw(g).line(pts, fill=(255, 150, 50), width=26); g = g.filter(ImageFilter.GaussianBlur(16))
+    img = Image.fromarray(np.clip(np.asarray(img, np.int16) + np.asarray(g, np.int16), 0, 255).astype(np.uint8))
+    ImageDraw.Draw(img).line(pts, fill=(255, 226, 150), width=7); return img
+def guest(d, x, G, s, S, k=1, up=False, broad=False):
+    person(d, x, G, s, k, 0, S, arm_up=up); d.ellipse((x - 13 * s, G - 352 * s, x + 13 * s, G - 322 * s), fill=S)
+    if broad: d.polygon([(x - 58 * s, G - 275 * s), (x + 58 * s, G - 275 * s), (x + 40 * s, G - 130 * s), (x - 40 * s, G - 130 * s)], fill=S)
+def jd_king(d, x, G, s, S, k=-1, up=False):
+    guest(d, x, G, s, S, k, up, True); d.ellipse((x - 20 * s, G - 354 * s, x + 20 * s, G - 320 * s), fill=S); crown(d, x, G - 330 * s, s)
+def scene_jd_demand():   # the three guests on the left, Krishna speaking; Jarasandha before his throne
+    img = js_hall(); d = ImageDraw.Draw(img); S = (14, 7, 6); G = 1300
+    d.rounded_rectangle((760, 760, 960, G), radius=70, fill=(34, 15, 11)); jd_king(d, 850, G, 1.6, S)
+    guest(d, 170, G, 1.45, S, broad=True); guest(d, 330, G, 1.25, S); guest(d, 500, G, 1.3, S, up=True)
+    d.line((540, G - 340, 640, G - 390), fill=S, width=22); return img
+def scene_jd_choice():   # Jarasandha points at Bhima, who stands in the light
+    img = js_hall((90, 50, 20)); img = add_glow(img, 350, 950, 260, (150, 96, 34)); d = ImageDraw.Draw(img); S = (14, 7, 6); G = 1300
+    guest(d, 130, G, 1.05, (30, 15, 11)); guest(d, 560, G, 1.05, (30, 15, 11)); guest(d, 350, G, 1.75, S, broad=True)
+    jd_king(d, 860, G, 1.7, S); d.line((800, G - 445, 620, G - 480), fill=S, width=34); d.line((620, G - 480, 570, G - 484), fill=S, width=14); return img
+def scene_jd_son():   # Jarasandha gives his son Sahadeva the crown
+    img = js_hall((150, 92, 34)); img = add_glow(img, 400, 800, 110, (170, 110, 30)); d = ImageDraw.Draw(img); S = (14, 7, 6); G = 1300
+    d.rounded_rectangle((290, 830, 510, G), radius=80, fill=(40, 18, 12)); person(d, 400, G, 1.15, 1, 0, S)
+    guest(d, 730, G, 1.6, S, -1, broad=True)
+    for y in (0, 34): d.line((680, G - 420 + y, 450, G - 455), fill=S, width=26)
+    crown(d, 400, G - 420, 1.9); return img
+def jd_arena(img, G):
+    d = ImageDraw.Draw(img); d.rectangle((0, G, W, H), fill=(26, 13, 10))
+    for x in range(-20, W + 40, 62): h = 150 + 26 * math.sin(x * 1.7); d.ellipse((x - 20, G - h - 40, x + 20, G - h), fill=(44, 21, 16)); d.rectangle((x - 30, G - h, x + 30, G), fill=(44, 21, 16))   # the watching crowd
+    d.rectangle((0, G - 60, W, G), fill=(30, 15, 11)); return d
+def scene_jd_wrestle():   # the grapple, half day and half night, thirteen marks above
+    a = np.asarray(sky((226, 140, 60), (130, 60, 30), stars=0), np.float32); b = np.asarray(sky((30, 34, 78), (24, 16, 36)), np.float32)
+    m = (1 / (1 + np.exp(-(np.arange(W) - 540) / 60.0)))[None, :, None]; img = Image.fromarray((a * (1 - m) + b * m).astype(np.uint8))
+    img = add_glow(img, 200, 640, 130, (120, 90, 30)); d = ImageDraw.Draw(img); d.ellipse((135, 575, 265, 705), fill=(255, 220, 130)); img = moon(img, 880, 640, 58)
+    G = 1290; d = jd_arena(img, G); S = (10, 5, 6)
+    for k in range(13): x = 120 + k * 70; d.ellipse((x - 17, 443, x + 17, 477), fill=(255, 206, 96))
+    fighter(d, {"head": (455, 745), "neck": (420, 820), "hip": (330, 1020), "limbs": [[(450, 830), (560, 800), (660, 850)], [(400, 850), (520, 930), (640, 920)],
+        [(350, 1020), (440, 1130), (400, G)], [(310, 1020), (230, 1150), (150, G)]]}, 1.35, S)
+    fighter(d, {"head": (625, 745), "neck": (660, 820), "hip": (750, 1020), "limbs": [[(630, 830), (520, 800), (420, 850)], [(680, 850), (560, 940), (440, 920)],
+        [(730, 1020), (640, 1130), (680, G)], [(770, 1020), (850, 1150), (930, G)]]}, 1.35, (24, 10, 12)); crown(d, 625, 700, 1.3); return img
+def scene_jd_tired():   # the fourteenth night: Jarasandha stands bent with tiredness, Krishna gives Bhima the hint
+    img = moon(sky((40, 42, 88), (20, 16, 36)), 540, 600, 100); G = 1290; d = jd_arena(img, G); S = (9, 6, 14)
+    fighter(d, {"head": (640, 960), "neck": (700, 960), "hip": (850, 1030), "limbs": [[(700, 980), (720, 1080), (760, 1140)], [(710, 960), (690, 1070), (740, 1150)],
+        [(840, 1030), (760, 1140), (790, G)], [(860, 1030), (910, 1150), (900, G)]]}, 1.25, S); crown(d, 622, 925, 1.2)
+    guest(d, 420, G, 1.6, S, broad=True); guest(d, 180, G, 1.3, S, up=True); d.line((225, G - 340, 320, G - 385), fill=S, width=22)
+    img = add_glow(img, 180, 850, 90, (110, 84, 30)); d = ImageDraw.Draw(img); guest(d, 180, G, 1.3, S, up=True)
+    d.polygon([(186, 846), (214, 800), (222, 846)], fill=(60, 150, 140)); d.ellipse((205, 815, 219, 837), fill=(240, 200, 80)); return img   # peacock feather
+def scene_jd_lift():   # Bhima with raised arms; the whirling figure is drawn per frame
+    img = sky((56, 36, 70), (24, 14, 26)); img = add_glow(img, 540, 720, 400, (130, 62, 26)); G = 1300; d = jd_arena(img, G); S = (10, 5, 7)
+    fighter(d, {"head": (540, 830), "neck": (540, 905), "hip": (540, 1090), "limbs": [[(455, 920), (420, 800), (480, 680)], [(625, 920), (660, 800), (600, 680)],
+        [(510, 1090), (450, 1180), (420, G)], [(570, 1090), (630, 1180), (660, G)]]}, 1.4, S); return img
+def scene_jd_twig():   # folk telling: a hand on each half of a split reed, one half turned the other way
+    img = sky((50, 48, 96), (20, 18, 40)); img = add_glow(img, 540, 850, 340, (120, 84, 30)); d = ImageDraw.Draw(img); S = (9, 7, 14); c, c2 = (232, 204, 110), (150, 118, 52)
+    for k in (-1, 1):
+        X = lambda a: 540 + k * a
+        d.line([(X(560), 1330), (X(330), 1080), (X(215), 930)], fill=S, width=110, joint="curve"); d.ellipse((X(205) - 78, 830, X(205) + 78, 990), fill=S)
+        y0, y1 = (560, 1140) if k < 0 else (600, 1180)
+        d.polygon([(X(150), y0), (X(118), y0 + 30), (X(98), y1), (X(140), y1)], fill=c); d.line((X(120), y0 + 40, X(104), y1 - 6), fill=c2, width=6)
+        for f in range(4): d.rounded_rectangle((min(X(222), X(86)), 842 + f * 36, max(X(222), X(86)), 872 + f * 36), radius=15, fill=S)
+        for t in range(3): yy = (520 - t * 44) if k < 0 else (1220 + t * 44); s = -1 if k < 0 else 1; d.line([(X(120) - 26, yy - s * 20), (X(120), yy + s * 6), (X(120) + 26, yy - s * 20)], fill=(255, 190, 80), width=9)
+    return img
+def scene_jd_free():   # the prison doors stand open; the kings walk out into the morning
+    img = Image.fromarray(np.full((H, W, 3), (30, 22, 26), np.uint8)); d = ImageDraw.Draw(img); G = 1300; S = (12, 8, 9)
+    d.rectangle((250, 620, 830, G), fill=(250, 190, 100)); d.pieslice((250, 430, 830, 810), 180, 360, fill=(250, 190, 100))
+    img = add_glow(img, 540, 900, 400, (110, 66, 24)); d = ImageDraw.Draw(img); d.rectangle((0, G, W, H), fill=S); d.polygon([(250, G), (830, G), (1000, H), (80, H)], fill=(96, 58, 34))
+    for k in (-1, 1):   # open barred leaves
+        for q in range(4): x = 540 + k * (315 + q * 52); d.line((x, 600 - q * 18, x, G + q * 14), fill=S, width=16)
+        for y in (720, 1160): d.line((540 + k * 300, y, 540 + k * 480, y - 20), fill=S, width=18)
+    for x, s in ((400, 0.85), (680, 0.85), (540, 0.95), (330, 1.15), (750, 1.15), (540, 1.35)):
+        person(d, x, G, s, 1 if x > 540 else -1, 0.4, S, arm_up=(s > 1.3)); crown(d, x, G - 330 * s, s)
+    return img
+def scene_jd_car():   # dawn: the three ride away in Jarasandha's own chariot
+    img = sky((236, 156, 84), (150, 70, 46), stars=0); img = add_glow(img, 800, 900, 260, (120, 90, 40)); d = ImageDraw.Draw(img); G = 1290; S = (26, 11, 10)
+    d.polygon([(0, 1130), (180, 1010), (380, 1110), (560, 1030), (800, 1120), (W, 1060), (W, G), (0, G)], fill=(150, 76, 48)); d.rectangle((0, G, W, H), fill=S)
+    for hx, c in ((825, (52, 24, 20)), (785, S)): horse(d, hx, G, 1.0, 1, c)
+    d.line((520, 1140, 760, 1130), fill=S, width=18)
+    for x, s in ((190, 1.05), (320, 0.9), (450, 0.9)): guest(d, x, 1090, s, S, broad=(s > 1))
+    d.line((110, 1080, 110, 560), fill=S, width=10); d.polygon([(110, 560), (300, 600), (110, 660)], fill=(170, 50, 24))
+    d.polygon([(80, 960), (120, 1010), (500, 1010), (560, 940), (540, 1150), (110, 1150)], fill=S); d.line((90, 985, 540, 985), fill=(214, 160, 70), width=8)
+    stone_wheel(d, 310, 1170, 120, S, (190, 130, 60)); return img
+def jd_whirl(img, a):   # Jarasandha held high and spun: his length shortens and turns as he goes round
+    d = ImageDraw.Draw(img); c = math.cos(a); S = (10, 5, 7); cx, cy = 540, 640; P = lambda u, v: (cx + u * (0.25 + 0.75 * abs(c)) * (1 if c >= 0 else -1), cy + v + 0.16 * u * math.sin(a))
+    for r in (330, 380): d.arc((cx - r, cy - r * 0.3, cx + r, cy + r * 0.3), int(math.degrees(a)) % 360, int(math.degrees(a)) % 360 + 110, fill=(230, 160, 80), width=6)
+    fighter(d, {"head": P(-215, -10), "neck": P(-150, 0), "hip": P(80, 0), "limbs": [[P(-140, 10), P(-220, 70), P(-270, 40)], [P(-130, -10), P(-190, -80), P(-260, -90)],
+        [P(80, 10), P(190, 40), P(290, 20)], [P(80, -10), P(190, -40), P(300, -50)]]}, 1.2, S)
+    return img
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
           "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
@@ -3982,6 +4081,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "อ": scene_dharmasvamin, "ฮ": scene_rahula, "ฬ": scene_ruins_today,   # Nalanda (Bharat reel 24); Thai keys
           "அ": scene_js_bundles, "ஆ": scene_js_court, "இ": scene_js_mango, "ஈ": scene_js_share, "உ": scene_js_gate,
           "ஊ": scene_js_jara, "எ": scene_js_join, "ஏ": scene_js_return, "ஐ": scene_js_prison, "ஒ": scene_js_guests,   # Jarasandha (Bharat reel 25); Tamil keys
+          "ஓ": scene_jd_seam, "ஔ": scene_jd_demand, "க": scene_jd_choice, "ங": scene_jd_son, "ச": scene_jd_wrestle, "ஞ": scene_jd_tired, "ட": scene_jd_lift, "ண": scene_jd_twig, "த": scene_jd_free, "ந": scene_jd_car,   # Jarasandha part 2 (Bharat reel 27)
           "అ": scene_zw_wall, "ఆ": scene_zw_valley, "ఇ": scene_zw_retort, "ఈ": scene_zw_vapour, "ఉ": scene_zw_furnace,
           "ఊ": scene_zw_block, "ఎ": scene_zw_patent, "ఏ": scene_zw_cold, "ఐ": scene_zw_today,   # Zawar zinc (Bharat reel 26); Telugu keys
           "ア": scene_haveli_night, "イ": scene_bed_night, "ウ": scene_haveli_dawn, "エ": scene_raghu, "オ": scene_ceiling,
@@ -4059,6 +4159,7 @@ def draw_frame(tm, f):
                 yy = 1280 - 74 * lv; hw = 46 + 14 * lv; d.polygon([(x - hw, yy), (x + hw, yy), (x + 42, 1280), (x - 42, 1280)], fill=(208, 218, 230))
         lamp = (540, 740, 300, False)
     if key == "ఊ": lamp = (540, 1060, 300, False)
+    if key == "ட": img = jd_whirl(img.copy(), local * 5.5)   # Bhima whirls Jarasandha overhead
     if key == "w": lamp = (600, 990, 300)
     if key == "T": lamp = (860, 1160, 300)
     if key == "J": lamp = (510, 1290, 160)
