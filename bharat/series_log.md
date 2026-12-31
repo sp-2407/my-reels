@@ -139,7 +139,14 @@ Next reel type: look at the last entry below and pick the other type.
   Status: approved 30 Dec 2026, scheduled in Buffer for 30 Dec 2026, 7:00 PM IST. Sarvam voice, 57.6 s at pace 1.07 (702 characters).
   New scenes అ (retort wall), ఆ (valley), ఇ (retort), ఈ (vapour), ఉ (furnace cut-away; "drip": true starts the metal), ఊ (seven furnaces), ఎ (1738), ఏ (cold furnaces), ఐ (today); Telugu keys.
 
-## Next mythology part: जरासंध, भाग 2 — the duel with Bhima (Sabha Parva). Check how he dies: the Critical Edition and Ganguli differ from the popular "torn in two halves" story; say "लोकप्रिय कथा" for that version.
+- Reel 27 — पौराणिक कथा — जरासंध, भाग 2: भीम से मल्लयुद्ध (Mahabharata, Sabha Parva, sections 22–24, Ganguli translation; checked through web search summaries only, sites were
+  blocked). Status: approved 31 Dec 2026, scheduled in Buffer for 31 Dec 2026, 7:00 PM IST. Jarasandha picks Bhima, has his son Sahadeva installed; 13 days and nights of wrestling;
+  tired on the 14th night, Krishna's hint, Bhima whirls him 100 times and breaks his body in two with his knee; the split-straw signal told as लोकप्रिय कथा; the kings go free;
+  the three leave in his chariot. Closes the Jarasandha series. Sarvam voice, 55.3 s at pace 1.08 (664 characters). New scenes ஓ (seam), ஔ (demand), க (choice), ங (son), ச (wrestling),
+  ஞ (14th night), ட (whirl, drawn per frame), ண (straw), த (prison opens), ந (chariot); Tamil keys; helpers fighter() (jointed figure), guest(), jd_king(), jd_arena().
+  Buffer now needs upload_asset (raw GitHub URL) first, then create_post with the asset id.
+
+## Next mythology part: none pending. Pick a new story from the mythology ideas below. Next reel type: इतिहास.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
@@ -147,7 +154,7 @@ Next reel type: look at the last entry below and pick the other type.
 3. ~~नचिकेता और यमराज~~ — done (reels 09, 11).
 4. ~~सावित्री का चौथा वरदान~~ — done (reel 17).
 5. रावण का शिव तांडव स्तोत्र — why Ravana lifted Kailash and what happened next (Uttara Kanda tradition).
-6. जरासंध के दो टुकड़े — part 1 done (reel 25), part 2 next.
+6. ~~जरासंध के दो टुकड़े~~ — done (reels 25, 27).
 7. ~~उलूपी और अर्जुन~~ — done (reel 07).
 8. शिखंडी का जन्म — Amba's vow against Bhishma across two lives.
 9. हनुमान और भीम — when Bhima could not lift an old monkey's tail.
