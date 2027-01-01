@@ -3724,6 +3724,89 @@ def scene_behind_him():   # inside, dark: Deepak at the shut door, the four red 
     x, y, s = 540, 1540, 2.5; hh = 330 * s; courier(d, x, y, s, bag=False, jacket=(170, 32, 28)); d.ellipse((x - 54, y - hh + 14, x + 54, y - hh + 126), fill=(122, 86, 62)); d.pieslice((x - 68, y - hh - 24, x + 68, y - hh + 100), 180, 360, fill=(170, 32, 28)); d.rectangle((x - 72, y - hh + 36, x + 72, y - hh + 48), fill=(94, 14, 14))
     for ex in (-24, 24): d.ellipse((x + ex - 14, y - hh + 60, x + ex + 14, y - hh + 80), fill=(232, 226, 214)); d.ellipse((x + ex - 6, y - hh + 64, x + ex + 6, y - hh + 77), fill=(8, 6, 6))
     d.ellipse((x - 11, y - hh + 98, x + 11, y - hh + 110), fill=(50, 22, 20)); return img
+# ---------- पाँचवीं थाली Part 3 (Dastak reel 30); katakana keys ル onwards ----------
+def _eyes(d, x, y, q, r, look=0):   # pair of wide eyes, q apart, looking left (-) or right (+)
+    for s in (-1, 1): d.ellipse((x + s * q - r, y - r * 0.75, x + s * q + r, y + r * 0.75), fill=(232, 226, 214)); d.ellipse((x + s * q + look - r * 0.42, y - r * 0.5, x + s * q + look + r * 0.42, y + r * 0.5), fill=(8, 6, 6))
+def kishor(d, x, y, s, look=0, scared=False):   # Kishor ji, facing us: grey hair, moustache, off-white kurta
+    hh = 330 * s; skin = (116, 82, 58)
+    d.rounded_rectangle((x - 59 * s, y - hh + 59 * s, x + 59 * s, y), radius=int(24 * s), fill=(150, 142, 126)); d.ellipse((x - 29 * s, y - hh - 5 * s, x + 29 * s, y - hh + 64 * s), fill=skin); d.pieslice((x - 31 * s, y - hh - 10 * s, x + 31 * s, y - hh + 43 * s), 180, 360, fill=(70, 68, 68))
+    if scared: _eyes(d, x + look, y - hh + 26 * s, 12 * s, 7 * s, look * 0.3); d.ellipse((x + look - 7 * s, y - hh + 47 * s, x + look + 7 * s, y - hh + 60 * s), fill=(40, 16, 14))
+    else:
+        for q in (-1, 1): d.ellipse((x + q * 12 * s - 4 * s, y - hh + 22 * s, x + q * 12 * s + 4 * s, y - hh + 27 * s), fill=(12, 8, 8))
+    d.polygon([(x + look - 20 * s, y - hh + 44 * s), (x + look, y - hh + 37 * s), (x + look + 20 * s, y - hh + 44 * s), (x + look, y - hh + 46 * s)], fill=(52, 48, 48))
+def boy_face(d, x, y, s, skin=(122, 86, 62), jk=(170, 32, 28), eyes="open", owner=False):   # a red-jacket delivery boy facing us
+    hh = 330 * s; courier(d, x, y, s, bag=False, jacket=jk); d.ellipse((x - 22 * s, y - hh + 5 * s, x + 22 * s, y - hh + 52 * s), fill=skin)
+    d.pieslice((x - 27 * s, y - hh - 10 * s, x + 27 * s, y - hh + 40 * s), 180, 360, fill=(14, 10, 10) if owner else jk)
+    if not owner: d.rectangle((x - 29 * s, y - hh + 14 * s, x + 29 * s, y - hh + 19 * s), fill=tuple(int(c * 0.6) for c in jk))
+    ey = y - hh + 28 * s
+    if eyes == "open": _eyes(d, x, ey, 10 * s, 5.5 * s)
+    elif eyes == "shut":
+        for q in (-1, 1): d.arc((x + q * 10 * s - 6 * s, ey - 5 * s, x + q * 10 * s + 6 * s, ey + 4 * s), 10, 170, fill=(20, 10, 8), width=max(3, int(1.8 * s)))
+    else:
+        for q in (-1, 1): d.ellipse((x + q * 10 * s - 4 * s, ey - 3 * s, x + q * 10 * s + 4 * s, ey + 3 * s), fill=(236, 226, 204))
+def scene_four_dead():   # close: the four grey-faced boys in old red jackets, blank pale eyes, name of the dhaba on the chest
+    img = Image.fromarray(np.full((H, W, 3), (18, 11, 12), np.uint8)); img = add_glow(img, 540, 760, 460, (84, 30, 18)); d = ImageDraw.Draw(img); f = _font(30, "Noto Sans Devanagari:bold")
+    for x, y, s in ((330, 1420, 2.5), (750, 1420, 2.5), (150, 1640, 3.1), (930, 1640, 3.1)):
+        boy_face(d, x, y, s, skin=(104, 104, 102), jk=(122, 22, 22), eyes="blank"); cy = y - 330 * s * 0.70
+        if s > 3: d.rectangle((x - 30 * s, cy - 24, x + 30 * s, cy + 24), fill=(206, 192, 160)); d.text((x, cy), "किशोर ढाबा", font=f, fill=(60, 20, 18), anchor="mm")
+    return img
+def scene_shoulder_hand():   # Deepak's face close, eyes wide; a grey hand lies on his shoulder from behind
+    img = Image.fromarray(np.full((H, W, 3), (15, 10, 12), np.uint8)); img = add_glow(img, 540, 700, 420, (80, 30, 18)); d = ImageDraw.Draw(img)
+    d.rounded_rectangle((790, 330, 1180, 1500), radius=120, fill=(60, 14, 15)); d.ellipse((800, 120, 1080, 440), fill=(40, 40, 42)); d.pieslice((780, 90, 1100, 400), 180, 360, fill=(70, 14, 14))
+    boy_face(d, 500, 2250, 5.2)
+    d.ellipse((478, 735, 522, 778), fill=(50, 22, 20)); [d.ellipse((q - 20, 285, q + 20, 312), fill=(236, 226, 204)) for q in (880, 970)]; d.line((1000, 920, 800, 830), fill=(70, 16, 16), width=120)
+    d.rounded_rectangle((640, 770, 840, 890), radius=50, fill=(150, 156, 158))
+    for k in range(4): d.rounded_rectangle((590 + k * 46, 850, 630 + k * 46, 1000 - abs(k - 1) * 14), radius=19, fill=(150, 156, 158), outline=(96, 100, 104), width=3)
+    return img
+def scene_inside_knock():   # from inside: his fist on the shut door, a thread of cold street light in the gap, two grey hands reaching in
+    img = Image.fromarray(np.full((H, W, 3), (16, 12, 13), np.uint8)); d = ImageDraw.Draw(img); old_door(d, 110, 260, 970, 1600, lock=False)
+    d.line((540, 260, 540, 1600), fill=(120, 170, 210), width=8); img = add_glow(img, 540, 820, 330, (40, 50, 62)); d = ImageDraw.Draw(img)
+    d.line((120, 1500, 420, 900), fill=RED_J, width=150); d.ellipse((330, 680, 530, 900), fill=(122, 86, 62))
+    for k in range(4): d.rounded_rectangle((352 + k * 44, 668, 394 + k * 44, 760), radius=18, fill=(134, 96, 70), outline=(84, 58, 42), width=3)
+    for k in range(3): d.arc((430 - 130 - k * 45, 720 - 130 - k * 45, 430 + 130 + k * 45, 720 + 130 + k * 45), 290, 350, fill=(150, 110, 72), width=8)
+    d.line((1080, 1080, 850, 1010), fill=(70, 16, 16), width=90); d.ellipse((770, 960, 870, 1050), fill=(150, 156, 158))
+    for k in range(4): d.line((800, 980 + k * 18, 700 + abs(k - 1) * 10, 968 + k * 26), fill=(150, 156, 158), width=15)
+    return img
+def scene_runs_out():   # outside: the door stands open and red, Deepak bursts out towards us with eyes shut, Kishor ji steps aside in shock
+    img = sky((30, 24, 54), (16, 12, 26), stars=20); d = ImageDraw.Draw(img); brick_wall(d, 0, 420, W, 1250, (28, 23, 25), (19, 16, 18)); d.rectangle((0, 1250, W, H), fill=(13, 12, 15))
+    d.rectangle((300, 560, 700, 1250), fill=(104, 28, 15)); d.polygon([(300, 560), (200, 520), (200, 1310), (300, 1250)], fill=(44, 32, 24)); d.polygon([(700, 560), (800, 520), (800, 1310), (700, 1250)], fill=(44, 32, 24)); d.polygon([(300, 1250), (700, 1250), (860, 1500), (140, 1500)], fill=(46, 17, 13))
+    for x in (360, 450, 550, 640): courier(d, x, 1240, 1.3, bag=False, jacket=(62, 14, 14))
+    img = add_glow(img, 500, 900, 300, (80, 22, 8)); d = ImageDraw.Draw(img); kishor(d, 890, 1480, 2.2, look=-14, scared=True)
+    padlock(d, 700, 1400, 1.0); x, y, s = 400, 1560, 2.5; hh = 330 * s
+    for q, hy in ((-1, 940), (1, 1130)): d.line((x + q * 100, y - hh + 190, x + q * 190, y - hh + 300, x + q * 130, hy), fill=(170, 32, 28), width=46, joint="curve"); d.ellipse((x + q * 130 - 28, hy - 28, x + q * 130 + 28, hy + 28), fill=(122, 86, 62))
+    boy_face(d, x, y, s, eyes="shut"); return img
+def scene_he_turned():   # Kishor ji in front, head turned back over his shoulder; the four wait in the red doorway with an empty thali held out
+    img = Image.fromarray(np.full((H, W, 3), (15, 12, 15), np.uint8)); d = ImageDraw.Draw(img); brick_wall(d, 0, 0, W, 1250, (24, 20, 23), (17, 14, 17)); d.rectangle((0, 1250, W, H), fill=(12, 10, 12))
+    d.rectangle((90, 430, 720, 1250), fill=(112, 30, 15)); d.polygon([(90, 1250), (720, 1250), (900, 1480), (0, 1480)], fill=(46, 17, 13)); img = add_glow(img, 400, 820, 380, (90, 26, 10)); d = ImageDraw.Draw(img)
+    for x in (165, 320, 480, 635): boy_face(d, x, 1260, 1.9, skin=(98, 98, 98), jk=(104, 20, 20), eyes="blank")
+    d.line((300, 860, 360, 960), fill=(104, 20, 20), width=36); d.line((500, 860, 440, 960), fill=(104, 20, 20), width=36); thali(d, 400, 970, 110, food=False)
+    kishor(d, 850, 1560, 2.9, look=-26, scared=True); return img
+def scene_fifth_kurta():   # morning light: the four red jackets and, on the fifth nail, Kishor ji's off-white kurta
+    img = room_wall(); d = ImageDraw.Draw(img)
+    for k in range(4): jacket(d, 150 + k * 260, 420, 0.85, (92, 20, 20))
+    img = add_glow(img, 540, 960, 300, (96, 84, 62)); d = ImageDraw.Draw(img); cx, t, c = 540, 790, (200, 192, 172); dk = (150, 142, 124)
+    d.ellipse((528, t - 40, 552, t - 16), fill=(200, 190, 170)); d.line((540, t - 24, 540, t + 8), fill=(200, 190, 170), width=5)
+    for q in (-1, 1): d.polygon([(cx + q * 70, t + 16), (cx + q * 135, t + 70), (cx + q * 150, t + 350), (cx + q * 98, t + 352)], fill=dk)
+    d.polygon([(cx - 36, t), (cx + 36, t), (cx + 104, t + 34), (cx + 118, t + 480), (cx - 118, t + 480), (cx - 104, t + 34)], fill=c); d.line((cx, t + 6, cx, t + 170), fill=dk, width=7)
+    for k in range(4): d.ellipse((cx - 5, t + 30 + k * 38, cx + 5, t + 40 + k * 38), fill=(90, 82, 70))
+    return img
+def dhaba_deepak():   # the same dhaba two years later: Deepak is the owner now (bare head, white kurta)
+    img = dhaba_counter(); px = img.crop((0, 0, W, H)); d = ImageDraw.Draw(img); x, y, s = 660, 1330, 2.0; hh = 660; skin = (122, 86, 62)
+    d.ellipse((x - 66, y - hh - 22, x + 66, y - hh + 134), fill=(70, 48, 22))
+    d.rounded_rectangle((x - 105, y - hh + 120, x + 105, y), radius=46, fill=(190, 182, 164)); d.ellipse((x - 52, y - hh - 6, x + 52, y - hh + 126), fill=skin); d.pieslice((x - 58, y - hh - 22, x + 58, y - hh + 84), 180, 360, fill=(16, 11, 10))
+    _eyes(d, x, y - hh + 54, 24, 12); d.arc((x - 26, y - hh + 66, x + 26, y - hh + 106), 25, 155, fill=(60, 22, 20), width=6)
+    return img
+def scene_six_order():   # Deepak behind the counter; six thalis, and a board with the new owner's name
+    img = dhaba_deepak(); d = ImageDraw.Draw(img); d.rectangle((120, 400, 480, 530), fill=(120, 24, 20), outline=(200, 160, 80), width=6); d.text((300, 465), "दीपक ढाबा", font=_font(62, "Noto Sans Devanagari:bold"), fill=(250, 224, 150), anchor="mm")
+    d.rectangle((0, 1010, W, 1400), fill=(48, 31, 20)); d.rectangle((0, 995, W, 1018), fill=(84, 56, 34))
+    for k in range(6): thali(d, 180 + (k % 3) * 360, 1075 + (k // 3) * 135, 118)
+    return img
+def scene_new_boy():   # Deepak pushes double money over to a new boy in a red jacket, just as Kishor ji did
+    img = dhaba_deepak(); d = ImageDraw.Draw(img); courier(d, 250, 1420, 2.4)
+    d.rectangle((390, 1120, W, 1480), fill=(48, 31, 20)); d.rectangle((390, 1105, W, 1125), fill=(84, 56, 34))
+    d.line((575, 910, 520, 1085), fill=(190, 182, 164), width=44); d.ellipse((475, 1060, 545, 1110), fill=(122, 86, 62))
+    for k in range(4): d.rectangle((418 + k * 5, 1088 - k * 9, 518 + k * 5, 1098 - k * 9), fill=(150, 160, 110), outline=(80, 90, 56))
+    return img
 def scene_D(): return Image.fromarray(np.full((H, W, 3), (6, 4, 4), np.uint8))
 
 # ---------- नालंदा: जो एक रात में नहीं मिटा (Bharat reel 24); Thai keys ----------
@@ -4194,7 +4277,9 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ト": scene_locked_house, "ナ": scene_at_door, "ニ": scene_slip, "ヌ": scene_door_opens, "ネ": scene_clean_plates, "ノ": scene_owner,
           "ハ": scene_keyhole_peek, "ヒ": scene_four_inside, "フ": scene_fifth_plate, "ヘ": scene_five_order, "ホ": scene_name_slip,
           "マ": scene_ny_ride, "ミ": scene_at_door5, "ム": scene_knock_back, "メ": scene_jackets, "モ": scene_jacket_dates, "ヤ": scene_boys_photo,
-          "ユ": scene_midnight_shut, "ヨ": scene_phone_kishor, "ラ": scene_kishor_locks, "リ": scene_behind_him}   # fifth thali (Dastak Series 10)
+          "ユ": scene_midnight_shut, "ヨ": scene_phone_kishor, "ラ": scene_kishor_locks, "リ": scene_behind_him,
+          "ル": scene_four_dead, "レ": scene_shoulder_hand, "ロ": scene_inside_knock, "ワ": scene_runs_out, "ヲ": scene_he_turned,
+          "ン": scene_fifth_kurta, "ガ": scene_six_order, "ギ": scene_new_boy}   # fifth thali (Dastak Series 10)
 # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
