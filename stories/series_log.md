@@ -286,7 +286,16 @@ Characters: Deepak (food delivery boy, red jacket, main), Kishor ji (owner of th
   "ヤ" photo, "ユ" midnight, "ヨ" phone call, "ラ" Kishor ji locks the door, "リ" four behind Deepak. Free katakana keys: "ル" onwards.
   RENDER_JOBS=3 before make_reel.py draws frames in parallel; DURATION is printed before the render starts.
 
-## Next run: Series 10 Part 3 FINAL. Keep the intro on unless Shubham says otherwise.
+- Part 3 FINAL (scheduled 1 Jan 2027, 8:30 PM via Buffer, reels/reel_30.mp4, stories/part30.json; intro on; 58.3 s; Sarvam Ratan, line pace 1.15):
+  Kishor ji, outside: the house needs one boy every two years or his dhaba dies; the four dead boys worked there too. Deepak remembers the slip
+  ("never look back"), knocks three times from INSIDE, the lock falls and he runs out with eyes shut. A voice calls "मालिक, खाना नहीं लाए?" and Kishor ji
+  looks back. His kurta hangs on the fifth nail. Twist: two years later Deepak owns the dhaba, an order for six thalis comes, and he tells a new
+  boy Kishor ji's own line: "पैसे दुगने ले लो, बस सवाल मत पूछना।" SERIES 10 COMPLETE.
+- Toolkit note: katakana keys "ル" four dead boys, "レ" hand on shoulder, "ロ" knock from inside, "ワ" Deepak runs out, "ヲ" Kishor ji looks back,
+  "ン" kurta on the fifth nail, "ガ" Deepak's dhaba with six thalis, "ギ" new boy and money. Helpers kishor(), boy_face(), dhaba_deepak().
+  Free katakana keys: "グ" onwards.
+
+## Next run: start Series 11, Part 1 (a new story from the ideas below, or a better original one). Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
