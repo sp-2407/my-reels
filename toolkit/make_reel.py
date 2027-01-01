@@ -4126,6 +4126,125 @@ def jd_whirl(img, a):   # Jarasandha held high and spun: his length shortens and
     fighter(d, {"head": P(-215, -10), "neck": P(-150, 0), "hip": P(80, 0), "limbs": [[P(-140, 10), P(-220, 70), P(-270, 40)], [P(-130, -10), P(-190, -80), P(-260, -90)],
         [P(80, 10), P(190, 40), P(290, 20)], [P(80, -10), P(190, -40), P(300, -50)]]}, 1.2, S)
     return img
+# Chola fleet against Srivijaya (Bharat reel 28); Kannada keys
+def dev(size): return _font(size, "Noto Sans Devanagari:bold")
+def sea(d, y0, col, line, y1=H):
+    d.rectangle((0, y0, W, y1), fill=col)
+    for k, yy in enumerate(range(y0 + 16, y1, 34)): d.line([(x, yy + 6 * math.sin(x / 55 + k * 1.7)) for x in range(0, W + 20, 20)], fill=line, width=3)
+def chola_ship(d, x, y, s, hull, sail, edge):   # a stylised sailing ship: curved hull, two masts with square sails, pennant
+    for mx, mh, sw in ((-50, 330, 120), (75, 270, 100)):
+        d.line((x + mx * s, y - 40 * s, x + mx * s, y - mh * s), fill=hull, width=max(3, int(9 * s)))
+        d.polygon([(x + (mx - sw * 0.5) * s, y - (mh - 30) * s), (x + (mx + sw * 0.5) * s, y - (mh - 30) * s), (x + (mx + sw * 0.72) * s, y - 95 * s), (x + (mx - sw * 0.38) * s, y - 95 * s)], fill=sail)
+        for q in (0.33, 0.66): yy = y - (mh - 30) * s + (mh - 125) * s * q; d.line((x + (mx - sw * 0.45) * s, yy, x + (mx + sw * 0.6) * s, yy), fill=edge, width=max(2, int(3 * s)))
+        d.polygon([(x + mx * s, y - mh * s), (x + (mx + 52) * s, y - (mh - 14) * s), (x + mx * s, y - (mh - 28) * s)], fill=(214, 84, 40))
+    d.polygon([(x - 190 * s, y - 95 * s), (x - 130 * s, y - 50 * s), (x + 130 * s, y - 50 * s), (x + 205 * s, y - 110 * s), (x + 130 * s, y + 24 * s), (x - 120 * s, y + 24 * s)], fill=hull)
+    for q in range(-5, 6): d.ellipse((x + q * 22 * s - 7 * s, y - 40 * s, x + q * 22 * s + 7 * s, y - 26 * s), fill=sail)
+CH_FLEET = ((860, 850, .42), (560, 870, .5), (230, 860, .45), (760, 1010, .8), (270, 1060, .95), (660, 1250, 1.25))
+def scene_ch_fleet():   # a fleet under sail at sunset (the ships are drawn per frame)
+    img = sky((206, 104, 52), (120, 50, 34), stars=0); img = add_glow(img, 560, 760, 300, (150, 90, 36)); d = ImageDraw.Draw(img)
+    d.ellipse((460, 660, 660, 860), fill=(255, 214, 130)); sea(d, 820, (72, 36, 40), (138, 70, 48)); return img
+def scene_ch_king():   # Rajendra Chola on the shore at dawn, a Dravida temple tower behind, ships waiting
+    img = sky((216, 138, 74), (126, 64, 40), stars=0); img = add_glow(img, 760, 700, 300, (120, 76, 34)); d = ImageDraw.Draw(img); G = 1260
+    sea(d, 1010, (96, 60, 54), (168, 102, 66)); chola_ship(d, 900, 1060, .5, (40, 20, 16), (196, 126, 76), (110, 60, 38)); chola_ship(d, 650, 1040, .32, (52, 28, 22), (190, 120, 74), (110, 60, 38))
+    shikhara(d, 250, 1260, 430, 760, (74, 36, 26)); d.polygon([(0, G - 20), (700, G), (W, G + 60), (W, H), (0, H)], fill=(28, 14, 12))
+    jd_king(d, 600, G + 20, 1.75, (14, 7, 7), k=1); return img
+def scene_ch_map():   # a parchment sea chart, not to scale: the Tamil coast on the left, Srivijaya's lands on the right (route drawn per frame)
+    img = Image.fromarray(np.full((H, W, 3), (196, 156, 98), np.uint8)); d = ImageDraw.Draw(img); land, ed = (126, 82, 42), (74, 42, 20)
+    for yy in range(470, 1330, 44): d.line([(x, yy + 7 * math.sin(x / 48 + yy)) for x in range(0, W + 20, 20)], fill=(176, 136, 82), width=3)
+    for p in ([(0, 430), (330, 430), (300, 560), (240, 690), (262, 800), (205, 930), (120, 1010), (40, 930), (0, 800)],
+              [(780, 430), (860, 430), (900, 600), (960, 760), (990, 900), (940, 930), (880, 820), (820, 640)],
+              [(640, 740), (720, 790), (830, 930), (950, 1080), (1010, 1230), (940, 1250), (820, 1120), (700, 930)]):
+        d.polygon(p, fill=land); d.line(p + [p[0]], fill=ed, width=6)
+    d.ellipse((246, 970, 306, 1070), fill=land, outline=ed, width=5)
+    f = dev(46); k = dict(fill=(48, 22, 10), font=f, anchor="mm")
+    d.text((150, 640), "चोल राज्य", **k); d.text((640, 1100), "श्रीविजय", **k); d.text((890, 385), "कडारम", **k); return img
+def ch_route(img, u):
+    d = ImageDraw.Draw(img); P = lambda t: (265 + 430 * t, 800 - 90 * math.sin(math.pi * t) + 20 * t)
+    for q in range(int(26 * u)):
+        if q % 2 == 0: d.line((P(q / 26), P((q + 1) / 26)), fill=(170, 30, 20), width=11)
+    x, y = P(u); chola_ship(d, x, y, .42, (48, 22, 10), (236, 214, 170), (130, 84, 44)); return img
+def scene_ch_vihara():   # Nagapattinam: the Buddhist vihara by the sea, lamps lit, monks walking, a ship from Srivijaya
+    img = sky((92, 74, 112), (190, 112, 74), stars=40); img = add_glow(img, 400, 960, 360, (120, 78, 32)); d = ImageDraw.Draw(img); G = 1210; S = (40, 22, 26)
+    sea(d, 1080, (78, 60, 78), (130, 96, 96)); chola_ship(d, 890, 1120, .6, (34, 18, 24), (176, 124, 90), (90, 56, 48)); d.rectangle((0, G, W, H), fill=(22, 12, 16))
+    for k in range(4):   # three-storeyed brick tower after the 19th-century drawings
+        w = 210 - k * 38; y = G - k * 150; d.rectangle((380 - w, y - 150, 380 + w, y), fill=S); d.rectangle((380 - w - 18, y - 156, 380 + w + 18, y - 136), fill=(70, 38, 34))
+        for q in (-1, 0, 1):
+            cx = 380 + q * w * .58; d.rectangle((cx - 17, y - 92, cx + 17, y - 22), fill=(248, 182, 84)); d.pieslice((cx - 17, y - 110, cx + 17, y - 76), 180, 360, fill=(248, 182, 84))
+    for x in (640, 730, 820): person(d, x, G + 30, .72, 1, .5, (14, 8, 12))
+    return img
+def scene_ch_gift():   # the friendship: a Chola king and an envoy of Srivijaya, a charter between them
+    img = js_hall((140, 90, 34)); img = add_glow(img, 540, 900, 150, (150, 100, 40)); d = ImageDraw.Draw(img); S = (14, 7, 6); G = 1300
+    jd_king(d, 290, G, 1.7, S, k=1); jd_king(d, 790, G, 1.6, S, k=-1)
+    d.line((340, G - 440, 490, G - 400), fill=S, width=28); d.line((740, G - 420, 590, G - 400), fill=S, width=28)
+    d.rounded_rectangle((465, 850, 615, 930), radius=8, fill=(206, 124, 62))
+    for y in (868, 886, 904): d.line((480, y, 600, y), fill=(120, 60, 28), width=4)
+    return img
+def scene_ch_trade():   # the harbour on the China route: jars, silk bales and lanterns, trading ships at anchor
+    img = sky((34, 52, 82), (96, 74, 84), stars=90); img = moon(img, 820, 560, 64); d = ImageDraw.Draw(img)
+    sea(d, 850, (30, 46, 70), (66, 88, 112)); chola_ship(d, 300, 950, .8, (14, 14, 24), (130, 92, 74), (70, 48, 46)); chola_ship(d, 800, 920, .6, (18, 20, 32), (112, 84, 78), (66, 48, 50))
+    d.rectangle((0, 1130, W, H), fill=(28, 18, 16))
+    for x in range(0, W, 120): d.line((x, 1130, x, 1400), fill=(48, 32, 26), width=5)
+    for x, s in ((150, 1), (270, .8), (380, 1.05)):   # blue-white jars
+        d.ellipse((x - 52 * s, 1130 - 130 * s, x + 52 * s, 1136), fill=(204, 214, 220)); d.rectangle((x - 22 * s, 1130 - 150 * s, x + 22 * s, 1130 - 116 * s), fill=(204, 214, 220))
+        d.line([(x - 46 * s + q * 92 * s / 12, 1130 - 66 * s + 9 * s * (-1) ** q) for q in range(13)], fill=(50, 84, 150), width=5)
+    for x, y, c in ((620, 1130, (150, 44, 40)), (740, 1130, (190, 140, 60)), (680, 1064, (60, 110, 100))): d.rounded_rectangle((x - 58, y - 64, x + 58, y), radius=20, fill=c); d.line((x, y - 64, x, y), fill=(30, 18, 16), width=5)
+    person(d, 930, 1140, 1.0, -1, 0, (10, 7, 9)); return add_glow(img, 870, 1000, 70, (190, 110, 40))
+def scene_ch_wall():   # the granite base of the Thanjavur temple with lines of engraved writing (abstract strokes), a lamp held to it
+    img = Image.fromarray(np.full((H, W, 3), (74, 56, 46), np.uint8)); img = add_glow(img, 460, 850, 430, (116, 74, 34)); d = ImageDraw.Draw(img); r = random.Random(5)
+    for y in range(420, 1240, 164): d.line((0, y, W, y), fill=(44, 30, 24), width=9)
+    for row in range(15):
+        y = 446 + row * 54; x = 50
+        if (y + 40 - 420) % 164 < 44: continue
+        while x < 1030:
+            w = r.randint(18, 32); d.arc((x, y, x + w, y + 32), r.randint(0, 180), r.randint(250, 420), fill=(232, 178, 104), width=5)
+            if r.random() < .55: d.line((x + w, y, x + w, y + 32), fill=(232, 178, 104), width=5)
+            x += w + r.choice((10, 12, 26))
+    S = (14, 8, 7); d.rectangle((0, 1240, W, H), fill=S); person(d, 800, 1300, 1.5, -1, 0, S, arm_up=True); return add_glow(img, 715, 915, 70, (240, 160, 60))
+def scene_ch_port():   # night: the fleet before the walled port of Kadaram, torches on the wall
+    img = sky((44, 30, 54), (120, 52, 34), stars=90); img = add_glow(img, 800, 820, 320, (140, 64, 24)); d = ImageDraw.Draw(img); S = (16, 10, 16)
+    d.rectangle((560, 700, W, 930), fill=S)
+    for x in range(560, W, 62): d.rectangle((x, 668, x + 36, 704), fill=S)
+    for x, h in ((680, 230), (880, 330), (1030, 210)):   # tiered roofs inside the wall
+        for k in range(3): w = 92 - k * 24; yy = 700 - k * h / 4; d.polygon([(x - w, yy), (x + w, yy), (x + w * .45, yy - h / 4), (x - w * .45, yy - h / 4)], fill=(28, 16, 22))
+    sea(d, 920, (44, 24, 34), (110, 56, 42))
+    for x, y, s in ((170, 980, .6), (420, 1060, .75), (230, 1230, 1.15), (760, 1240, 1.05)): chola_ship(d, x, y, s, (8, 5, 9), (150, 78, 48), (80, 40, 32))
+    for x in (610, 780, 950): img = add_glow(img, x, 690, 42, (240, 140, 40))
+    return img
+def scene_ch_gate():   # the Vidyadhara torana and the jewelled gate, as the inscription names them (imagined form)
+    img = sky((70, 34, 44), (40, 18, 22), stars=0); img = add_glow(img, 540, 860, 420, (170, 104, 36)); d = ImageDraw.Draw(img); g, dk = (214, 152, 62), (120, 70, 26); G = 1290
+    d.rectangle((0, G, W, H), fill=(16, 8, 9))
+    for x in (270, 810): d.rectangle((x - 46, 660, x + 46, G), fill=g); d.rectangle((x - 66, 640, x + 66, 680), fill=dk); d.rectangle((x - 66, G - 40, x + 66, G), fill=dk)
+    for y, ex in ((590, 90), (500, 50)): d.polygon([(200 - ex, y - 26), (540, y - 62), (880 + ex, y - 26), (880 + ex - 16, y + 26), (540, y - 8), (200 - ex + 16, y + 26)], fill=g, outline=dk)
+    d.rectangle((330, 760, 750, G), fill=(70, 32, 22)); d.pieslice((330, 620, 750, 900), 180, 360, fill=(70, 32, 22)); d.line((540, 620, 540, G), fill=g, width=8)
+    gems = [(206, 40, 52), (46, 150, 110), (66, 110, 206), (240, 226, 190)]; pts = [(x, y) for x in (270, 810) for y in range(720, 1240, 86)] + [(x, y) for x in (395, 480, 600, 685) for y in range(820, 1260, 92)]
+    for q, (x, y) in enumerate(pts): d.ellipse((x - 17, y - 17, x + 17, y + 17), fill=gems[q % 4], outline=(250, 206, 120), width=4)
+    for x in (110, 970): person(d, x, G, 1.0, 1, 0, (12, 6, 7))
+    return img
+def ch_plates(img, cx, cy, s=1.0):   # copper plates strung on a ring with a round seal
+    d = ImageDraw.Draw(img)
+    for k in range(7, -1, -1):
+        x, y = cx + k * 9 * s, cy - k * 17 * s; c = (206 - k * 11, 122 - k * 7, 64 - k * 3)
+        d.rounded_rectangle((x - 330 * s, y - 130 * s, x + 330 * s, y + 130 * s), radius=int(16 * s), fill=c, outline=(104, 54, 26), width=4)
+    r = random.Random(3)
+    for row in range(6):
+        x, y = cx - 180 * s, cy - 104 * s + row * 36 * s
+        while x < cx + 300 * s: w = r.randint(13, 22) * s; d.arc((x, y, x + w, y + 20 * s), r.randint(0, 180), r.randint(260, 420), fill=(92, 44, 20), width=3); x += w + r.choice((7, 9, 18)) * s
+    d.ellipse((cx - 400 * s, cy - 90 * s, cx - 220 * s, cy + 90 * s), outline=(150, 86, 42), width=int(18 * s)); d.ellipse((cx - 470 * s, cy - 56 * s, cx - 358 * s, cy + 56 * s), fill=(176, 104, 50), outline=(90, 46, 20), width=6)
+    return img
+def scene_ch_plates():   # a library far away: the plates in lamplight, shelves behind
+    img = Image.fromarray(np.full((H, W, 3), (40, 32, 36), np.uint8)); d = ImageDraw.Draw(img); r = random.Random(8)
+    for y in (600, 800):
+        x = 20
+        while x < 1060: w = r.randint(24, 46); h = r.randint(110, 160); d.rectangle((x, y - h, x + w, y), fill=r.choice(((74, 44, 36), (50, 58, 66), (82, 66, 42), (58, 40, 52)))); x += w + 5
+        d.rectangle((0, y, W, y + 18), fill=(70, 48, 34))
+    d.rectangle((0, 1230, W, H), fill=(58, 36, 26)); img = add_glow(img, 540, 1040, 400, (110, 74, 34)); return ch_plates(img, 590, 1080, 1.05)
+def scene_ch_home():   # the plates come home: sunrise over the Tamil coast, temple tower, the plates glowing in front
+    img = sky((240, 168, 92), (200, 104, 56), stars=0); img = add_glow(img, 540, 760, 360, (90, 70, 40)); d = ImageDraw.Draw(img)
+    shikhara(d, 540, 1000, 420, 560, (110, 56, 34)); d.rectangle((0, 1000, W, H), fill=(62, 30, 22))
+    for x in (110, 960): palm(d, x, 1010, 420, (80, 40, 26))
+    return ch_plates(img, 590, 1180, .78)
+CH_SCENES = {"ಅ": scene_ch_fleet, "ಆ": scene_ch_king, "ಇ": scene_ch_map, "ಈ": scene_ch_gift, "ಉ": scene_ch_vihara, "ಊ": scene_ch_trade, "ಋ": scene_ch_wall, "ಎ": scene_ch_port,
+             "ಏ": scene_ch_gate, "ಐ": scene_ch_plates, "ಒ": scene_ch_home}
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
           "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
@@ -4196,6 +4315,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "マ": scene_ny_ride, "ミ": scene_at_door5, "ム": scene_knock_back, "メ": scene_jackets, "モ": scene_jacket_dates, "ヤ": scene_boys_photo,
           "ユ": scene_midnight_shut, "ヨ": scene_phone_kishor, "ラ": scene_kishor_locks, "リ": scene_behind_him}   # fifth thali (Dastak Series 10)
 # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
+SCENES.update(CH_SCENES)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -4245,6 +4365,10 @@ def draw_frame(tm, f):
     if key == "W":   # Ramu with his lantern on the left; the bride glows faintly red on the right
         lx, ly = person(ImageDraw.Draw(img := img.copy()), 230, 1520, 1.25, 1, 0); lamp = (lx, ly, 300)
     if key == "E": lamp = (655, 1340, 330)
+    if key == "ಅ":   # the fleet sails on, each ship rocking a little
+        d = ImageDraw.Draw(img := img.copy())
+        for q, (x, y, sc) in enumerate(CH_FLEET): chola_ship(d, x - 50 + 20 * local * sc, y + 9 * sc * math.sin(tm * 1.6 + q * 1.3), sc, (36 - q * 4, 18 - q * 2, 20 - q * 2), (206, 130, 74), (116, 60, 40))
+    if key == "ಇ": img = ch_route(img, min(1, 0.05 + local / 4))
     if key == "ఈ":   # zinc vapour streams up out of the open pot and is lost
         m = Image.new("L", (W, H)); dm = ImageDraw.Draw(m)
         for q in range(14):
