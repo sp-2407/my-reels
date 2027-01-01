@@ -146,7 +146,13 @@ Next reel type: look at the last entry below and pick the other type.
   ஞ (14th night), ட (whirl, drawn per frame), ண (straw), த (prison opens), ந (chariot); Tamil keys; helpers fighter() (jointed figure), guest(), jd_king(), jd_arena().
   Buffer now needs upload_asset (raw GitHub URL) first, then create_post with the asset id.
 
-## Next mythology part: none pending. Pick a new story from the mythology ideas below. Next reel type: इतिहास.
+- Reel 28 — इतिहास — राजेंद्र चोल और श्रीविजय: दोस्त पर हमला क्यों? (naval strike c. 1025; the Srivijaya king's Buddhist vihara at Nagapattinam got Anaimangalam village under
+  Rajaraja I c. 1005; motive disputed, China sea trade told as "शायद"; Thanjavur inscription: many ships, king of Kadaram captured, Vidyadhara torana, jewelled gate; the ~30 kg Anaimangalam
+  copper plates, at Leiden since 1862, returned to India May 2026). Checked through web search summaries only, sites were blocked. Status: approved 1 Jan 2027, scheduled in Buffer
+  for 1 Jan 2027, 7:00 PM IST. Sarvam voice, 59.8 s at pace 1.07 (725 characters; aim for ~690). New scenes ಅ (fleet, per frame), ಆ (king on shore), ಇ (sea chart, route per frame),
+  ಈ (charter), ಉ (vihara), ಊ (China trade harbour), ಋ (inscription), ಎ (Kadaram port), ಏ (jewelled gate), ಐ (copper plates), ಒ (plates home); Kannada keys; helpers chola_ship(), sea(), ch_plates(), dev() (Hindi text in drawings).
+
+## Next mythology part: none pending. Pick a new story from the mythology ideas below. Next reel type: पौराणिक कथा.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
@@ -173,4 +179,4 @@ Next reel type: look at the last entry below and pick the other type.
 9. ~~कैलाश मंदिर, एलोरा~~ — done (reel 02).
 10. ~~रानी की वाव~~ — done (reel 06).
 11. ~~दिल्ली का लौह स्तंभ~~ — done (reel 20).
-All history ideas are done: add new ones (e.g. चोल नौसेना, हम्पी के संगीत स्तंभ, मुज़िरिस बंदरगाह) after checking facts.
+All history ideas are done: add new ones (चोल नौसेना done in reel 28; e.g. हम्पी के संगीत स्तंभ, मुज़िरिस बंदरगाह) after checking facts.
