@@ -152,7 +152,13 @@ Next reel type: look at the last entry below and pick the other type.
   for 1 Jan 2027, 7:00 PM IST. Sarvam voice, 59.8 s at pace 1.07 (725 characters; aim for ~690). New scenes ಅ (fleet, per frame), ಆ (king on shore), ಇ (sea chart, route per frame),
   ಈ (charter), ಉ (vihara), ಊ (China trade harbour), ಋ (inscription), ಎ (Kadaram port), ಏ (jewelled gate), ಐ (copper plates), ಒ (plates home); Kannada keys; helpers chola_ship(), sea(), ch_plates(), dev() (Hindi text in drawings).
 
-## Next mythology part: none pending. Pick a new story from the mythology ideas below. Next reel type: पौराणिक कथा.
+- Reel 29 — पौराणिक कथा — भीम और हनुमान: जो पूँछ नहीं हिली (Mahabharata, Vana Parva, Tirtha-yatra, sections c. 145–150, Ganguli translation; checked through web search summaries only,
+  sites were blocked; Bhima's refusal to leap over the vanara and the lotus for Draupadi were not confirmed by the search). Status: approved 2 Jan 2027, scheduled in Buffer for 2 Jan 2027,
+  10:15 PM IST (7 PM slot had passed at approval; time chosen by Shubham). Old vanara on the path, tail Bhima cannot move, Hanuman reveals himself, Vindhya-like form, promise to be on
+  Arjuna's banner. Standalone. Sarvam voice, 57.7 s at pace 1.08 (703 characters). New scenes അ (hook), ആ (lotus), ഇ (path), ഈ (ocean leap), ഉ (talk), ഊ (tail), എ (pull, per frame),
+  ഏ (reveal), ഐ (giant form), ഒ (banner); Malayalam keys; helpers plantain(), curve() (tails), vanar_head(), vanar_lying(), gada(), bhima(), lotus(), hb_wood().
+
+## Next mythology part: none pending. Pick a new story from the mythology ideas below. Next reel type: इतिहास.
 
 ## Ideas — mythology (lesser-known, check the source before writing)
 1. बर्बरीक का शीश — Barbarik's three arrows and why Krishna asked for his head (Skanda Purana tradition; say so).
@@ -163,7 +169,7 @@ Next reel type: look at the last entry below and pick the other type.
 6. ~~जरासंध के दो टुकड़े~~ — done (reels 25, 27).
 7. ~~उलूपी और अर्जुन~~ — done (reel 07).
 8. शिखंडी का जन्म — Amba's vow against Bhishma across two lives.
-9. हनुमान और भीम — when Bhima could not lift an old monkey's tail.
+9. ~~हनुमान और भीम~~ — done (reel 29).
 10. ~~ऋषि दधीचि~~ — done (reels 19, 21, 23).
 
 ## Ideas — history (verify facts by web search first)

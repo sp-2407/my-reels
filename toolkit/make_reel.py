@@ -4451,6 +4451,109 @@ KC_SCENES = {"グ": scene_kc_village, "ゲ": scene_kc_meera, "ゴ": scene_kc_box
              "ゾ": scene_kc_stamp, "ダ": scene_kc_hide, "ヂ": scene_kc_night, "デ": scene_kc_note}
 FLAKES = [(random.random() * W, random.random() * H, random.uniform(2, 6), random.uniform(90, 230)) for _ in range(150)]
 SLIDE_T = next((timings[i][0] + 0.2 for i, l in enumerate(LINES) if l.get("slide")), 1e9)   # line where the envelope comes out of the box (scene ヂ)
+# ---------- भीम और हनुमान (Bharat reel 29); Malayalam keys ----------
+def plantain(d, x, base, h, col, lean=1):   # banana tree: thick stem, broad drooping leaves
+    d.polygon([(x - h * .045, base), (x + h * .045, base), (x + h * .025, base - h * .62), (x - h * .025, base - h * .62)], fill=col)
+    tx, ty = x, base - h * .6
+    for a, L in ((-78, .42), (-48, .5), (-18, .46), (12, .46), (42, .5), (74, .42)):
+        pts = []; n = 12
+        for q in range(n + 1):
+            u = q / n; r = math.radians(a + lean * 4); px = tx + math.sin(r) * L * h * u * 1.05; py = ty - math.cos(r) * L * h * u + .30 * h * u * u
+            pts.append((px, py, h * .062 * math.sin(math.pi * min(1, u * .92 + .06))))
+        d.polygon([(p[0], p[1] - p[2]) for p in pts] + [(p[0], p[1] + p[2]) for p in reversed(pts)], fill=col)
+def curve(d, P, w0, w1, col, n=70):   # tapering cubic bezier, used for the tail
+    for q in range(n + 1):
+        t = q / n; c = ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3)
+        x = sum(k * p[0] for k, p in zip(c, P)); y = sum(k * p[1] for k, p in zip(c, P)); r = (w0 + (w1 - w0) * t) / 2
+        d.ellipse((x - r, y - r, x + r, y + r), fill=col)
+def vanar_head(d, x, y, r, col, side=1):   # side profile with a gentle muzzle and round ear
+    d.ellipse((x - r, y - r, x + r, y + r), fill=col); d.ellipse((x + side * r * .75 - r * .5, y - r * .1, x + side * r * .75 + r * .5, y + r * .75), fill=col)
+    d.ellipse((x - side * r * .75 - r * .34, y - r * .5, x - side * r * .75 + r * .34, y + r * .2), fill=col)
+def vanar_lying(d, x, G, s, col, up=0):   # reclining on one elbow, head to the left, tail running to the right
+    hx, hy = x - 200 * s, G - (190 + 40 * up) * s
+    d.polygon([(x - 215 * s, G - 130 * s), (x - 120 * s, G - 175 * s), (x + 60 * s, G - 120 * s), (x + 150 * s, G - 125 * s), (x + 190 * s, G - 40 * s), (x + 150 * s, G), (x - 190 * s, G)], fill=col)
+    d.ellipse((x + 40 * s, G - 150 * s, x + 200 * s, G), fill=col); d.ellipse((x - 240 * s, G - 180 * s, x - 90 * s, G - 30 * s), fill=col)
+    d.line([(hx + 10 * s, hy), (x - 165 * s, G - 120 * s)], fill=col, width=int(70 * s)); vanar_head(d, hx, hy, 52 * s, col, -1)
+    d.line([(x - 200 * s, G - 110 * s), (x - 265 * s, G - 15 * s), (x - 330 * s, G - 12 * s)], fill=col, width=int(36 * s), joint="curve")
+    d.line([(x + 130 * s, G - 70 * s), (x + 30 * s, G - 22 * s), (x - 70 * s, G - 14 * s)], fill=col, width=int(44 * s), joint="curve")
+def gada(d, x0, y0, x1, y1, s, col):   # mace
+    d.line((x0, y0, x1, y1), fill=col, width=int(16 * s)); d.ellipse((x1 - 44 * s, y1 - 44 * s, x1 + 44 * s, y1 + 44 * s), fill=col)
+def bhima(d, x, G, s, S, k=1, up=False, mace=True):
+    guest(d, x, G, s, S, k, up, True)
+    if mace: gada(d, x - k * 52 * s, G - 140 * s, x - k * 78 * s, G - 330 * s, s, S)
+def hb_wood(top=(226, 158, 82), bot=(112, 62, 34), G=1270, glow=(540, 820, 340)):   # plantain wood in golden light with a narrow path
+    img = sky(top, bot, stars=0); img = add_glow(img, *glow, (110, 78, 30)); d = ImageDraw.Draw(img)
+    for x, h in ((60, 620), (250, 540), (830, 540), (1010, 640)): plantain(d, x, G, h, (132, 78, 40))
+    for x, h in ((-10, 900), (1090, 920)): plantain(d, x, G + 20, h, (62, 34, 22))
+    d.rectangle((0, G, W, H), fill=(36, 20, 14)); d.polygon([(400, G), (680, G), (900, H), (180, H)], fill=(84, 50, 30)); return img
+VS = (16, 9, 8)
+def hb_tail_pull(img, j=0.0):   # Bhima bends and hauls at the tail with both hands (trembling per frame)
+    d = ImageDraw.Draw(img); G = 1290
+    fighter(d, {"head": (700 + j, 830), "neck": (715 + j, 900), "hip": (810, 1080), "limbs": [[(690 + j, 925), (640 + j, 1010), (600, 1090)], [(740 + j, 925), (690 + j, 1030), (640, 1100)],
+        [(790, 1080), (700, 1170), (720, G)], [(830, 1080), (900, 1180), (900, G)]]}, 1.35, VS); d.ellipse((688 + j, 760, 730 + j, 800), fill=VS)
+    return img
+def hb_tail(d, G, s=1.0): curve(d, [(300, G - 60), (460, G - 20), (520, G - 260), (760, G - 150)], 46 * s, 34 * s, VS); curve(d, [(760, G - 150), (900, G - 90), (960, G - 30), (1060, G - 24)], 34 * s, 16 * s, VS)
+def scene_hb_hook():
+    img = hb_wood((206, 120, 62), (88, 44, 30)); d = ImageDraw.Draw(img); G = 1290
+    vanar_lying(d, 330, G, 1.15, VS); curve(d, [(520, G - 40), (640, G + 10), (720, G - 130), (1000, G - 20)], 44, 18, VS); bhima(d, 800, G - 6, 1.9, VS, -1); return img
+def lotus(d, x, y, s, c=(255, 206, 110), c2=(240, 150, 70)):
+    for a in (-66, 66, -40, 40, -16, 16, 0):
+        r = math.radians(a); t = (x + math.sin(r) * 110 * s, y - math.cos(r) * 110 * s); n = (math.cos(r) * 28 * s, math.sin(r) * 28 * s); m = ((x + t[0]) / 2, (y + t[1]) / 2)
+        d.polygon([(x, y), (m[0] - n[0], m[1] - n[1]), t, (m[0] + n[0], m[1] + n[1])], fill=c if abs(a) in (66, 16) else c2, outline=(190, 90, 40))
+def scene_hb_lotus():   # Bhima strides through the mountain forest; the celestial lotus shines above
+    img = sky((96, 84, 128), (214, 136, 84), stars=40); d = ImageDraw.Draw(img); G = 1280; peaks(d, 1120, (112, 86, 112), seed=4)
+    img = add_glow(img, 300, 640, 170, (150, 106, 50)); d = ImageDraw.Draw(img); lotus(d, 300, 690, 1.15)
+    d.rectangle((0, G, W, H), fill=(26, 15, 16)); tree(d, 40, G + 10, 480, (30, 18, 20)); tree(d, 1020, G + 10, 980, (30, 18, 20))
+    x = 660; s = 1.75; person(d, x, G, s, -1, 1.3, VS, arm_up=True); d.polygon([(x - 100, G - 480), (x + 100, G - 480), (x + 70, G - 228), (x - 70, G - 228)], fill=VS); d.ellipse((x - 23, G - 616, x + 23, G - 562), fill=VS)
+    gada(d, x + 80, G - 300, x + 150, G - 590, 1.6, VS); return img
+def scene_hb_block():   # the old monkey lies across the narrow path
+    img = hb_wood(glow=(540, 1000, 300)); d = ImageDraw.Draw(img); G = 1290
+    vanar_lying(d, 530, G, 1.7, VS, up=1); curve(d, [(810, G - 60), (960, G + 10), (900, G - 330), (1030, G - 380)], 58, 20, VS); return img
+def scene_hb_leap():   # Hanuman's leap across the ocean, towards distant Lanka
+    img = sky((240, 150, 76), (190, 84, 50), stars=0); img = add_glow(img, 640, 720, 330, (120, 84, 36)); d = ImageDraw.Draw(img); d.ellipse((510, 590, 770, 850), fill=(255, 218, 140))
+    sea(d, 1080, (72, 44, 58), (150, 84, 66)); d.polygon([(800, 1084), (870, 1020), (940, 1040), (1010, 985), (W, 1010), (W, 1084)], fill=(70, 36, 42))
+    for x in (900, 960, 1020): d.rectangle((x - 9, 970, x + 9, 1040), fill=(70, 36, 42)); d.polygon([(x - 14, 972), (x, 935), (x + 14, 972)], fill=(230, 160, 70))
+    d.polygon([(0, 1000), (120, 1020), (210, 1110), (260, 1200), (0, 1200)], fill=(40, 20, 24))
+    S = (20, 9, 10); d.line([(640, 700), (420, 790)], fill=S, width=100); d.ellipse((575, 640, 700, 765), fill=S); d.ellipse((370, 735, 480, 845), fill=S)
+    for L in ([(640, 670), (760, 640), (880, 585)], [(650, 730), (730, 790), (700, 850)], [(425, 770), (300, 800), (180, 870)], [(430, 810), (340, 880), (230, 930)]): d.line(L, fill=S, width=46, joint="curve"); [d.ellipse((p[0] - 23, p[1] - 23, p[0] + 23, p[1] + 23), fill=S) for p in L]
+    vanar_head(d, 715, 640, 50, S, 1); crown(d, 705, 600, 1.2); gada(d, 690, 850, 790, 900, 1.3, S)
+    curve(d, [(400, 770), (260, 720), (300, 520), (140, 500)], 34, 14, S); return img
+def scene_hb_talk():   # the monkey raises his head and asks; Bhima answers with pride
+    img = hb_wood((214, 142, 84), (96, 54, 36), glow=(300, 950, 300)); d = ImageDraw.Draw(img); G = 1290
+    d.polygon([(0, 1290), (0, 1180), (600, 1180), (640, 1290)], fill=(50, 28, 18))
+    x, y = 300, 1190; d.ellipse((x - 130, y - 150, x + 130, y + 20), fill=VS); d.polygon([(x - 80, y - 60), (x + 100, y - 60), (x + 75, y - 290), (x - 55, y - 290)], fill=VS); d.ellipse((x - 62, y - 320, x + 82, y - 200), fill=VS)
+    vanar_head(d, x + 25, y - 365, 66, VS, 1); d.line([(x + 50, y - 250), (x + 130, y - 150), (x + 220, y - 230)], fill=VS, width=38, joint="curve")
+    curve(d, [(x - 100, y - 20), (x - 290, y + 30), (x - 240, y - 330), (x - 130, y - 420)], 36, 16, VS); bhima(d, 800, G, 1.95, VS, -1, up=True); return img
+def scene_hb_tail():   # close: only the tail lies across the lit path
+    img = hb_wood((232, 172, 98), (120, 70, 40), glow=(540, 1100, 330)); d = ImageDraw.Draw(img); G = 1290
+    curve(d, [(-40, G - 130), (260, G + 70), (420, G - 330), (700, G - 110)], 110, 74, VS, 160); curve(d, [(700, G - 110), (860, G + 10), (1000, G - 60), (1020, G - 330)], 74, 20, VS, 120); return img
+def scene_hb_pull():
+    img = hb_wood((196, 104, 58), (84, 40, 28)); d = ImageDraw.Draw(img); G = 1290
+    vanar_lying(d, 230, G, 1.0, VS); curve(d, [(390, G - 40), (480, G + 10), (530, G - 190), (620, G - 195)], 50, 42, VS); curve(d, [(620, G - 195), (720, G - 190), (800, G - 10), (1040, G - 20)], 42, 16, VS); return img
+def scene_hb_reveal():   # Bhima kneels with folded hands; light rises around the old monkey
+    img = hb_wood((120, 76, 70), (52, 28, 30)); img = add_glow(img, 330, 860, 330, (190, 130, 50)); d = ImageDraw.Draw(img); G = 1290; x = 330
+    d.ellipse((x - 175, G - 110, x + 175, G + 10), fill=VS); d.polygon([(x - 75, G - 60), (x + 75, G - 60), (x + 105, G - 350), (x - 105, G - 350)], fill=VS); d.ellipse((x - 105, G - 390, x + 105, G - 270), fill=VS)
+    vanar_head(d, x, G - 445, 72, VS, 1); d.line([(x + 85, G - 320), (x + 150, G - 220), (x + 200, G - 330)], fill=VS, width=42, joint="curve"); d.ellipse((x + 172, G - 385, x + 226, G - 315), fill=VS)
+    d.line([(x - 85, G - 320), (x - 140, G - 190), (x - 90, G - 90)], fill=VS, width=42, joint="curve"); curve(d, [(x - 130, G - 40), (x - 330, G), (x - 300, G - 380), (x - 190, G - 520)], 38, 16, VS)
+    kneeling(d, 800, G, 1.75, VS, bow=-0.35); d.line([(770, G - 250), (700, G - 220), (668, G - 300)], fill=VS, width=34, joint="curve"); return img
+def scene_hb_giant():   # the vast form beside the mountains, Bhima tiny below
+    img = sky((70, 60, 108), (232, 140, 76), stars=90); img = add_glow(img, 540, 760, 430, (150, 96, 36)); d = ImageDraw.Draw(img); G = 1290; S = (24, 12, 18)
+    d.polygon([(0, 1130), (150, 1000), (290, 1080), (420, 1020), (640, 1090), (820, 990), (960, 1060), (W, 1010), (W, G), (0, G)], fill=(122, 66, 62))
+    fighter(d, {"head": (540, 560), "neck": (540, 635), "hip": (540, 900), "limbs": [[(430, 660), (330, 780), (400, 900)], [(650, 660), (765, 730), (790, 580)], [(500, 890), (450, 1080), (430, G)], [(580, 890), (630, 1080), (650, G)]]}, 1.75, S)
+    vanar_head(d, 540, 555, 72, S, 1); crown(d, 532, 500, 1.9); gada(d, 790, 720, 790, 510, 2.0, S); curve(d, [(500, 900), (200, 1060), (110, 760), (230, 560)], 48, 20, S)
+    d.rectangle((0, G, W, H), fill=(18, 10, 12)); person(d, 880, G + 8, .42, -1, 0, (18, 10, 12), arm_up=True); return img
+def scene_hb_flag():   # Arjuna's chariot, Hanuman on the banner
+    img = sky((206, 98, 56), (92, 38, 34), stars=0); img = add_glow(img, 420, 680, 330, (140, 86, 34)); d = ImageDraw.Draw(img); G = 1290; S = (22, 10, 10)
+    for x in range(-10, W, 46): d.line((x, G, x + 8, G - 120 - 30 * math.sin(x * 2.1)), fill=(112, 48, 38), width=6)
+    d.rectangle((0, G, W, H), fill=S)
+    for hx, c in ((845, (190, 150, 120)), (800, (236, 210, 176))): horse(d, hx, G, 1.05, 1, c)
+    d.line((520, 1140, 760, 1130), fill=S, width=18); guest(d, 470, 1090, .95, S); archer(d, 330, 1060, .95, 1, S)
+    d.line((150, 1080, 150, 410), fill=S, width=14); d.polygon([(150, 420), (520, 450), (470, 565), (520, 680), (150, 710)], fill=(238, 150, 50))
+    x, y = 300, 675; d.ellipse((x - 62, y - 62, x + 62, y), fill=S); d.polygon([(x - 34, y - 30), (x + 34, y - 30), (x + 42, y - 135), (x - 42, y - 135)], fill=S); vanar_head(d, x, y - 165, 30, S, 1)
+    d.line([(x + 36, y - 120), (x + 76, y - 90), (x + 82, y - 165)], fill=S, width=18, joint="curve"); curve(d, [(x - 40, y - 16), (x - 120, y - 10), (x - 110, y - 140), (x - 70, y - 190)], 15, 8, S)
+    d.polygon([(80, 960), (120, 1010), (500, 1010), (560, 940), (540, 1150), (110, 1150)], fill=S); d.line((90, 985, 540, 985), fill=(214, 160, 70), width=8); stone_wheel(d, 310, 1170, 120, S, (190, 130, 60)); return img
+HB_SCENES = {"അ": scene_hb_hook, "ആ": scene_hb_lotus, "ഇ": scene_hb_block, "ഈ": scene_hb_leap, "ഉ": scene_hb_talk, "ഊ": scene_hb_tail, "എ": scene_hb_pull,
+             "ഏ": scene_hb_reveal, "ഐ": scene_hb_giant, "ഒ": scene_hb_flag}
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
           "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
@@ -4524,6 +4627,8 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ン": scene_fifth_kurta, "ガ": scene_six_order, "ギ": scene_new_boy}   # fifth thali (Dastak Series 10)
 # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
 SCENES.update(CH_SCENES); SCENES.update(KC_SCENES)
+SCENES.update(CH_SCENES)
+SCENES.update(HB_SCENES)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -4621,6 +4726,7 @@ def draw_frame(tm, f):
         for k in range(3):
             r = ((local * 260 + k * 160) % 480) + 40; c = int(200 * (1 - r / 520))
             d.ellipse((cx - r, cy - r * 0.6, cx + r, cy + r * 0.6), outline=(c, int(c * 0.75), int(c * 0.4)), width=6)
+    if key == "എ": img = hb_tail_pull(img, 7 * math.sin(tm * 19) * min(1, local / 1.5))   # Bhima strains at the tail
     if key == "4" and tm >= MANI_T: lamp = (510, 1185, 60 + 240 * min(1, (tm - MANI_T) / 4))   # the naga gem
     if key == "S": lamp = (460, 1190, 260)
     if key == "I":   # snake form fades on the ground, a rishi of light rises
