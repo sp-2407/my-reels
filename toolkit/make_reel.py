@@ -4328,6 +4328,129 @@ def scene_ch_home():   # the plates come home: sunrise over the Tamil coast, tem
     return ch_plates(img, 590, 1180, .78)
 CH_SCENES = {"ಅ": scene_ch_fleet, "ಆ": scene_ch_king, "ಇ": scene_ch_map, "ಈ": scene_ch_gift, "ಉ": scene_ch_vihara, "ಊ": scene_ch_trade, "ಋ": scene_ch_wall, "ಎ": scene_ch_port,
              "ಏ": scene_ch_gate, "ಐ": scene_ch_plates, "ಒ": scene_ch_home}
+# ---------- कल की चिट्ठी (Dastak Series 11, reel 31); katakana keys グ onwards ----------
+SHAWL, KHAKI, BOX_R = (122, 34, 40), (98, 84, 56), (150, 26, 24)
+def snow_ground(d, y0, col=(112, 122, 142), seed=5):   # a soft uneven snow surface from y0 down
+    d.polygon([(0, H), (0, y0)] + [(x, y0 + 22 * math.sin(x / 150 + seed) + 9 * math.sin(x / 47)) for x in range(0, W + 40, 40)] + [(W, H)], fill=col)
+def pine(d, x, base, h, col, snow=None):
+    d.rectangle((x - h * .03, base - h * .2, x + h * .03, base), fill=col)
+    for k in range(5):
+        y = base - h * (.12 + k * .17); w = h * (.27 - k * .045); d.polygon([(x - w, y), (x + w, y), (x, y - h * .3)], fill=col)
+        if snow: d.line([(x - w * .9, y - 4), (x - w * .35, y - h * .1)], fill=snow, width=max(2, int(h * .014)))
+def hill_house(d, x, base, w, lit=True, wall=(30, 27, 32), roof=(132, 142, 162)):   # stone house with a snow-covered slate roof
+    d.rectangle((x - w * .5, base - w * .55, x + w * .5, base), fill=wall)
+    d.polygon([(x - w * .64, base - w * .5), (x, base - w * .98), (x + w * .64, base - w * .5)], fill=roof); d.polygon([(x - w * .64, base - w * .5), (x + w * .64, base - w * .5), (x + w * .5, base - w * .43), (x - w * .5, base - w * .43)], fill=(16, 14, 18))
+    d.rectangle((x - w * .1, base - w * .34, x + w * .1, base), fill=(14, 11, 12))
+    for q in (-.33, .33): d.rectangle((x + (q - .08) * w, base - w * .32, x + (q + .08) * w, base - w * .15), fill=(226, 164, 72) if lit else (8, 8, 11))
+def letterbox(d, x, base, s, lock=True):   # old red pillar box with a snow cap; the slot is 0.78 * 420 * s above the base
+    w, h = 95 * s, 420 * s
+    d.rectangle((x - w * 1.1, base - 34 * s, x + w * 1.1, base), fill=(18, 14, 16)); d.rectangle((x - w, base - h, x + w, base - 34 * s), fill=BOX_R)
+    d.rectangle((x - w, base - h, x - w * .72, base - 34 * s), fill=(104, 16, 18)); d.rectangle((x + w * .72, base - h, x + w, base - 34 * s), fill=(104, 16, 18))
+    d.pieslice((x - w * 1.2, base - h - 62 * s, x + w * 1.2, base - h + 62 * s), 180, 360, fill=(118, 20, 20)); d.pieslice((x - w * 1.14, base - h - 84 * s, x + w * 1.1, base - h + 34 * s), 180, 360, fill=(176, 186, 204))
+    d.rounded_rectangle((x - w * .62, base - h * .82, x + w * .62, base - h * .74), radius=int(6 * s), fill=(6, 4, 5), outline=(70, 12, 14), width=max(2, int(5 * s)))
+    d.rectangle((x - w * .62, base - h * .6, x + w * .62, base - h * .16), outline=(88, 14, 16), width=max(2, int(6 * s)))
+    f = _font(max(10, int(40 * s)), "Noto Sans Devanagari:bold"); d.text((x, base - h * .67), "डाक", font=f, fill=(222, 196, 150), anchor="mm")
+    for q in range(7): d.ellipse((x - w * .8 + (q * 53 % 160) * s * .95, base - h * (.2 + (q * 37 % 60) / 100), x - w * .8 + (q * 53 % 160) * s * .95 + 13 * s, base - h * (.2 + (q * 37 % 60) / 100) + 20 * s), fill=(92, 44, 24))   # rust
+    if lock: padlock(d, x, base - h * .36, s * .8, (112, 64, 34))
+def box_letter(d, x, base, s, out=1.0, name=None):   # envelope coming out of the slot by `out` (0..1)
+    y = base - 420 * s * .78; w = 46 * s; L = 92 * s * out
+    if L < 3: return
+    d.polygon([(x - w, y), (x + w, y), (x + w * 1.08, y + L), (x - w * 1.08, y + L)], fill=(222, 212, 186), outline=(150, 136, 110)); d.rectangle((x - w * 1.02, y - 4 * s, x + w * 1.02, y + 3 * s), fill=(6, 4, 5))
+    if name and out > .8: d.text((x, y + L * .55), name, font=_font(int(38 * s), "Noto Sans Devanagari:bold"), fill=(24, 20, 60), anchor="mm")
+def meera(d, x, y, s, front=True, bag=True):   # the postwoman: khaki coat, maroon shawl over her head, brown mail bag
+    hh = 330 * s; sk = (150, 108, 80)
+    for q in (-1, 1): d.line((x + q * 15 * s, y - hh * .4, x + q * 16 * s, y), fill=(10, 9, 12), width=int(26 * s) + 1)
+    d.polygon([(x - 42 * s, y - hh + 56 * s), (x + 42 * s, y - hh + 56 * s), (x + 54 * s, y - hh * .26), (x - 54 * s, y - hh * .26)], fill=KHAKI)
+    for q in (-1, 1): d.line((x + q * 42 * s, y - hh + 72 * s, x + q * 54 * s, y - hh * .42), fill=(82, 70, 46), width=int(20 * s) + 1)
+    d.ellipse((x - 33 * s, y - hh - 12 * s, x + 33 * s, y - hh + 62 * s), fill=SHAWL); d.polygon([(x - 33 * s, y - hh + 24 * s), (x + 33 * s, y - hh + 24 * s), (x + 52 * s, y - hh + 92 * s), (x, y - hh + 116 * s), (x - 52 * s, y - hh + 92 * s)], fill=SHAWL)
+    if front:
+        d.ellipse((x - 20 * s, y - hh + 2 * s, x + 20 * s, y - hh + 54 * s), fill=sk); d.pieslice((x - 21 * s, y - hh, x + 21 * s, y - hh + 34 * s), 180, 360, fill=(14, 10, 12))
+        for q in (-8, 8): d.ellipse((x + (q - 4) * s, y - hh + 23 * s, x + (q + 4) * s, y - hh + 29 * s), fill=(236, 228, 216)); d.ellipse((x + (q - 2) * s, y - hh + 23 * s, x + (q + 2) * s, y - hh + 29 * s), fill=(8, 6, 8))
+        d.line((x - 6 * s, y - hh + 43 * s, x + 6 * s, y - hh + 43 * s), fill=(96, 44, 42), width=max(2, int(3 * s)))
+    if bag: d.line((x - 36 * s, y - hh + 74 * s, x + 50 * s, y - hh * .48), fill=(58, 38, 24), width=int(8 * s) + 1); d.rounded_rectangle((x + 24 * s, y - hh * .5, x + 94 * s, y - hh * .28), radius=int(8 * s), fill=(74, 48, 28), outline=(44, 28, 18), width=max(2, int(4 * s)))
+def snow_hills(top, bot, far, near):
+    img = sky(top, bot, stars=0); d = ImageDraw.Draw(img)
+    d.polygon([(0, 900), (0, 560), (190, 400), (370, 560), (560, 330), (760, 540), (930, 420), (W, 560), (W, 900)], fill=far)
+    d.polygon([(0, 1100), (0, 800), (260, 690), (520, 800), (800, 660), (W, 790), (W, 1100)], fill=near); return img
+def scene_kc_village():   # dusk: the snowbound hill village, the red box alone in front with a letter in its mouth
+    img = snow_hills((30, 38, 62), (44, 50, 72), (58, 68, 94), (42, 49, 70)); d = ImageDraw.Draw(img)
+    for x, b, w in ((150, 850, 170), (400, 810, 150), (850, 830, 180), (620, 900, 190)): hill_house(d, x, b, w)
+    for x, h in ((40, 300), (290, 230), (1000, 380), (740, 230)): pine(d, x, 960, h, (14, 18, 26), (104, 114, 134))
+    snow_ground(d, 940, (88, 98, 122)); img = add_glow(img, 540, 1060, 300, (60, 16, 14)); d = ImageDraw.Draw(img)
+    letterbox(d, 540, 1310, 1.05); box_letter(d, 540, 1310, 1.05); return img
+def scene_kc_meera():   # Meera on her round in the village lane, a letter in her hand
+    img = snow_hills((120, 132, 156), (150, 158, 176), (134, 146, 170), (104, 114, 138)); d = ImageDraw.Draw(img)
+    hill_house(d, 170, 1030, 400, True, (66, 58, 60), (196, 204, 218)); hill_house(d, 930, 1000, 360, True, (62, 56, 58), (196, 204, 218)); pine(d, 720, 960, 330, (40, 52, 54), (190, 200, 214))
+    snow_ground(d, 1010, (176, 184, 202)); meera(d, 520, 1400, 2.1)
+    d.polygon([(330, 1085), (440, 1060), (452, 1125), (342, 1150)], fill=(236, 226, 200), outline=(150, 136, 110)); d.ellipse((392, 1094, 440, 1136), fill=(150, 108, 80)); return img
+def kc_box(night=False, lock=True):   # the red box filling the frame, pines behind
+    img = snow_hills(*(((14, 18, 34), (22, 27, 44), (28, 34, 52), (20, 25, 40)) if night else ((104, 114, 138), (134, 142, 160), (116, 126, 148), (88, 98, 120)))); d = ImageDraw.Draw(img)
+    for x, h in ((110, 620), (960, 700), (290, 420)): pine(d, x, 1080, h, (8, 11, 18) if night else (40, 50, 58), (52, 60, 80) if night else (170, 180, 196))
+    snow_ground(d, 1060, (58, 66, 88) if night else (166, 174, 192)); letterbox(d, 540, 1370, 2.1, lock); return img
+def scene_kc_box(): return kc_box()
+def scene_kc_boxletter():
+    img = kc_box(); box_letter(ImageDraw.Draw(img), 540, 1370, 2.1); return img
+def scene_kc_blank():   # the tailor (measuring tape round his neck) holds up the empty sheet; the envelope reads "दर्ज़ी"
+    img = Image.fromarray(np.full((H, W, 3), (26, 19, 17), np.uint8)); img = add_glow(img, 800, 420, 420, (110, 72, 28)); d = ImageDraw.Draw(img)
+    for k, c in enumerate(((84, 40, 44), (44, 62, 84), (92, 78, 40), (50, 74, 54))): d.rectangle((40, 420 + k * 74, 290, 484 + k * 74), fill=c)
+    x, y, s = 540, 1500, 2.9; hh = 330 * s; sk = (128, 90, 64)
+    d.rounded_rectangle((x - 165, y - hh + 165, x + 165, y), radius=60, fill=(74, 72, 78)); d.ellipse((x - 72, y - hh - 10, x + 72, y - hh + 168), fill=sk); d.pieslice((x - 80, y - hh - 34, x + 80, y - hh + 110), 180, 360, fill=(160, 156, 150))
+    for q in (-28, 28): d.ellipse((x + q - 24, y - hh + 62, x + q + 24, y - hh + 102), outline=(30, 24, 22), width=5); d.ellipse((x + q - 6, y - hh + 78, x + q + 6, y - hh + 91), fill=(8, 6, 6))
+    d.arc((x - 24, y - hh + 118, x + 24, y - hh + 146), 200, 340, fill=(64, 30, 28), width=6)
+    d.line([(x - 84, y - hh + 440), (x - 62, y - hh + 180), (x + 62, y - hh + 180), (x + 84, y - hh + 440)], fill=(206, 176, 60), width=20)
+    d.polygon([(330, 900), (770, 880), (790, 1270), (320, 1290)], fill=(236, 230, 214), outline=(160, 150, 128))
+    for hx in (318, 786): d.ellipse((hx - 42, 1050, hx + 42, 1140), fill=sk)
+    d.polygon([(800, 1130), (1040, 1100), (1060, 1240), (816, 1268)], fill=(214, 198, 160), outline=(140, 122, 92)); d.text((930, 1184), "दर्ज़ी", font=_font(68, "Noto Sans Devanagari:bold"), fill=(24, 20, 60), anchor="mm"); return img
+def scene_kc_machine():   # the tailor's room in cold morning light: empty stool, the sewing machine (wheel and needle move per frame)
+    img = Image.fromarray(np.full((H, W, 3), (36, 38, 48), np.uint8)); d = ImageDraw.Draw(img)
+    d.rectangle((90, 380, 400, 740), fill=(134, 146, 170), outline=(22, 20, 24), width=20); d.line((245, 380, 245, 740), fill=(22, 20, 24), width=12); d.line((90, 560, 400, 560), fill=(22, 20, 24), width=12)
+    d.rectangle((0, 1180, W, H), fill=(26, 25, 32)); d.line((640, 420, 900, 420), fill=(18, 16, 18), width=10)
+    d.polygon([(700, 430), (840, 430), (880, 700), (660, 700)], fill=(74, 72, 78))   # his coat still hangs there
+    d.rectangle((170, 1000, 930, 1036), fill=(92, 60, 36))
+    for x in (210, 860): d.rectangle((x, 1036, x + 26, 1330), fill=(60, 38, 24))
+    B = (12, 11, 14); d.rectangle((300, 960, 800, 1000), fill=B); d.rectangle((690, 800, 770, 960), fill=B); d.rounded_rectangle((330, 770, 770, 840), radius=26, fill=B); d.rectangle((330, 800, 396, 900), fill=B); d.line((440, 806, 660, 806), fill=(176, 138, 60), width=7)
+    d.polygon([(180, 990), (400, 984), (400, 1000), (270, 1006), (250, 1160), (190, 1150)], fill=(122, 34, 40)); d.ellipse((440, 1236, 620, 1270), fill=(70, 46, 30))
+    for x in (470, 580): d.line((x, 1256, x + (-14 if x < 500 else 14), 1400), fill=(56, 36, 24), width=14)
+    return add_glow(img, 240, 560, 340, (36, 44, 62))
+def scene_kc_prints():   # dawn: one line of footprints in the snow going up to the box, none coming back
+    img = snow_hills((134, 142, 166), (176, 178, 192), (150, 160, 182), (122, 132, 154)); d = ImageDraw.Draw(img)
+    for x, h in ((90, 420), (980, 470), (830, 300)): pine(d, x, 830, h, (46, 56, 64), (196, 204, 218))
+    snow_ground(d, 800, (188, 195, 212)); letterbox(d, 560, 900, .62)
+    for k in range(13):
+        u = k / 12; y = 1500 - 570 * u ** .75; s = 1.25 - .95 * u; x = 300 + 250 * u + (30 if k % 2 else -30) * s
+        d.ellipse((x - 24 * s, y - 34 * s, x + 24 * s, y + 20 * s), fill=(98, 106, 130)); d.ellipse((x - 18 * s, y + 18 * s, x + 18 * s, y + 42 * s), fill=(98, 106, 130))
+    return img
+def scene_kc_stamp():   # close-up: a round postmark with tomorrow's date, the year rubbed out
+    img = Image.fromarray(np.full((H, W, 3), (200, 184, 146), np.uint8)); img = add_glow(img, 500, 760, 520, (34, 28, 16)); d = ImageDraw.Draw(img); I = (52, 34, 62)
+    for k in range(60): x, y = (k * 197) % W, (k * 331) % H; d.ellipse((x, y, x + 5, y + 4), fill=(168, 148, 108))
+    for k in range(9): d.arc((-400 + k * 2, 330 + k * 130, 190, 470 + k * 130), 300, 60, fill=(120, 98, 104), width=7)
+    for r, w in ((400, 14), (300, 7)): d.ellipse((540 - r, 800 - r, 540 + r, 800 + r), outline=I, width=w)
+    F = lambda n: _font(n, "Noto Sans Devanagari:bold")
+    d.text((540, 690), "3", font=F(170), fill=I, anchor="mm"); d.text((540, 840), "जनवरी", font=F(112), fill=I, anchor="mm")
+    sm = Image.new("L", (W, H)); sd = ImageDraw.Draw(sm); sd.ellipse((390, 925, 700, 1035), fill=190); sd.line((420, 1000, 760, 950), fill=170, width=44); sm = sm.filter(ImageFilter.GaussianBlur(16)); img.paste(Image.new("RGB", (W, H), (104, 82, 94)), (0, 0), sm)
+    d = ImageDraw.Draw(img); d.text((540, 460), "डाक", font=F(62), fill=I, anchor="mm"); return img
+def scene_kc_hide():   # night: Meera behind a pine trunk, watching the box from a distance
+    img = snow_hills((12, 16, 32), (20, 25, 42), (28, 34, 54), (20, 25, 40)); img = moon(img, 800, 420, 48); d = ImageDraw.Draw(img)
+    for x, h in ((620, 360), (1010, 460)): pine(d, x, 900, h, (8, 11, 18), (48, 56, 76))
+    snow_ground(d, 880, (62, 71, 96)); img = add_glow(img, 800, 930, 190, (50, 12, 12)); d = ImageDraw.Draw(img); letterbox(d, 800, 1080, .75)
+    meera(d, 300, 1480, 2.4, True, False); d.rectangle((0, 0, 232, H), fill=(13, 10, 12))
+    for k in range(16): d.line((24 + (k * 61) % 190, k * 120, 30 + (k * 61) % 190, k * 120 + 90), fill=(28, 22, 24), width=8)
+    d.rectangle((214, 0, 236, H), fill=(84, 94, 116))
+    for k in range(4): d.rounded_rectangle((192, 1060 + k * 28, 262, 1082 + k * 28), radius=10, fill=(150, 108, 80))
+    return img
+def scene_kc_night(): return kc_box(True)   # the box at night; after the knock the envelope slides out (per frame)
+def scene_kc_note():   # Meera's hands hold the sheet, and this one is not blank
+    img = Image.fromarray(np.full((H, W, 3), (14, 16, 26), np.uint8)); img = add_glow(img, 540, 820, 520, (70, 48, 20)); d = ImageDraw.Draw(img)
+    d.polygon([(190, 480), (880, 450), (900, 1190), (180, 1210)], fill=(222, 212, 186)); d.line((186, 840, 890, 822), fill=(190, 176, 146), width=5)
+    F = lambda n: _font(n, "Noto Sans Devanagari:bold"); I = (24, 20, 60)
+    d.text((540, 620), "मीरा,", font=F(120), fill=I, anchor="mm"); d.text((540, 890), "अब सच", font=F(132), fill=(132, 14, 18), anchor="mm"); d.text((540, 1060), "मान लो", font=F(132), fill=(132, 14, 18), anchor="mm")
+    for q, x in ((1, 150), (-1, 930)):
+        d.polygon([(x - q * 200, H), (x - q * 200, 1180), (x - q * 30, 1060), (x + q * 50, 1150), (x - q * 60, H)], fill=KHAKI); d.ellipse((x - 66, 1010, x + 66, 1170), fill=(150, 108, 80)); d.rounded_rectangle((x + q * 28 - 34, 1000, x + q * 28 + 34, 1100), radius=30, fill=(164, 120, 90))
+    return img
+KC_SCENES = {"グ": scene_kc_village, "ゲ": scene_kc_meera, "ゴ": scene_kc_box, "ザ": scene_kc_boxletter, "ジ": scene_kc_blank, "ズ": scene_kc_machine, "ゼ": scene_kc_prints,
+             "ゾ": scene_kc_stamp, "ダ": scene_kc_hide, "ヂ": scene_kc_night, "デ": scene_kc_note}
+FLAKES = [(random.random() * W, random.random() * H, random.uniform(2, 6), random.uniform(90, 230)) for _ in range(150)]
+SLIDE_T = next((timings[i][0] + 0.2 for i, l in enumerate(LINES) if l.get("slide")), 1e9)   # line where the envelope comes out of the box (scene ヂ)
 SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, "M": scene_M, "E": scene_E, "K": scene_K, "D": scene_D, "W": scene_W,
           "T": scene_T, "J": scene_J, "G": scene_G, "F": scene_F, "V": scene_V, "L": scene_L,
           "H": scene_H, "Y": scene_Y, "Q": scene_Q, "Z": scene_Z,
@@ -4400,7 +4523,7 @@ SCENES = {"A": scene_A, "P": scene_P, "R": scene_P, "B": scene_B, "C": scene_C, 
           "ル": scene_four_dead, "レ": scene_shoulder_hand, "ロ": scene_inside_knock, "ワ": scene_runs_out, "ヲ": scene_he_turned,
           "ン": scene_fifth_kurta, "ガ": scene_six_order, "ギ": scene_new_boy}   # fifth thali (Dastak Series 10)
 # haveli third floor (Dastak Series 9); katakana keys   # Konark (Bharat reel 22)   # Agastya drinks the ocean (Bharat reel 21)   # Iron Pillar of Delhi (Bharat reel 20)
-SCENES.update(CH_SCENES)
+SCENES.update(CH_SCENES); SCENES.update(KC_SCENES)
 S = {key: SCENES[key]() for key in dict.fromkeys(l["scene"] for l in LINES)}
 STEEL_SHADOW = scene_steel_door(True) if "მ" in S else None
 LOGO = Image.open(LOGO_PATH).convert("RGB")
@@ -4557,6 +4680,14 @@ def draw_frame(tm, f):
         if u > 0.6:   # empty collar: no head, only the dark opening
             a3 = (u - 0.6) / 0.4; d.ellipse((bx - 55, by - hgt - 40 * a3, bx + 55, by - hgt + 18), fill=(int(40 * a3), int(30 * a3), int(20 * a3)))
             for k2 in range(3): d.ellipse((bx - 8, by - hgt + 60 + k2 * 80, bx + 8, by - hgt + 76 + k2 * 80), fill=(150, 120, 60))
+    if key == "ヂ": box_letter(ImageDraw.Draw(img), 540, 1370, 2.1, min(1.0, max(0.0, (tm - SLIDE_T) / 1.2)), "मीरा")   # the letter pushes itself out
+    if key == "ズ":   # the machine sews alone: wheel spins, needle goes up and down
+        d = ImageDraw.Draw(img); a0 = local * 11; d.ellipse((742, 770, 858, 886), fill=(20, 18, 22), outline=(120, 112, 100), width=12)
+        for q in range(3): d.line((800, 828, 800 + 50 * math.cos(a0 + q * 2.1), 828 + 50 * math.sin(a0 + q * 2.1)), fill=(120, 112, 100), width=9)
+        d.line((362, 896, 362, 944 + 20 * math.sin(a0 * 2)), fill=(196, 200, 210), width=8)
+    if key in "グゲゴザゼダヂ":   # falling snow
+        d = ImageDraw.Draw(img); c = (150, 158, 176) if key in "グダヂ" else (236, 240, 248)
+        for fx, fy, r, v in FLAKES: x = (fx + 26 * math.sin(tm * .9 + fy)) % W; y = (fy + tm * v) % H; d.ellipse((x - r, y - r, x + r, y + r), fill=c)
     if key == "ζ": lamp = (660, 720, 160, False)
     if key == "サ": lamp = (700, 600, 260)   # Sahil's lantern on the stairs (Dastak Series 9 Part 2)
     if key == "セ": lamp = (880, 1190, 330)   # lantern on the floor (Series 9 Part 3)
@@ -4580,7 +4711,7 @@ def draw_frame(tm, f):
         for k2 in range(4): d.rounded_rectangle((hx - 92 + k2 * 48, tip - 10, hx - 60 + k2 * 48, tip + 50 - abs(k2 - 1.5) * 10), radius=14, fill=c)   # fingers towards us
         if a2 > 0.45: d.rounded_rectangle((hx - 34, tip - 96, hx + 34, tip - 28), radius=14, fill=(150, 150, 146), outline=(105, 105, 100), width=5)
     if key == "と": img = smoke_figures(img, prog)   # the two figures rise into the smoke and fade
-    if key in "QZcexpΔΠԴԶけこせテナミム":
+    if key in "QZcexpΔΠԴԶけこせテナミムヂ":
         for kt in KNOCK_TIMES:
             if 0 <= tm - kt < 0.12: shake = random.choice([-9, 9])
     if key == "შ":

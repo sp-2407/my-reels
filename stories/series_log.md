@@ -295,7 +295,19 @@ Characters: Deepak (food delivery boy, red jacket, main), Kishor ji (owner of th
   "ン" kurta on the fifth nail, "ガ" Deepak's dhaba with six thalis, "ギ" new boy and money. Helpers kishor(), boy_face(), dhaba_deepak().
   Free katakana keys: "グ" onwards.
 
-## Next run: start Series 11, Part 1 (a new story from the ideas below, or a better original one). Keep the intro on unless Shubham says otherwise.
+## Series 11: कल की चिट्ठी (Tomorrow's Letter) — 3 parts
+Characters: Meera (postwoman in a snowbound hill village, main), the village tailor (दर्ज़ी, vanished in Part 1).
+- Part 1 (2 Jan 2027, AWAITING APPROVAL, not scheduled yet; reels/reel_31.mp4, stories/part31.json; intro on; 57.9 s; Sarvam Ratan, line pace 1.15):
+  A red postbox outside the village, shut for 30 years, still has a new letter every morning. Whoever it names is gone the next day. The
+  tailor got a blank sheet; his sewing machine runs alone, his footprints go to the box and never return. The postmark shows tomorrow's
+  date, the year rubbed out. Meera hides at night: a knock from INSIDE the box, a letter for "मीरा": "मीरा, अब सच मान लो।"
+  Twist plan: the whole village, Meera included, died in an avalanche 30 years ago and does not know it. The letters come from living
+  relatives who pray for them; whoever gets one is set free. Clues: 30 years, the rubbed-out year, snow that never stops, prints that do not return.
+- Toolkit note: katakana keys "グ" village + box, "ゲ" Meera's round, "ゴ" box, "ザ" box with letter, "ジ" tailor, "ズ" sewing machine (moves per frame),
+  "ゼ" footprints, "ゾ" postmark, "ダ" Meera hiding, "ヂ" box at night ("slide": true on a line pushes the letter out), "デ" the note.
+  Helpers meera(), letterbox(), box_letter(), pine(), hill_house(). Free katakana keys: "ヅ", "ド" onwards.
+
+## Next run: Series 11, Part 2. Keep the intro on unless Shubham says otherwise.
 
 ## Upcoming story ideas (pick, vary, or invent better ones)
 6. 3:17 की घड़ी — every clock in a house stops at 3:17; the previous owner died at that exact time.
