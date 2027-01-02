@@ -297,7 +297,7 @@ Characters: Deepak (food delivery boy, red jacket, main), Kishor ji (owner of th
 
 ## Series 11: कल की चिट्ठी (Tomorrow's Letter) — 3 parts
 Characters: Meera (postwoman in a snowbound hill village, main), the village tailor (दर्ज़ी, vanished in Part 1).
-- Part 1 (2 Jan 2027, AWAITING APPROVAL, not scheduled yet; reels/reel_31.mp4, stories/part31.json; intro on; 57.9 s; Sarvam Ratan, line pace 1.15):
+- Part 1 (scheduled 2 Jan 2027, 9:45 PM via Buffer — 8:30 PM had passed by approval time; reels/reel_31.mp4, stories/part31.json; intro on; 57.9 s; Sarvam Ratan, line pace 1.15):
   A red postbox outside the village, shut for 30 years, still has a new letter every morning. Whoever it names is gone the next day. The
   tailor got a blank sheet; his sewing machine runs alone, his footprints go to the box and never return. The postmark shows tomorrow's
   date, the year rubbed out. Meera hides at night: a knock from INSIDE the box, a letter for "मीरा": "मीरा, अब सच मान लो।"
